@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Универсальный фон · студия Caviar</title>
+<title>Универсальный тёмный фон · Caviar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600&display=swap" rel="stylesheet">
@@ -153,25 +153,15 @@ p{margin:0 0 1em;color:var(--soft)}
 .track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;aspect-ratio:720/1040;max-height:calc(100svh - var(--hdr) - 60px)}
 .track::-webkit-scrollbar{display:none}
 .track{clip-path:inset(0 1px)}
-/* Universal studio backdrop experiment */
-:root{--st-bg:url(assets/studio/dark.svg);--st-base:#0f1218}
-body[data-bg=light]{--st-bg:url(assets/studio/light.svg);--st-base:#efece5}
-.studio{background:var(--st-base) var(--st-bg) center bottom/cover no-repeat}
-.gal .slide{background:var(--st-base) var(--st-bg) center bottom/cover no-repeat}
+/* Universal dark backdrop experiment: gradient / solid only */
+:root{--st-bg:#11141b}
+body[data-bg=solid]{--st-bg:#11141b}
+body[data-bg=vert]{--st-bg:linear-gradient(180deg,#0a0c11 0%,#11141b 45%,#1c1d22 80%,#26262a 100%)}
+body[data-bg=glow]{--st-bg:radial-gradient(ellipse 85% 60% at 50% 42%,#2a2822 0%,#1a1a1c 45%,#0e1118 80%,#0a0c11 100%)}
+.studio,.gal .slide{background:var(--st-bg)}
 .gal .slide img{position:relative;object-fit:contain}
 .gal .slide.whole img{position:absolute;left:9%;top:6%;width:82%;height:68%;z-index:2}
-.gal .slide.whole::before{content:"";position:absolute;z-index:1;left:24%;right:24%;top:72.4%;height:3.6%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),rgba(0,0,0,0));filter:blur(5px)}
-body[data-bg=light] .gal .slide.whole::before{background:radial-gradient(closest-side,rgba(60,50,35,.38),rgba(60,50,35,0))}
-.gal .slide.whole::after{content:"";position:absolute;z-index:0;left:14%;right:14%;top:69.8%;aspect-ratio:400/120;background:url(assets/studio/podium.svg) center/100% 100% no-repeat;opacity:0;transition:opacity .4s}
-body[data-bg=podium] .gal .slide.whole::after{opacity:1}
 .gal .slide figcaption{z-index:3}
-body[data-bg=light] .gal .slide figcaption{background:linear-gradient(0deg,rgba(239,236,229,.95) 0%,rgba(239,236,229,.86) 55%,rgba(239,236,229,.5) 80%,rgba(239,236,229,0) 100%);text-shadow:none}
-body[data-bg=light] .gal .slide figcaption b{color:var(--ink-900)}
-body[data-bg=light] .gal .slide figcaption span{color:#3a352c}
-body[data-bg=light] .gal .gcount{color:#3a352c}
-body[data-bg=light] .gal .arr{background:rgba(255,255,255,.5);border-color:rgba(14,17,24,.3);color:var(--ink-900)}
-body[data-bg=light] .gal .arr:hover{background:#fff;border-color:var(--ink-900)}
-body[data-bg=light] .gal .gbar{background:rgba(14,17,24,.14)}
 .bgsw{position:absolute;top:16px;right:16px;z-index:4;display:flex;padding:3px;border-radius:var(--radius-pill);background:rgba(14,17,24,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14)}
 .bgsw button{height:30px;padding:0 12px;border-radius:var(--radius-pill);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72);transition:background-color .3s,color .3s}
 .bgsw button[aria-pressed=true]{background:var(--accent);color:var(--ink-900)}
@@ -183,10 +173,6 @@ body[data-bg=light] .gal .gbar{background:rgba(14,17,24,.14)}
 .sg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .sg figure{position:relative;margin:0;aspect-ratio:720/1040;overflow:hidden}
 .sg img{position:absolute;left:16%;width:68%;bottom:24%;height:auto;z-index:2}
-.sg figure::before{content:"";position:absolute;z-index:1;left:26%;right:26%;top:73%;height:4%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),rgba(0,0,0,0));filter:blur(4px)}
-body[data-bg=light] .sg figure::before{background:radial-gradient(closest-side,rgba(60,50,35,.38),rgba(60,50,35,0))}
-.sg figure::after{content:"";position:absolute;z-index:0;left:12%;right:12%;top:71%;aspect-ratio:400/120;background:url(assets/studio/podium.svg) center/100% 100% no-repeat;opacity:0;transition:opacity .4s}
-body[data-bg=podium] .sg figure::after{opacity:1}
 @media(max-width:1100px){.sg{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:640px){.sg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .slide{position:relative;scroll-snap-align:start;overflow:hidden;background:var(--bg-media)}
@@ -374,7 +360,7 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
    <div class="track" id="track" tabindex="0"></div>
    <div class="gctrl"><button class="arr" id="gPrev" aria-label="Предыдущее фото"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M10.5 2 4.5 8l6 6"/></svg></button><span class="gcount" id="gCount" aria-live="polite"></span><button class="arr" id="gNext" aria-label="Следующее фото"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="m5.5 2 6 6-6 6"/></svg></button></div>
    <div class="gbar"><i id="gBar"></i></div>
-   <div class="bgsw" role="group" aria-label="Фон"><button data-bg="dark">Студия</button><button data-bg="podium">Подиум</button><button data-bg="light">Светлая</button></div>
+   <div class="bgsw" role="group" aria-label="Фон"><button data-bg="solid">Солид</button><button data-bg="vert">Вертикаль</button><button data-bg="glow">Свечение</button></div>
   </div>
   <aside class="buy" aria-label="Покупка">
    <span class="tag">Новинка</span>
@@ -395,8 +381,8 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 <section class="sgrid" aria-label="Один фон для всех моделей">
  <span class="label gold">Эксперимент</span>
  <h2>Один фон — любая модель</h2>
- <p>Тот же студийный фон под моделями из каталога: золото и серебро, светлая и тёмная кожа, карбон, эмаль. Переключите вариант и сравните.</p>
- <div class="bgsw" role="group" aria-label="Фон"><button data-bg="dark">Студия</button><button data-bg="podium">Подиум</button><button data-bg="light">Светлая</button></div>
+ <p>Тот же фон под моделями из каталога: золото и серебро, светлая и тёмная кожа, карбон, эмаль. Только цвет и градиент, без объектов. Переключите вариант и сравните.</p>
+ <div class="bgsw" role="group" aria-label="Фон"><button data-bg="solid">Солид</button><button data-bg="vert">Вертикаль</button><button data-bg="glow">Свечение</button></div>
  <div class="sg" id="sg"></div>
 </section>
 <section class="paths" id="paths" aria-label="Два пути к своему iPhone">
@@ -557,7 +543,7 @@ $('#sg').innerHTML=SG.map(id=>`<figure class="studio"><img src="assets/prod/${id
 $('#sg').querySelectorAll('img').forEach(im=>{const fix=()=>{if(im.naturalHeight>350)im.style.bottom='15.3%'};im.complete?fix():im.addEventListener('load',fix)});
 const bgs=document.querySelectorAll('.bgsw button');
 const setBg=k=>{document.body.dataset.bg=k;bgs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.bg===k))};
-bgs.forEach(b=>b.addEventListener('click',()=>setBg(b.dataset.bg)));setBg('dark');
+bgs.forEach(b=>b.addEventListener('click',()=>setBg(b.dataset.bg)));setBg('solid');
 idx.innerHTML=SLIDES.map(([t],i)=>`<li><button data-i="${i}"><i>${String(i+1).padStart(2,'0')}</i>${esc(t)}</button></li>`).join('');
 const slides=[...track.children],ibtn=[...idx.querySelectorAll('button')];
 let cur=-1;
