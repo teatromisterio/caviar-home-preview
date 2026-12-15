@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caviar — главная</title>
+<meta name="claude:search" content="Интерактивный прототип главной страницы Caviar, собранный на токенах и компонентах дизайн-системы Caviar Challenge. Тёмная витрина с полноэкранными видео-сценами, меню-циферблатом, каруселью популярных моделей с фильтром, видео с кастомизацией в лайтбоксе, блоками «Для него / Для неё», новостями и подвалом. Похоже на сайт люксового бренда смартфонов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600&display=swap" rel="stylesheet">
+<style>
+/* Caviar Challenge Design System → tokens (Figma: Color / Spacing / Radius / Type) */
+:root{color-scheme:dark;
+ /* brand primaries */
+ --c-gold:#a89874;--c-champagne:#beb397;--c-ink:#0e1118;--c-graphite:#393738;--c-paper:#f7f7f7;--c-white:#fff;
+ /* secondary: gold tonal scale, hue 42° */
+ --gold-50:#ebe9e3;--gold-100:#dfdad0;--gold-200:#ccc3af;--gold-300:#beb397;--gold-500:#a89874;--gold-600:#8e7f5d;--gold-700:#6e6349;--gold-800:#423c2e;--gold-900:#23211a;
+ /* secondary: ink (222°, complement of gold) blending into warm graphite */
+ --ink-950:#0a0c11;--ink-900:#0e1118;--ink-850:#11141b;--ink-800:#16181e;--ink-700:#1c1d22;--ink-600:#26262a;--ink-500:#393738;--ink-400:#727171;--ink-300:#989798;
+ /* functional, muted to sit with gold: jade 162° (triad), oxblood 4°, steel 214°, amber 36° (analogous) */
+ --ok:#6c9d8e;--err:#ae4e47;--info:#7a90ae;--warn:#c59a59;
+ /* roles */
+ --bg:var(--ink-850);--bg2:var(--ink-800);--bg-media:#000;--bg-deep:var(--ink-950);--bg-header:var(--ink-900);--bg-ph:var(--ink-700);--bg-card:var(--ink-800);--bg-hover:#1d1c1a;--bg-sel:var(--gold-900);--bg-glow:#2a2822;--bg-glass:rgba(0,0,0,.2);--bg-inverse:var(--c-white);--bg-paper:var(--c-paper);
+ --ink:var(--c-white);--soft:rgba(255,255,255,.72);--dim:rgba(255,255,255,.5);--caption:rgba(255,255,255,.85);--ink-inverse:var(--ink-900);--accent:var(--gold-500);--accent-soft:var(--gold-300);--accent-deep:var(--gold-700);
+ --line:rgba(247,247,247,.14);--line-tag:rgba(247,247,247,.4);--line-strong:var(--c-white);
+ --radius-pill:30px;--f:"Nunito Sans","Helvetica Neue",Arial,sans-serif;
+ --fs-display-xl:clamp(40px,7vw,96px);--fs-display-l:clamp(30px,4.2vw,56px);--fs-display-m:clamp(22px,2.4vw,32px);--fs-subtitle:clamp(14px,1.4vw,18px);
+ --hdr:64px;--pad:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+[data-name]{scroll-margin-top:var(--hdr)}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 var(--f);letter-spacing:.03em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+main{overflow-x:clip}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+h1,h2,h3{font-weight:300;text-transform:uppercase;margin:0;line-height:1.14;text-wrap:balance}
+p{margin:0 0 1em;color:var(--soft)}
+:focus-visible{outline:1px solid #fff;outline-offset:4px}
+/* text styles */
+.t-xl{font-size:var(--fs-display-xl);letter-spacing:.22em;margin-right:-.22em}
+.t-l{font-size:var(--fs-display-l);letter-spacing:.2em;margin-right:-.2em}
+.t-m{font-size:var(--fs-display-m);letter-spacing:.2em;margin-right:-.2em}
+.label{display:block;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);margin:0 0 18px}
+.sub{font-size:var(--fs-subtitle);font-weight:400;letter-spacing:.3em;text-transform:uppercase;margin:18px 0 0}
+.lead{max-width:600px;margin:24px auto 0;color:var(--soft)}
+/* Button (Style=Filled|Outline) */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-width:216px;min-height:48px;padding:0 28px;border-radius:var(--radius-pill);border:1px solid var(--line-strong);background:var(--bg-inverse);color:var(--ink-inverse);font-size:14px;font-weight:400;line-height:1;letter-spacing:.14em;text-transform:uppercase;transition:background-color .4s,color .4s;text-align:center}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.ring{background:transparent;color:var(--ink)}
+.btn.ring:hover{background:var(--bg-inverse);color:var(--ink-inverse)}
+/* Chip */
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:0 22px;border-radius:var(--radius-pill);border:1px solid var(--line-tag);font-size:12px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;transition:background-color .3s,color .3s,border-color .3s}
+.chip:hover,.chip[aria-pressed=true]{background:var(--bg-inverse);color:var(--ink-inverse);border-color:var(--bg-inverse)}
+/* Round arrow */
+.arr{width:48px;height:48px;border-radius:50%;border:1px solid var(--line-tag);display:grid;place-items:center;transition:background-color .3s,border-color .3s}
+.arr:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.arr svg{width:16px;height:16px}
+.arr:disabled{opacity:.3;pointer-events:none}
+
+/* HEADER — transparent over hero, solid below (Rolls-Royce pattern) */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--hdr);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:0 clamp(16px,3vw,40px);background:var(--bg-header);border-bottom:1px solid var(--line)}
+.hdr.solid{background-color:var(--bg-header);border-color:var(--line)}
+.mbtn{justify-self:start;display:flex;align-items:center;gap:14px;min-height:44px;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase}
+.mbtn i{position:relative;width:20px;height:9px;flex:none}
+.mbtn i::before,.mbtn i::after{content:"";position:absolute;left:0;width:20px;height:1px;background:currentColor;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.mbtn i::before{top:0}.mbtn i::after{bottom:0}
+.mbtn[aria-expanded=true] i::before{transform:translateY(4px) rotate(45deg)}
+.mbtn[aria-expanded=true] i::after{transform:translateY(-4px) rotate(-45deg)}
+.logo{justify-self:center;display:block;width:56px}
+.logo img{width:56px;height:auto}
+.tools{justify-self:end;display:flex;align-items:center;gap:20px;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.tools button{display:flex;align-items:center;gap:6px;min-height:44px}
+.cart{position:relative}
+.cart svg{width:18px;height:20px}
+.cart b{position:absolute;top:6px;right:-10px;min-width:16px;height:16px;border-radius:8px;background:var(--accent);color:var(--ink-inverse);font-size:10px;font-weight:600;letter-spacing:0;display:grid;place-items:center;padding:0 4px}
+.cart b[hidden]{display:none}
+@media(max-width:600px){.mbtn span,#cur{display:none}}
+
+/* NAV — desktop: horizontal menu with mega panels, as on caviar-phones.ru */
+.nav{display:none}
+.nav>div{display:flex;align-items:center}
+.nav>div>a{position:relative;display:flex;align-items:center;height:var(--hdr);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#f7f7f7;white-space:nowrap;transition:color .3s}
+.nav>div>a::after{content:"";position:absolute;left:0;right:0;bottom:calc(50% - 13px);height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.nav>div>a:hover,.nav>div.open>a,.nav>div>a[aria-current]{color:var(--accent)}
+.nav>div>a:hover::after,.nav>div.open>a::after,.nav>div>a[aria-current]::after{transform:none}
+.mega{position:fixed;left:0;right:0;top:var(--hdr);max-height:calc(100svh - var(--hdr));overflow:auto;background:var(--bg-header);border-top:1px solid var(--line);box-shadow:0 40px 80px rgba(0,0,0,.55);padding:44px var(--pad) 36px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .3s,transform .3s var(--ease),visibility 0s .3s}
+.nav>div.open .mega{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s var(--ease)}
+.mega .cols,.mega .mf{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,230px));gap:36px 40px}
+.mega h4{margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.mega ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.mega li a{font-size:14px;line-height:1.4;color:var(--soft);transition:color .3s}
+.mega li a:hover,.mega li a:focus-visible{color:var(--accent)}
+.mega .mf{margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+.mf a{display:block;font-size:12px;letter-spacing:.06em;line-height:2.1;color:var(--dim);transition:color .3s}
+.mf a:hover{color:#fff}
+.mf label{display:block;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.mf select{display:block;margin-top:10px;appearance:none;-webkit-appearance:none;width:170px;height:36px;padding:0 32px 0 12px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%23fff' stroke-opacity='.6'/%3E%3C/svg%3E") right 12px center/10px no-repeat;border:1px solid var(--line-tag);color:#fff;font:inherit;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.mf select option{background:var(--bg-header)}
+.hdr.nav-open{background-color:var(--bg-header);border-color:var(--line)}
+@media(min-width:1200px){
+ .hdr{grid-template-columns:auto minmax(0,1fr) auto;column-gap:clamp(20px,2.4vw,40px)}
+ .hdr .mbtn{display:none}
+ .hdr .logo{justify-self:start;width:50px}.hdr .logo img{width:50px}
+ .nav{display:flex;justify-content:center;gap:clamp(14px,1.9vw,32px)}
+ .mn{display:none}
+}
+
+/* MENU — dial: items sit on an arc and rotate to the gold ring */
+.mn{position:fixed;inset:0;z-index:45;visibility:hidden;transition:visibility 0s .8s}
+.mn.open{visibility:visible;transition:none}
+.mn .veil{position:absolute;inset:0;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .7s}
+.mn.open .veil{opacity:1}
+.pane{position:absolute;top:0;bottom:0;left:0;width:min(880px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-top:var(--hdr);background:linear-gradient(90deg,rgba(13,17,23,.98),rgba(13,17,23,.93));border-right:1px solid var(--line);transform:translateX(-101%);transition:transform .8s cubic-bezier(.7,0,.2,1)}
+.mn.open .pane{transform:none}
+.dial{position:relative;overflow:hidden;touch-action:none;outline:none;-webkit-user-select:none;user-select:none}
+.dial a{-webkit-user-drag:none}
+.dial a{position:absolute;left:0;top:0;white-space:nowrap;padding:8px 0;font-size:15px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s,color .4s}
+.dial a:hover,.dial a:focus-visible{color:var(--ink)}
+.dial a.on{color:var(--accent)}
+.dial .ring{position:absolute;left:0;top:0;width:9px;height:9px;border:1px solid var(--accent);border-radius:50%;pointer-events:none}
+.dial .hint{position:absolute;left:clamp(20px,3vw,40px);bottom:28px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.sub-p{display:flex;flex-direction:column;justify-content:center;padding:48px clamp(24px,4vw,56px);border-left:1px solid var(--line);overflow:auto}
+.sub-p>*{transition:opacity .45s,transform .45s}
+.sub-p.swap>*{opacity:0;transform:translateY(10px)}
+.sub-p h3{font-size:var(--fs-display-m);letter-spacing:.2em;margin:0 0 16px}
+.sub-p p{font-size:15px;max-width:340px;margin:0 0 28px}
+.sub-p ul{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}
+.sub-p li a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;letter-spacing:.04em;transition:color .3s,padding .4s}
+.sub-p li a::after{content:"→";color:var(--dim);transition:transform .4s}
+.sub-p li a:hover{color:var(--accent);padding-left:6px}
+.sub-p li a:hover::after{transform:translateX(4px);color:var(--accent)}
+.sub-p .btn{align-self:flex-start;min-width:0}
+.pane-foot{grid-column:1/-1;display:flex;gap:28px;flex-wrap:wrap;padding:18px clamp(20px,3vw,40px);border-top:1px solid var(--line);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.pane-foot a:hover{color:var(--ink)}
+.pane{grid-template-rows:minmax(0,1fr) auto}
+@media(max-width:760px){
+ .pane{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(260px,44svh) auto auto;overflow:auto}
+ .sub-p{border-left:0;border-top:1px solid var(--line);justify-content:flex-start;padding:28px 20px 32px;overflow:visible}
+ .dial .hint{display:none}
+}
+
+/* HERO SLIDER (Scene / Hero) */
+.hero{position:relative;height:100svh;min-height:560px;max-height:1000px;overflow:hidden;background:var(--bg-media);touch-action:pan-y}
+.slide{position:absolute;inset:0;display:grid;place-items:end center;text-align:center;padding:96px var(--pad) clamp(110px,14svh,150px);opacity:0;visibility:hidden;transition:opacity 1.1s,visibility 1.1s}
+.slide.on{opacity:1;visibility:visible;z-index:1}
+.slide .bg,.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide .bg{transform:scale(1.06);transition:transform 9s linear}
+.slide.on .bg{transform:scale(1)}
+.slide::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 78%,rgba(0,0,0,.5),rgba(0,0,0,.12) 70%),linear-gradient(0deg,rgba(17,17,17,.85),transparent 40%)}
+.slide .in{position:relative;z-index:2;max-width:1100px}
+.slide .in>*{opacity:0;transform:translateY(16px);transition:opacity .9s,transform .9s,letter-spacing 1.6s cubic-bezier(.2,.7,.2,1)}
+.slide.on .in>*{opacity:1;transform:none}
+.slide.on .in>:nth-child(2){transition-delay:.15s}.slide.on .in>:nth-child(3){transition-delay:.3s}.slide.on .in>:nth-child(4){transition-delay:.45s}
+.slide .t-l{letter-spacing:.34em}.slide.on .t-l{letter-spacing:.2em}
+.slide .btn{margin-top:40px}
+.hero .ctrl{position:absolute;z-index:3;left:0;right:0;bottom:28px;display:flex;align-items:center;justify-content:center;gap:24px;padding:0 var(--pad)}
+.hero .ctrl{pointer-events:none}.hero .ctrl>*{pointer-events:auto}
+.hdots{display:flex;gap:0}
+.hdots button{width:28px;height:28px;display:grid;place-items:center}
+.hdots button::before{content:"";width:6px;height:6px;border-radius:50%;border:1px solid rgba(255,255,255,.7);transition:background .3s,transform .3s}
+.hdots button[aria-current=true]::before{background:#fff;transform:scale(1.25)}
+.count{font-size:12px;letter-spacing:.24em;color:var(--soft);min-width:64px;text-align:center}
+.prog{position:absolute;z-index:3;left:0;bottom:0;height:2px;width:100%;background:var(--line)}
+.prog i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.prog i.run{animation:prog var(--dur,8s) linear forwards}
+.hero.paused .prog i{animation-play-state:paused}
+@keyframes prog{to{transform:scaleX(1)}}
+.hero .harr{position:absolute;z-index:4;right:calc(max(0px,(100% - 1440px) / 2) + var(--pad));bottom:18px;display:flex;gap:12px}
+@media(min-width:901px){.hero .harr{right:calc(max(0px,(100% - 1440px) / 2) + var(--pad) + 36px)}}
+
+
+/* SECTIONS */
+.sec{padding:clamp(80px,9vw,140px) 0;text-align:center}
+.sec>.head{padding:0 var(--pad)}
+.row-ctrl{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;max-width:1440px;margin:44px auto 28px;padding:0 var(--pad)}
+@media(min-width:901px){.row-ctrl{padding-right:calc(var(--pad) + 36px)}}
+.tabs{display:flex;gap:clamp(16px,3vw,40px);flex-wrap:wrap}
+.tabs button{font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);padding:12px 0 10px;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:#fff}
+.pager{display:flex;gap:12px}
+.rail{display:grid;grid-auto-flow:column;gap:2px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--pad);scroll-padding:0 var(--pad);overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start}
+/* product card */
+.models .rail{grid-auto-columns:clamp(230px,21vw,300px)}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;background:none;padding:28px 20px 26px;overflow:hidden}
+.card .pic{--w:clamp(200px,17vw,250px);width:var(--w);height:calc(var(--w) * 383 / 265);display:flex;align-items:center;justify-content:center}
+.card img{width:100%;height:auto;max-height:none;filter:drop-shadow(0 24px 30px rgba(0,0,0,.6));transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:translateY(-6px) scale(1.04)}
+.card .cat{font-size:11px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:22px;min-height:2.9em;line-height:1.45}
+.card h3{font-size:18px;letter-spacing:.14em;margin:6px 0 20px}
+.card .chip{margin-top:auto}
+.card.hide{display:none}
+.models .all{display:flex;justify-content:center;padding:clamp(32px,4vw,48px) var(--pad) 0}
+.empty{color:var(--dim);padding:40px}
+
+/* constructor split */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(100svh,880px)}
+.split .media{position:relative;overflow:hidden;background:#000;min-height:420px}
+.split .media img,.split .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split .txt{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:96px clamp(24px,6vw,96px);background:var(--bg2)}
+.rows{width:100%;max-width:560px;margin:36px auto 0}
+.rows a{display:block;padding:22px 0;border-bottom:1px solid var(--line);transition:background-color .3s}
+.rows a:first-child{border-top:1px solid var(--line)}
+.rows a:hover{background:rgba(255,255,255,.03)}
+.rows span{display:block;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.rows strong{font-weight:300;font-size:20px;letter-spacing:.04em}
+.btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:40px}
+
+/* video cards */
+.videos .rail{grid-auto-columns:clamp(200px,19vw,272px)}
+.vcard{position:relative;aspect-ratio:9/16;background:var(--bg-deep);overflow:hidden;text-align:left}
+.vcard img,.vcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vcard video{opacity:0;transition:opacity .5s}
+.vcard.live video{opacity:1}
+.vcard .play{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:var(--bg-glass);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;transition:transform .4s,background-color .4s}
+.vcard:hover .play{transform:scale(1.08);background:rgba(255,255,255,.18)}
+.vcard .play svg{width:18px;height:18px;margin-left:3px}
+.vcard figcaption{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 18px;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);line-height:1.5}
+.vcard figcaption b{display:block;font-weight:400;font-size:15px;color:var(--caption);letter-spacing:.14em;margin-top:2px}
+
+/* for him / her */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px}
+.vs a{position:relative;display:grid;place-items:end center;aspect-ratio:4/5;max-height:900px;width:100%;overflow:hidden;background:#000;padding:0 24px clamp(40px,6vw,88px)}
+.vs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.vs a:hover img{transform:scale(1.04)}
+.vs a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 50%)}
+.vs .in{position:relative;z-index:1;text-align:center}
+.vs .in .label{margin-bottom:14px}
+.vs .go{display:inline-block;margin-top:22px;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:4px;opacity:.85}
+
+/* news */
+.news{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;max-width:1440px;margin:48px auto 0;padding:0 var(--pad);text-align:left}
+.news a{display:flex;flex-direction:column;background:var(--bg2);transition:background-color .3s}
+.news a:hover{background:#1b1b1b}
+.news .im{aspect-ratio:4/3;overflow:hidden;background:#000}
+.news img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.news a:hover img{transform:scale(1.04)}
+.news .b{padding:22px 22px 26px;display:flex;flex-direction:column;flex:1}
+.news time{font-size:12px;font-weight:400;letter-spacing:.24em;color:var(--dim)}
+.news h3{text-transform:none;font-size:17px;letter-spacing:.02em;line-height:1.45;margin:10px 0 18px;text-wrap:pretty}
+.news .more{margin-top:auto;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+
+/* contact */
+.contact{background:var(--bg2)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1080px;margin:56px auto 0;border-top:1px solid var(--line);padding:0 var(--pad)}
+.figs>div{padding:32px 12px 0}
+.figs>div+div{border-left:1px solid var(--line)}
+.figs span{display:block;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.figs a{font-size:clamp(18px,1.8vw,24px);letter-spacing:.06em;overflow-wrap:anywhere}
+.msg{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:48px;padding:0 var(--pad)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,20px);opacity:0;background:var(--bg-inverse);color:var(--ink-inverse);padding:14px 24px;border-radius:var(--radius-pill);font-size:12px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;transition:opacity .3s,transform .3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* footer */
+.foot{border-top:1px solid var(--line);padding:72px var(--pad) 40px;background:var(--bg-header)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,2fr) minmax(0,1fr) minmax(0,1.2fr);gap:40px;max-width:1440px;margin:0 auto}
+.foot h4{margin:0 0 18px;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
+.foot ul{list-style:none;margin:0;padding:0;columns:1}
+.foot li a{display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding:5px 0;transition:color .3s}
+.foot li a:hover{color:var(--ink)}
+.foot .coll ul{columns:2;column-gap:24px}
+.foot details summary{list-style:none;cursor:default}
+.foot details summary::-webkit-details-marker{display:none}
+.brand img{width:72px;margin-bottom:24px}
+.brand p{font-size:14px;margin:0 0 6px}
+.brand a{font-size:18px;letter-spacing:.06em}
+.copy{max-width:1440px;margin:56px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+
+/* dot nav */
+.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:30;display:grid;gap:4px}
+.dots a{display:grid;place-items:center;width:28px;height:28px;position:relative}
+.dots a::before{content:"";width:6px;height:6px;border-radius:50%;border:1px solid rgba(255,255,255,.7);transition:background .3s,transform .3s}
+.dots a.on::before{background:#fff;transform:scale(1.25)}
+.dots a span{position:absolute;right:34px;white-space:nowrap;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:0;transform:translateX(6px);transition:opacity .3s,transform .3s;pointer-events:none;background:rgba(0,0,0,.6);padding:4px 10px}
+.dots a:hover span{opacity:1;transform:none}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:none;max-height:none;width:100vw;height:100svh;margin:0}
+dialog::backdrop{background:rgba(0,0,0,.92)}
+.lb{position:relative;height:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:24px clamp(12px,3vw,40px)}
+.lb .stage{height:min(88svh,900px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.lb video{height:calc(100% - 56px);max-width:100%;aspect-ratio:9/16;object-fit:contain;background:#000}
+.lb .cap{text-align:center;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+.lb .cap a{color:var(--accent);margin-left:16px}
+.lb .x{position:absolute;top:16px;right:16px;width:48px;height:48px;display:grid;place-items:center}
+.lb .x svg{width:20px;height:20px}
+
+/* reveal */
+.rise{transition:letter-spacing 1.6s cubic-bezier(.2,.7,.2,1),opacity 1.6s}
+.rise.pre{letter-spacing:.34em;opacity:.55}
+
+@media(max-width:900px){
+ .split{grid-template-columns:minmax(0,1fr);min-height:0}.split .media{min-height:min(70svh,560px)}
+ .vs{grid-template-columns:minmax(0,1fr)}.vs a{aspect-ratio:4/3}
+ .news{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.brand{grid-column:1/-1}
+ .dots{display:none}
+ .hero .harr{display:none}
+}
+@media(max-width:600px){
+ .btn{min-width:0;width:100%;max-width:340px;font-size:12px;letter-spacing:.1em;padding:0 16px}
+ .t-xl,.slide .t-l,.slide.on .t-l{letter-spacing:.12em;margin-right:-.12em}
+ .row-ctrl{justify-content:center}.pager{display:none}
+ .news{grid-template-columns:minmax(0,1fr)}
+ .figs{grid-template-columns:minmax(0,1fr)}.figs>div+div{border-left:0}.figs>div{padding:24px 0;border-bottom:1px solid var(--line)}
+ .fgrid{grid-template-columns:minmax(0,1fr);gap:0}
+ .foot details{border-bottom:1px solid var(--line)}
+ .foot details summary{cursor:pointer;padding:18px 0;display:flex;justify-content:space-between}
+ .foot details summary::after{content:"+";font-size:18px;line-height:1}
+ .foot details[open] summary::after{content:"−"}
+ .foot details h4{margin:0}
+ .foot details ul{padding-bottom:16px}
+ .foot .coll ul{columns:2}
+ .hdots{display:none}
+ .lb{grid-template-columns:minmax(0,1fr);padding:56px 8px 16px}.lb .arr{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.rise.pre{letter-spacing:inherit;opacity:1}}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+ <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mn"><i aria-hidden="true"></i><span id="mbtnT">Меню</span></button>
+ <a class="logo" href="#top" aria-label="Caviar — на главную"><img src="assets/misc/logo.svg" alt="Caviar"></a>
+ <nav class="nav" id="nav" aria-label="Основное меню"></nav>
+ <div class="tools">
+  <button id="cur" aria-label="Валюта">РУБ</button>
+  <button class="cart" id="cartBtn" aria-label="Корзина"><svg viewBox="0 0 18 20" fill="none" stroke="currentColor"><path d="M2.5 6.5h13l-1 12.5h-11z"/><path d="M6 8V4.5a3 3 0 0 1 6 0V8"/></svg><b id="cartN" hidden>0</b></button>
+ </div>
+</header>
+<div class="mn" id="mn" aria-hidden="true">
+ <div class="veil" id="mnVeil"></div>
+ <div class="pane" role="dialog" aria-modal="true" aria-label="Меню">
+  <nav class="dial" id="dial" aria-label="Разделы Caviar"><span class="ring" id="ring"></span><span class="hint">Колесо мыши или ↑ ↓</span></nav>
+  <div class="sub-p" id="subP" aria-live="polite"></div>
+  <div class="pane-foot"><a href="tel:88003334834">8 800 333 48 34</a><a href="mailto:caviar@caviar-phones.ru">caviar@caviar-phones.ru</a><span>Россия · РУБ</span></div>
+ </div>
+</div>
+<nav class="dots" id="dots" aria-label="Разделы страницы"></nav>
+
+<main id="top">
+<section class="hero" id="hero" aria-roledescription="carousel" aria-label="Главные события Caviar">
+ <div id="slides"></div>
+ <div class="harr"><button class="arr" id="hPrev" aria-label="Предыдущий слайд"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M10.5 2 4.5 8l6 6"/></svg></button>
+<button class="arr" id="hNext" aria-label="Следующий слайд"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="m5.5 2 6 6-6 6"/></svg></button></div>
+ <div class="ctrl"><div class="hdots" id="hDots" role="tablist" aria-label="Слайды"></div><div class="count" id="hCount" aria-live="polite"></div></div>
+ <div class="prog"><i id="prog"></i></div>
+</section>
+
+<section class="sec models" id="models" data-name="Модели">
+ <div class="head"><span class="label">Бестселлеры</span><h2 class="t-l rise">Популярные модели</h2><p class="lead">Ручная работа, драгоценные металлы и лимитированные тиражи. Выберите модель — или соберите свою в конструкторе.</p></div>
+ <div class="row-ctrl" style="justify-content:flex-end">
+  <div class="pager"><button class="arr" data-rail="mRail" data-dir="-1" aria-label="Назад"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M10.5 2 4.5 8l6 6"/></svg></button><button class="arr" data-rail="mRail" data-dir="1" aria-label="Вперёд"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="m5.5 2 6 6-6 6"/></svg></button></div>
+ </div>
+ <div class="rail" id="mRail" tabindex="0" aria-label="Популярные модели"></div>
+</section>
+
+<section class="split" id="constructor" data-name="Конструктор">
+ <div class="media"><img src="assets/hero/constructor.webp" alt="Задняя панель кастомного iPhone с гравировкой" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/hero/constructor.mp4" aria-hidden="true"></video></div>
+ <div class="txt">
+  <span class="label">Миллионы вариаций</span>
+  <h2 class="t-l rise">Создайте свой Caviar</h2>
+  <p class="sub">Два пути</p>
+  <div class="rows">
+   <a href="constructor.html"><span>Путь первый · Конструктор</span><strong>Соберите сами из готовых деталей</strong></a>
+   <a href="https://caviar-phones.ru/bespoke/"><span>Путь второй · Bespoke</span><strong>Единственный экземпляр с дизайнером</strong></a>
+  </div>
+  <div class="btns"><a class="btn" href="constructor.html">Открыть конструктор</a><a class="btn ring" href="https://caviar-phones.ru/bespoke/">Обсудить Bespoke</a></div>
+ </div>
+</section>
+
+<section class="sec videos" id="videos" data-name="Видео">
+ <div class="head"><span class="label">Как это выглядит в руках</span><h2 class="t-l rise">Видео с кастомизацией</h2></div>
+ <div class="row-ctrl" style="justify-content:flex-end"><div class="pager"><button class="arr" data-rail="vRail" data-dir="-1" aria-label="Назад"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M10.5 2 4.5 8l6 6"/></svg></button><button class="arr" data-rail="vRail" data-dir="1" aria-label="Вперёд"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="m5.5 2 6 6-6 6"/></svg></button></div></div>
+ <div class="rail" id="vRail" tabindex="0" aria-label="Видео"></div>
+</section>
+
+<section class="vs" id="gifts" data-name="Для него и неё" aria-label="Подарки">
+ <a href="https://caviar-phones.ru/collection-for-him/"><img src="assets/misc/for-him.webp" alt="Мужчина с телефоном Caviar" loading="lazy"><div class="in"><span class="label">Подборка</span><h2 class="t-l">Для него</h2><span class="go">Смотреть коллекцию</span></div></a>
+ <a href="https://caviar-phones.ru/collection-for-her/"><img src="assets/misc/for-her.webp" alt="Женщина с телефоном Caviar" loading="lazy"><div class="in"><span class="label">Подборка</span><h2 class="t-l">Для неё</h2><span class="go">Смотреть коллекцию</span></div></a>
+</section>
+
+<section class="sec" id="news" data-name="Новости">
+ <div class="head"><span class="label">Пресса о Caviar</span><h2 class="t-l rise">Последние новости</h2></div>
+ <div class="news" id="newsList"></div>
+ <div class="btns"><a class="btn ring" href="news.html">Все новости</a></div>
+</section>
+
+<section class="sec contact" id="contact" data-name="Контакты">
+ <div class="head"><span class="label">Персональный менеджер</span><h2 class="t-l rise">Связаться с менеджером</h2><p class="lead">Поможем выбрать модель, рассчитаем Bespoke и организуем доставку подарка точно в срок.</p></div>
+ <div class="figs">
+  <div><span>Бесплатно по России</span><a href="tel:88003334834">8 800 333 48 34</a></div>
+  <div><span>WhatsApp и Telegram</span><a href="tel:+79101040490">+7 910 104 04 90</a></div>
+  <div><span>Почта</span><a href="mailto:caviar@caviar-phones.ru">caviar@caviar-phones.ru</a></div>
+ </div>
+ <div class="msg" id="msg"></div>
+</section>
+</main>
+
+<footer class="foot">
+ <div class="fgrid" id="fgrid"></div>
+ <div class="copy"><span>Все права защищены. Caviar 2026</span><span>Россия · РУБ</span></div>
+</footer>
+
+<dialog id="lb" aria-label="Видео">
+ <div class="lb">
+  <button class="arr" id="lbPrev" aria-label="Предыдущее видео"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M10.5 2 4.5 8l6 6"/></svg></button>
+  <div class="stage"><video id="lbV" controls playsinline></video><div class="cap" id="lbCap"></div></div>
+  <button class="arr" id="lbNext" aria-label="Следующее видео"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="m5.5 2 6 6-6 6"/></svg></button>
+  <button class="x" id="lbX" aria-label="Закрыть"><svg viewBox="0 0 20 20" stroke="currentColor"><path d="m3 3 14 14M17 3 3 17"/></svg></button>
+ </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const U='https://caviar-phones.ru/';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- data from caviar-phones.ru ---------- */
+const tel=h=>/^(tel|mailto|https?):/.test(h)||/\.html/.test(h)?h:U+h;
+const MENU=[
+ ['Смартфоны','catalog/','Кастомные iPhone и Samsung: драгоценные металлы, кожа и ручная гравировка.',[['Кастом iPhone Duo','catalog/custom-iphone/iphone-duo/'],['Кастом iPhone 18 Pro/Pro Max','catalog.html'],['Кастом iPhone Air','catalog/'],['Кастом Samsung','catalog/custom-samsung/'],['Кастом Huawei','catalog/']]],
+ ['Конструктор','constructor.html','Соберите свой iPhone из готовых деталей — или создайте единственный экземпляр вместе с дизайнером.',[['Открыть конструктор','constructor.html'],['Bespoke с дизайнером','bespoke/']]],
+ ['Наличие','on-stock/','Модели, готовые к отправке, — для подарка точно в срок.',[['Все модели в наличии','on-stock/'],['В Новый год с Caviar','caviar_new_year/']]],
+ ['Коллекции','collections/','Истории, рассказанные металлом: от символов страны до автомобильных легенд.',[['Королевские цвета','collections/royal-colors/'],['Россия','collections/russia/'],['Caviar Auto','collections/auto/'],['Black Edition','collections/black-edition/promo/'],['Зодиак','collections/'],['Легенды','collections/']]],
+ ['Очки','catalog/rayban/about/','Умные очки Ray-Ban Meta в исполнении Caviar.',[['Ray-Ban × Caviar','catalog/rayban/about/'],['Одиссея','catalog/odyssey_id28893']]],
+ ['Аксессуары','catalog/cases/','Кожа, металл и детали, которые завершают образ.',[['Кожаные аксессуары','catalog/leather-goods/'],['Чехлы для iPhone','catalog/cases/'],['Корпуса Apple Watch','catalog/'],['Часы','catalog/']]],
+ ['Бренд','about.html','15 лет Caviar: знаковые модели и люди, которые их создают.',[['15 лет Caviar','about.html'],['О компании','about.html'],['Новости','news.html'],['Caviar для бизнеса','b2b.html'],['Реставрация','restoration.html']]],
+ ['Галерея','gallery.html','Живые видео моделей и знаменитые владельцы бренда.',[['Галерея Caviar','gallery.html'],['Друзья Caviar','friends.html']]],
+ ['Контакты','contacts.html','Персональный менеджер поможет выбрать модель и рассчитает Bespoke.',[['8 800 333 48 34','tel:88003334834'],['+7 910 104 04 90','tel:+79101040490'],['caviar@caviar-phones.ru','mailto:caviar@caviar-phones.ru']]]];
+const NAV=[
+ ['Бренд','',[['О бренде',[['История','about.html'],['Друзья Caviar','friends.html'],['Контакты','contacts.html'],['Новости','news.html']]],['Сервис и услуги',[['Caviar для бизнеса','b2b.html'],['Моддинг на вашем смартфоне','info/modding/'],['Реставрация','restoration.html'],['Доставка и оплата','info/payment-shipping/']]]]],
+ ['Смартфоны','',[['Кастом iPhone',[['Кастом iPhone 18 Pro/Pro Max','catalog.html'],['Кастом iPhone Duo','catalog/custom-iphone/iphone-duo/'],['Кастом iPhone Air','catalog/custom-iphone/custom-iphone-17-air/']]],['Кастом Samsung',[['Samsung Z Fold8 / Z Fold8 Ultra','catalog/custom-samsung/samsung-z-fold8/'],['Samsung Galaxy S26 Ultra','catalog/custom-samsung/samsung-s26-ultra/']]],['Другие модели',[['Кастом Huawei','catalog/custom-huawei/']]],['Подбор',[['Для Него','collection-for-him/'],['Для Нее','collection-for-her/'],['Персональный дизайн','bespoke/']]]]],
+ ['Очки','catalog/rayban/about/'],
+ ['Конструктор','constructor.html'],
+ ['Наличие','on-stock/'],
+ ['Аксессуары','',[['Кейсы для iPhone',[['Чехлы для iPhone','catalog/cases/iphone-18/'],['Все чехлы','catalog/cases/']]],['Часы',[['Корпуса Apple Watch','catalog/apple-watch-case/'],['Механические часы','catalog/caviar-watches/']]],['Изделия из кожи',[['Бифолд','catalog/leather-goods/bifold/'],['Кардхолдер','catalog/leather-goods/cardholder/'],['Портмоне из кожи крокодила','catalog/leather-goods/pouches/'],['Все изделия из кожи','catalog/leather-goods/']]],['Другое',[['Apple Airpods','catalog/caviar-airpods/'],['Кроссовки','catalog/caviar-sneakers/']]]]],
+ ['Коллекции','collections/',[['Классика Caviar',[['Королевские цвета','collections/royal-colors/'],['Black Edition','collections/black-edition/promo/'],['Генезис','collections/genesis/'],['Корона','collections/corona/']]],['Патриотизм',[['Россия','collections/russia/']]],['Технологии и инновации',[['Auto','collections/auto/'],['Флагман','collections/flagship/'],['Apple 50','collections/50-years-of-apple/'],['Легкость','collections/airline/']]],['Ювелирные и арт-дизайны',[['Сокровища Мира','collections/world-treasures/promo/'],['Легенды','collections/legends/cinema/'],['Horizon','collections/horizons/'],['Зодиак','collections/zodiac/promo/'],['Золотая коллекция','collections/gold-collection/'],['Тотем','collections/totem/']]],['Женские',[['Секрет любви','collections/secret-love/']]],['Инженерное искусство',[['Повелитель времени','collections/master-of-time/promo/'],['Инженерные усложнения','collections/grand-complications/']]],['Брутальность',[['Most Wanted','collections/most-wanted/promo/'],['Отчаянный','collections/desperado/']]]]],
+ ['Россия','collections/russia/'],
+ ['Галерея','gallery.html'],
+ ['Контакты','contacts.html']];
+const REGIONS=[['Россия',''],['Международный','https://caviar.global/'],['Великобритания','https://caviar-phone.co.uk/'],['Китай','https://caviar-cn.com/'],['Тайланд','https://caviar-thailand.com/'],['Багамы','https://caviar-phone.bs/']];
+const SLIDES=[
+ ['info','15 лет','15 лет Caviar','Знаковые модели бренда','Подробнее','about.html',1],
+ ['stock','Готовы к отправке','Caviar в наличии','Лучшие модели для срочного подарка','Выбрать в каталоге','on-stock/',1],
+ ['newyear','Новый год','В Новый год с Caviar','Подарок к каждому смартфону','Выбрать подарок','caviar_new_year/',1],
+ ['constructor','Конструктор','Конструктор Caviar','Создайте свой уникальный iPhone','Открыть конструктор','constructor.html',1],
+ ['duo','Новинка','iPhone Duo от Caviar','Новая форма вашей индивидуальности','Подробнее','catalog/custom-iphone/iphone-duo/',1],
+ ['royal','Коллекция','Королевские цвета','Пурпур, золото и эмаль','Подробнее','collections/royal-colors/',1],
+ ['russia','Коллекция','Россия','Символы страны в металле','Перейти','collections/russia/',1],
+ ['auto','Коллекция','Caviar Auto','iPhone под стать автомобилю','Смотреть коллекцию','collections/auto/',1],
+ ['black','Коллекция','Новый Black Edition','Тренды меняются. Чёрный актуален всегда','Подробнее','collections/black-edition/promo/',1],
+ ['rayban','Ray-Ban × Caviar','Умные очки','Кастом Ray-Ban Meta','Подробнее','catalog/rayban/about/',1],
+ ['samsung','Samsung','Кастом Samsung','Galaxy S26 Ultra и Z Fold 8','Подробнее','catalog/custom-samsung/',0],
+ ['leather','Аксессуары','Кожа и металл','Бифолды и кардхолдеры','Подробнее','catalog/leather-goods/',1],
+ ['cases','Аксессуары','Чехлы для iPhone','Защита в стиле Caviar','Подробнее','catalog/cases/',0],
+ ['friends','Галерея','Друзья Caviar','Знаменитые владельцы бренда','Подробнее','friends.html',0]];
+const I18='Кастом iPhone 18 Pro/Pro Max',L18='Легкий Кастом iPhone 18 Pro/Pro Max',DUO='Кастом iPhone Duo',S26='Кастом Samsung S26 Ultra',FOLD='Samsung Z Fold 8 Ultra';
+const MODELS=[[28975,DUO,'Carbon','carbon'],[28916,L18,'С Нами Бог','god-is-with-us'],[28864,I18,'Luxor','pharaoh'],[28802,I18,'Водолей','aquarius'],[28976,DUO,'Geneva','geneva'],[28943,FOLD,'Deep Purple','deep-purple'],[28984,I18,'Bentley','bentley'],[28932,I18,'Signature','signature'],[28880,DUO,'Тёмная Вишня','dark-cherry'],[28961,DUO,'Козерог','capricorn'],[28887,DUO,'Герб','gerb'],[28924,L18,'Titanium Grey','titanium-grey'],[28863,I18,'Fleur-de-Lis','king'],[28945,S26,'Identity','identity'],[28923,L18,'Gold Wine','gold-wine'],[28903,I18,'Крылья Любви','wings-of-love'],[28946,S26,'Power Line','power-line'],[28981,I18,'Porsche','porsche'],[28838,I18,'Зов Волка','fenrir'],[28888,DUO,'Маджента','magenta'],[28735,I18,'Рак','cancer'],[28980,I18,'Mercedes','mercedes'],[28835,S26,'Лев','lion'],[28939,L18,'Dragon Pearl','dragon-pearl'],[28792,'Кастом iPhone 17 Pro/Pro Max','Сертификат на модель или сумму','gift-certificate'],[28406,'Apple Watch Ultra Case','Лидер','advantage'],[28811,'Кастом iPhone Air','Монохром','air-black'],[28941,I18,'Единство','unity'],[28986,DUO,'Charm','charm'],[28805,I18,'Рыбы','pisces'],[28577,'Часы с турбийоном','Россия','russia'],[28828,I18,'Чарующий Лотос','charming-lotus'],[28882,DUO,'Titanium','titanium'],[28942,S26,'Говорит Президент','president-speaks'],[28922,L18,'Sky Blue','sky-blue'],[28944,FOLD,'Gold Emblem','gold-emblem']];
+const TABS=[['all','Все'],['i18','iPhone 18 Pro'],['duo','iPhone Duo'],['sam','Samsung'],['other','Другое']];
+const kind=c=>/18 Pro/.test(c)?'i18':/Duo/.test(c)?'duo':/Samsung/.test(c)?'sam':'other';
+const VIDEOS=[[1796969989,I18,'Luxor','best-sellers/pharaoh_id28864/'],[1796969799,'Конструктор','Individual','constructor.html'],[1796969785,I18,'Signature','best-sellers/signature_id28932/'],[1796969782,L18,'С Нами Бог','best-sellers/god-is-with-us_id28916/'],[1794253494,DUO,'Тёмная Вишня','best-sellers/dark-cherry_id28880/'],[1794253492,'Bespoke','Black Duo','bespoke/'],[1790832711,'Бифолд','Nero','catalog/nero_id28934'],[1790832702,'Кардхолдер','Vulcano','catalog/vulcano_id28937'],[1787722780,'Умные очки Ray-Ban','Одиссея','catalog/odyssey_id28893'],[1786957160,DUO,'Текучий Металл','catalog/liquid-metal_id28895']];
+const NEWS=[[801,'09.12.2026','Два самых дорогих Samsung Galaxy в мире показал бренд Caviar','caviar-unveils-the-worlds-two-most-expensive-samsung-galaxy-smartphones/'],[800,'02.12.2026','В декабре Caviar дарит покупателям смартфонов икру, фирменную ручку или сертификат','v-dekabre-caviar-darit-pokupatelyam-smartfonov-ikru-firmennuju-ruchku-ili-sertifikat/'],[798,'26.11.2026','Caviar представил конструктор эксклюзивных iPhone с патриотическим дизайном','caviar-launches-free-3d-configurator-for-custom-iphone-18-holiday-gifts/'],[797,'26.11.2026','Caviar Invites You to Create a One-of-a-Kind iPhone 18 Pro Max for Christmas and New Year','caviar-launches-free-3d-configurator-for-custom-iphone-18-pro-max-holiday-gifts/']];
+const FOOT=[['Каталог',['Кастом iPhone Duo','Кастом iPhone 18 Pro/Pro Max','Кастом iPhone Air','Корпуса Apple Watch','Кастом Samsung','Кастом Huawei','Часы','Чехлы для iPhone','Чехлы AirPods Pro 2','Кроссовки'],'catalog/'],
+ ['Коллекции',['Apple 50','Флагман','Легенды','Повелитель времени','Most Wanted','Черная коллекция','Королевские цвета','Эмираты','Сокровища мира','Секрет любви','Россия','Отчаянный','Инженерные усложнения','Легкость','Превосходство','Корона','Год змеи','Зодиак','Золотая коллекция','Визионеры','Тотем'],'collections/'],
+ ['О нас',['О компании Caviar','Контакты','Друзья Caviar'],'info/'],
+ ['Сервис и услуги',['Caviar для бизнеса','Моддинг на вашем телефоне','Реставрация','Гарантия и оферта','Доставка и оплата'],'info/']];
+const LOC={'Кастом iPhone 18 Pro/Pro Max':'catalog.html','О компании Caviar':'about.html','Контакты':'contacts.html','Друзья Caviar':'friends.html','Caviar для бизнеса':'b2b.html','Реставрация':'restoration.html'};
+const CHANNELS=['MAX','Telegram','WhatsApp','ВКонтакте'];
+
+/* ---------- header ---------- */
+const hdr=$('#hdr');
+const curs=['РУБ','USD','AED'];let ci=0;$('#cur').addEventListener('click',e=>{ci=(ci+1)%curs.length;e.currentTarget.textContent=curs[ci]});
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2400)};
+$('#cartBtn').addEventListener('click',()=>toast('Корзина пуста'));
+const playV=v=>{if(!v)return;if(!v.src){v.src=v.dataset.src;v.addEventListener('playing',()=>v.classList.add('ready'),{once:true})}const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+
+/* ---------- menu dial ---------- */
+const mn=$('#mn'),mbtn=$('#mbtn'),dial=$('#dial'),ring=$('#ring'),subP=$('#subP');
+dial.insertAdjacentHTML('beforeend',MENU.map(([t,h],i)=>`<a href="${tel(h)}" data-i="${i}" draggable="false">${t}</a>`).join(''));
+const dItems=[...dial.querySelectorAll('a')];
+let act=0,lastFocus=null;
+function layout(){
+ const W=dial.clientWidth,H=dial.clientHeight;if(!W||!H)return;
+ const R=Math.max(H*.8,420),apex=Math.max(64,Math.min(W*.3,150)),cx=apex-R,cy=H/2,step=58/R;
+ dItems.forEach((a,i)=>{const d=i-act,ang=d*step,x=cx+R*Math.cos(ang)+18,y=cy+R*Math.sin(ang)-a.offsetHeight/2;
+  a.style.transform=`translate(${x}px,${y}px)`;a.style.opacity=Math.max(0,1-Math.abs(d)*.2);a.style.visibility=Math.abs(d)>5?'hidden':'visible';a.classList.toggle('on',d===0);d===0?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+ ring.style.transform=`translate(${apex-8}px,${cy-4.5}px)`}
+function renderSub(){const [t,h,txt,links]=MENU[act];
+ subP.classList.add('swap');clearTimeout(renderSub.t);
+ renderSub.t=setTimeout(()=>{subP.innerHTML=`<span class="label">${String(act+1).padStart(2,'0')} / ${String(MENU.length).padStart(2,'0')}</span><h3>${esc(t)}</h3><p>${esc(txt)}</p><ul>${links.map(([n,l])=>`<li><a href="${tel(l)}">${esc(n)}</a></li>`).join('')}</ul><a class="btn ring" href="${tel(h)}">Перейти в раздел</a>`;subP.classList.remove('swap')},reduce?0:220)}
+function setAct(i){i=Math.max(0,Math.min(MENU.length-1,i));if(i===act&&subP.innerHTML)return;act=i;layout();renderSub();if(dial.contains(document.activeElement)&&document.activeElement!==dItems[i])dItems[i].focus({preventScroll:true})}
+function setMenu(o){mn.classList.toggle('open',o);mn.setAttribute('aria-hidden',!o);mbtn.setAttribute('aria-expanded',o);$('#mbtnT').textContent=o?'Закрыть':'Меню';hdr.classList.toggle('menu-open',o);document.documentElement.style.overflow=o?'hidden':'';
+ if(o){lastFocus=document.activeElement;layout();if(!subP.innerHTML)renderSub();setTimeout(()=>dItems[act].focus({preventScroll:true}),reduce?0:400)}else if(lastFocus)lastFocus.focus({preventScroll:true})}
+mbtn.addEventListener('click',()=>setMenu(!mn.classList.contains('open')));
+$('#mnVeil').addEventListener('click',()=>setMenu(false));
+addEventListener('keydown',e=>{if(!mn.classList.contains('open'))return;
+ if(e.key==='Escape'){setMenu(false);return}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();setAct(act+(e.key==='ArrowDown'?1:-1));dItems[act].focus({preventScroll:true})}});
+dItems.forEach((a,i)=>{a.addEventListener('focus',()=>setAct(i));a.addEventListener('click',e=>{if(i!==act){e.preventDefault();setAct(i)}})});
+let wAcc=0,wT=0;
+dial.addEventListener('wheel',e=>{e.preventDefault();const now=performance.now();if(now-wT<380)return;wAcc+=e.deltaY;if(Math.abs(wAcc)>24){setAct(act+Math.sign(wAcc));wAcc=0;wT=now}},{passive:false});
+let py=null,pMoved=false;
+dial.addEventListener('pointerdown',e=>{py=e.clientY;pMoved=false});
+dial.addEventListener('dragstart',e=>e.preventDefault());
+dial.addEventListener('pointermove',e=>{if(py===null)return;const dy=e.clientY-py;if(Math.abs(dy)>44){setAct(act+(dy<0?1:-1));py=e.clientY;pMoved=true}});
+let py0=null;dial.addEventListener('pointerdown',e=>{py0=e.clientY},true);
+addEventListener('pointerup',e=>{if(py0!==null&&!pMoved){const dy=e.clientY-py0;if(Math.abs(dy)>30){setAct(act+(dy<0?1:-1)*Math.max(1,Math.round(Math.abs(dy)/90)));pMoved=true}}py=null;py0=null});
+dial.addEventListener('click',e=>{if(pMoved){e.preventDefault();pMoved=false}},true);
+new ResizeObserver(layout).observe(dial);
+
+/* ---------- desktop nav ---------- */
+const navEl=$('#nav'),here=location.pathname.split('/').pop()||'index.html';
+const MF=`<div class="mf"><div><a href="tel:88003334834">8 800 333 48 34</a><a href="tel:+79101040490">+7 910 104 04 90</a><a href="mailto:caviar@caviar-phones.ru">CAVIAR@CAVIAR-PHONES.RU</a></div><div><a href="https://max.ru/u/f9LHodD0cOKNTjR24U3SrBr77iq-IJ02acnq_0q9-OIiOWoy6e-uougUpjY" target="_blank" rel="noopener">Max</a><a href="https://t.me/Caviar_Russia_officiall" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/79101040490" target="_blank" rel="noopener">WhatsApp</a></div><div><label>Регион<select class="reg">${REGIONS.map(([n,u])=>`<option value="${u}">${n}</option>`).join('')}</select></label></div></div>`;
+navEl.innerHTML=NAV.map(([t,h,g],i)=>{const cur=h===here||(g&&g.some(([,l])=>l.some(([,u])=>u===here)));
+ return `<div${g?' class="has"':''}><a href="${h?tel(h):'#'}"${g?` aria-haspopup="true" aria-expanded="false" aria-controls="mg${i}"`:''}${cur?' aria-current="page"':''}>${t}</a>${g?`<div class="mega" id="mg${i}"><div class="cols">${g.map(([n,l])=>`<div><h4>${esc(n)}</h4><ul>${l.map(([a,u])=>`<li><a href="${tel(u)}"${u===here?' aria-current="page"':''}>${esc(a)}</a></li>`).join('')}</ul></div>`).join('')}</div>${MF}</div>`:''}</div>`}).join('');
+const navItems=[...navEl.querySelectorAll('.has')];let navT;
+function navOpen(it){clearTimeout(navT);navItems.forEach(x=>{const o=x===it;x.classList.toggle('open',o);x.firstElementChild.setAttribute('aria-expanded',o)});hdr.classList.toggle('nav-open',!!it)}
+navItems.forEach(it=>{const a=it.firstElementChild;
+ it.addEventListener('mouseenter',()=>{clearTimeout(navT);navT=setTimeout(()=>navOpen(it),navEl.querySelector('.open')?0:90)});
+ it.addEventListener('mouseleave',()=>{clearTimeout(navT);navT=setTimeout(()=>navOpen(null),160)});
+ it.addEventListener('focusin',()=>navOpen(it));
+ it.addEventListener('focusout',e=>{if(!it.contains(e.relatedTarget))navT=setTimeout(()=>{if(!navEl.contains(document.activeElement))navOpen(null)},10)});
+ a.addEventListener('click',e=>{if(a.getAttribute('href')==='#'){e.preventDefault();navOpen(it.classList.contains('open')?null:it)}})});
+navEl.addEventListener('change',e=>{if(e.target.classList.contains('reg')&&e.target.value)location.href=e.target.value});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&navEl.querySelector('.open')){const a=navEl.querySelector('.open>a');navOpen(null);a.focus()}});
+
+/* ---------- hero slider ---------- */
+const hero=$('#hero'),DUR=8000;
+$('#slides').innerHTML=SLIDES.map(([id,lab,t,s,b,h,v],i)=>`<div class="slide" role="group" aria-roledescription="slide" aria-label="${i+1} из ${SLIDES.length}" data-i="${i}"><img class="bg" src="assets/hero/${id}.webp" alt="" ${i?'loading="lazy"':'fetchpriority="high"'}>${v?`<video muted loop playsinline preload="none" data-src="assets/hero/${id}.mp4" aria-hidden="true"></video>`:''}<div class="in"><span class="label">${lab}</span><h2 class="t-l">${t}</h2><p class="sub">${s}</p><a class="btn" href="${tel(h)}">${b}</a></div></div>`).join('');
+$('#hDots').innerHTML=SLIDES.map((s,i)=>`<button role="tab" aria-label="Слайд ${i+1}: ${s[2]}" data-i="${i}"></button>`).join('');
+const slides=[...document.querySelectorAll('.slide')],hdots=[...document.querySelectorAll('#hDots button')],prog=$('#prog');
+let cur=-1,timer=null,paused=false;
+function go(i){i=(i+slides.length)%slides.length;if(i===cur)return;
+ slides.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k!==i);s.querySelectorAll('a').forEach(a=>a.tabIndex=k===i?0:-1);const v=s.querySelector('video');if(v&&k!==i)v.pause()});
+ if(!reduce)playV(slides[i].querySelector('video'));
+ hdots.forEach((d,k)=>d.setAttribute('aria-current',k===i));
+ $('#hCount').textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+ cur=i;restart()}
+function restart(){clearTimeout(timer);prog.classList.remove('run');void prog.offsetWidth;if(reduce)return;prog.style.setProperty('--dur',DUR+'ms');prog.classList.add('run');if(!paused)timer=setTimeout(()=>go(cur+1),DUR)}
+let left=DUR,started=0;
+prog.addEventListener('animationstart',()=>{started=performance.now()});
+const pause=()=>{if(paused)return;paused=true;hero.classList.add('paused');clearTimeout(timer);left=Math.max(500,DUR-(performance.now()-started))};
+const resume=()=>{if(!paused)return;paused=false;hero.classList.remove('paused');if(!reduce){started=performance.now()-(DUR-left);timer=setTimeout(()=>go(cur+1),left)}};
+hero.addEventListener('mouseenter',pause);hero.addEventListener('mouseleave',resume);
+hero.addEventListener('focusin',pause);hero.addEventListener('focusout',resume);
+document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
+$('#hPrev').addEventListener('click',()=>go(cur-1));$('#hNext').addEventListener('click',()=>go(cur+1));
+hdots.forEach(d=>d.addEventListener('click',()=>go(+d.dataset.i)));
+hero.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+let sx=null,sy=0;
+hero.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+hero.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){go(cur+(dx<0?1:-1));if(e.pointerType==='touch'){paused=false;restart()}}});
+go(0);
+new IntersectionObserver(es=>{for(const e of es){const v=slides[cur]&&slides[cur].querySelector('video');if(e.isIntersecting){resume();if(v&&!reduce)playV(v)}else{pause();if(v)v.pause()}}},{threshold:.15}).observe(hero);
+const onScroll=()=>hdr.classList.toggle('solid',scrollY>hero.offsetHeight-80);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- rails ---------- */
+document.querySelectorAll('[data-rail]').forEach(b=>b.addEventListener('click',()=>{const r=document.getElementById(b.dataset.rail);r.scrollBy({left:+b.dataset.dir*r.clientWidth*.8,behavior:reduce?'auto':'smooth'})}));
+const railState=r=>{const btns=document.querySelectorAll(`[data-rail="${r.id}"]`);btns[0].disabled=r.scrollLeft<4;btns[1].disabled=r.scrollLeft+r.clientWidth>r.scrollWidth-4};
+document.querySelectorAll('.rail').forEach(r=>{r.addEventListener('scroll',()=>railState(r),{passive:true});r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();r.scrollBy({left:(e.key==='ArrowRight'?1:-1)*r.clientWidth*.8,behavior:reduce?'auto':'smooth'})}});new ResizeObserver(()=>railState(r)).observe(r)});
+
+/* ---------- models ---------- */
+const mRail=$('#mRail');
+const pLink=(id,s)=>id===28838?'product.html':`${U}best-sellers/${s}_id${id}/`;
+mRail.innerHTML=MODELS.map(([id,c,n,s])=>`<article class="card" data-k="${kind(c)}"><a class="pic" href="${pLink(id,s)}" aria-label="${esc(c+' '+n)}"><img src="assets/prod/${id}.webp" alt="${esc(c+' '+n)}" loading="lazy"></a><div class="cat">${esc(c)}</div><h3>${esc(n)}</h3><a class="chip" href="${pLink(id,s)}">Подробнее</a></article>`).join('');
+railState(mRail);
+
+/* ---------- videos ---------- */
+const vRail=$('#vRail');
+vRail.innerHTML=VIDEOS.map(([id,c,n],i)=>`<figure class="vcard" style="margin:0"><img src="assets/vid/${id}.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/vid/${id}.mp4"></video><button class="play" data-i="${i}" aria-label="Смотреть видео: ${esc(n)}"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5v13L14 8z"/></svg></button><figcaption>${esc(c)}<b>${esc(n)}</b></figcaption></figure>`).join('');
+if(matchMedia('(hover:hover)').matches&&!reduce)vRail.querySelectorAll('.vcard').forEach(f=>{const v=f.querySelector('video');f.addEventListener('mouseenter',()=>{if(!v.src)v.src=v.dataset.src;v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(()=>{});f.classList.add('live')});f.addEventListener('mouseleave',()=>{v.pause();f.classList.remove('live')})});
+const lb=$('#lb'),lbV=$('#lbV');let vi=0;
+const openV=i=>{vi=(i+VIDEOS.length)%VIDEOS.length;const [id,c,n,h]=VIDEOS[vi];lbV.src=`assets/vid/${id}.mp4`;lbV.poster=`assets/vid/${id}.webp`;$('#lbCap').innerHTML=`${esc(c)} · ${esc(n)}<a href="${tel(h)}">Подробнее</a>`;if(!lb.open)lb.showModal();lbV.muted=false;const p=lbV.play();if(p&&p.catch)p.catch(()=>{lbV.muted=true;lbV.play().catch(()=>{})})};
+vRail.addEventListener('click',e=>{const b=e.target.closest('.play');if(b)openV(+b.dataset.i)});
+$('#lbPrev').addEventListener('click',()=>openV(vi-1));$('#lbNext').addEventListener('click',()=>openV(vi+1));
+$('#lbX').addEventListener('click',()=>lb.close());
+lb.addEventListener('close',()=>{lbV.pause();lbV.removeAttribute('src');lbV.load()});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb'))lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')openV(vi-1);if(e.key==='ArrowRight')openV(vi+1)});
+
+/* ---------- constructor media ---------- */
+const cv=document.querySelector('#constructor video');
+new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&!reduce)playV(cv);else cv.pause()}},{threshold:.3}).observe(cv);
+
+/* ---------- news, contacts, footer ---------- */
+$('#newsList').innerHTML=NEWS.map(([im,d,t,s])=>`<a href="${U}info/news/${s}"><div class="im"><img src="assets/news/${im}.webp" alt="" loading="lazy"></div><div class="b"><time>${d}</time><h3>${esc(t)}</h3><span class="more">Подробнее</span></div></a>`).join('');
+$('#msg').innerHTML=CHANNELS.map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join('');
+$('#msg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#msg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));toast('Канал '+b.dataset.c+': +7 910 104 04 90')});
+const small=matchMedia('(max-width:600px)');
+const renderFoot=()=>{$('#fgrid').innerHTML=`<div class="brand"><img src="assets/misc/logo.svg" alt="Caviar"><p>Россия · РУБ</p><a href="tel:88003334834">8 800 333 48 34</a><p style="margin-top:6px">+7 910 104 04 90</p><p>caviar@caviar-phones.ru</p></div>`+FOOT.map(([h,items,base],i)=>`<details class="${i===1?'coll':''}" ${small.matches?'':'open'}><summary><h4>${h}</h4></summary><ul>${items.map(t=>`<li><a href="${LOC[t]||U+base}">${t}</a></li>`).join('')}</ul></details>`).join('')};
+renderFoot();small.addEventListener('change',renderFoot);
+$('#fgrid').addEventListener('click',e=>{if(!small.matches&&e.target.closest('summary'))e.preventDefault()});
+
+/* ---------- dot nav + reveal ---------- */
+const secs=[hero,...document.querySelectorAll('[data-name]')];
+hero.dataset.name='Главная';
+$('#dots').innerHTML=secs.map(s=>`<a href="#${s.id}" aria-label="${s.dataset.name}"><span>${s.dataset.name}</span></a>`).join('');
+const dotLinks=[...document.querySelectorAll('#dots a')];
+const dotIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const i=secs.indexOf(e.target);dotLinks.forEach((a,k)=>a.classList.toggle('on',k===i))}},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>dotIO.observe(s));
+if(!reduce){const rises=document.querySelectorAll('.rise');rises.forEach(r=>r.classList.add('pre'));const rIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.remove('pre');rIO.unobserve(e.target)}},{threshold:.4});rises.forEach(r=>rIO.observe(r))}
+}
+</script>
+</body>
+</html>
