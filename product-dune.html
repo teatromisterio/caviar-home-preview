@@ -149,8 +149,8 @@ p{margin:0 0 1em;color:var(--soft)}
 .idx button[aria-current=true]::before{transform:scaleY(1)}
 
 /* gallery */
-.gal{position:relative;background:var(--bg-media);width:100%;max-width:calc((100svh - var(--hdr) - 60px) * 720 / 1040);justify-self:center}
-.track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;aspect-ratio:720/1040;max-height:calc(100svh - var(--hdr) - 60px)}
+.gal{position:relative;background:var(--bg-media);width:100%;max-width:calc((100svh - var(--hdr) - 84px) * 720 / 1040);justify-self:center}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;aspect-ratio:720/1040;max-height:calc(100svh - var(--hdr) - 84px)}
 .track::-webkit-scrollbar{display:none}
 .track{clip-path:inset(0 1px)}
 /* Dune experiment: designed backdrop */
@@ -183,7 +183,7 @@ p{margin:0 0 1em;color:var(--soft)}
 .gbar i{display:block;height:100%;background:var(--accent);transition:width .5s cubic-bezier(.2,.7,.2,1)}
 
 /* buy box */
-.buy{position:sticky;top:calc(var(--hdr) + 24px);display:flex;flex-direction:column}
+.buy{position:sticky;top:calc(var(--hdr) + 24px);align-self:center;display:flex;flex-direction:column}
 .tag{align-self:flex-start;display:inline-flex;align-items:center;height:24px;padding:0 10px;background:var(--gold-800);color:var(--accent-soft);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:clamp(14px,2.4vh,22px)}
 .buy .label{margin-bottom:8px;color:var(--dim)}
 .buy h1{font-size:var(--fs-display-m);letter-spacing:.16em;margin:0 -.16em 0 0;line-height:1.15}
@@ -334,7 +334,7 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 }
 @media(max-width:800px){
  .pgrid{grid-template-columns:minmax(0,1fr)}
- .buy{position:static}
+ .buy{position:static;align-self:auto}
  .pdp{padding-left:0;padding-right:0}
  .crumbs,.buy{padding:0 var(--pad)}
  .idx{margin:0}
