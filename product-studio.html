@@ -153,24 +153,18 @@ p{margin:0 0 1em;color:var(--soft)}
 .track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;aspect-ratio:720/1040;max-height:calc(100svh - var(--hdr) - 60px)}
 .track::-webkit-scrollbar{display:none}
 .track{clip-path:inset(0 1px)}
-/* Universal dark backdrop experiment: gradient / solid only */
-:root{--st-bg:#11141b}
-body[data-bg=solid]{--st-bg:#11141b}
-body[data-bg=vert]{--st-bg:linear-gradient(180deg,#0a0c11 0%,#11141b 45%,#1c1d22 80%,#26262a 100%)}
-body[data-bg=glow]{--st-bg:radial-gradient(ellipse 85% 60% at 50% 42%,#2a2822 0%,#1a1a1c 45%,#0e1118 80%,#0a0c11 100%)}
-.studio,.gal .slide{background:var(--st-bg)}
+/* Universal dark backdrop: glow (gradient only, edges = page bg) */
+:root{--st-bg:radial-gradient(ellipse 110% 70% at 50% 42%,#2a2822 0%,#1c1b1c 38%,#14161b 62%,#11141b 82%)}
+.gal{background:#11141b}
+.studio,.gal .slide{background:#11141b var(--st-bg)}
 .gal .slide img{position:relative;object-fit:contain}
 .gal .slide.whole img{position:absolute;left:9%;top:6%;width:82%;height:68%;z-index:2}
 .gal .slide figcaption{z-index:3}
-.bgsw{position:absolute;top:16px;right:16px;z-index:4;display:flex;padding:3px;border-radius:var(--radius-pill);background:rgba(14,17,24,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14)}
-.bgsw button{height:30px;padding:0 12px;border-radius:var(--radius-pill);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72);transition:background-color .3s,color .3s}
-.bgsw button[aria-pressed=true]{background:var(--accent);color:var(--ink-900)}
 /* grid: same backdrop, many models */
 .sgrid{padding:clamp(64px,8vw,120px) var(--pad);max-width:1600px;margin:0 auto;text-align:center;border-top:1px solid var(--line)}
 .sgrid h2{font-size:var(--fs-display-m);letter-spacing:.18em;margin:10px 0 14px}
 .sgrid>p{max-width:620px;margin:0 auto 18px;color:var(--soft);font-size:15px;line-height:1.7}
-.sgrid .bgsw{position:static;display:inline-flex;margin:0 auto 36px}
-.sg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.sgrid .sg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .sg figure{position:relative;margin:0;aspect-ratio:720/1040;overflow:hidden}
 .sg img{position:absolute;left:16%;width:68%;bottom:24%;height:auto;z-index:2}
 @media(max-width:1100px){.sg{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -360,7 +354,6 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
    <div class="track" id="track" tabindex="0"></div>
    <div class="gctrl"><button class="arr" id="gPrev" aria-label="Предыдущее фото"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M10.5 2 4.5 8l6 6"/></svg></button><span class="gcount" id="gCount" aria-live="polite"></span><button class="arr" id="gNext" aria-label="Следующее фото"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="m5.5 2 6 6-6 6"/></svg></button></div>
    <div class="gbar"><i id="gBar"></i></div>
-   <div class="bgsw" role="group" aria-label="Фон"><button data-bg="solid">Солид</button><button data-bg="vert">Вертикаль</button><button data-bg="glow">Свечение</button></div>
   </div>
   <aside class="buy" aria-label="Покупка">
    <span class="tag">Новинка</span>
@@ -381,8 +374,7 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 <section class="sgrid" aria-label="Один фон для всех моделей">
  <span class="label gold">Эксперимент</span>
  <h2>Один фон — любая модель</h2>
- <p>Тот же фон под моделями из каталога: золото и серебро, светлая и тёмная кожа, карбон, эмаль. Только цвет и градиент, без объектов. Переключите вариант и сравните.</p>
- <div class="bgsw" role="group" aria-label="Фон"><button data-bg="solid">Солид</button><button data-bg="vert">Вертикаль</button><button data-bg="glow">Свечение</button></div>
+ <p>Тот же фон под моделями из каталога: золото и серебро, светлая и тёмная кожа, карбон, эмаль. Только градиент, без объектов.</p>
  <div class="sg" id="sg"></div>
 </section>
 <section class="paths" id="paths" aria-label="Два пути к своему iPhone">
@@ -541,9 +533,7 @@ track.innerHTML=SLIDES.map(([t,d],i)=>`<figure class="slide${WHOLE.includes(FR[i
 const SG=[28880,28838,28922,28961,28863,28945,28943,28406,28924,28828,28986,28976];
 $('#sg').innerHTML=SG.map(id=>`<figure class="studio"><img src="assets/prod/${id}.webp" alt="" loading="lazy"></figure>`).join('');
 $('#sg').querySelectorAll('img').forEach(im=>{const fix=()=>{if(im.naturalHeight>350)im.style.bottom='15.3%'};im.complete?fix():im.addEventListener('load',fix)});
-const bgs=document.querySelectorAll('.bgsw button');
-const setBg=k=>{document.body.dataset.bg=k;bgs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.bg===k))};
-bgs.forEach(b=>b.addEventListener('click',()=>setBg(b.dataset.bg)));setBg('solid');
+
 idx.innerHTML=SLIDES.map(([t],i)=>`<li><button data-i="${i}"><i>${String(i+1).padStart(2,'0')}</i>${esc(t)}</button></li>`).join('');
 const slides=[...track.children],ibtn=[...idx.querySelectorAll('button')];
 let cur=-1;
