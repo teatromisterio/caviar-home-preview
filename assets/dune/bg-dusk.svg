@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1040" preserveAspectRatio="xMidYMax slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1118"/><stop offset=".55" stop-color="#1c1914"/><stop offset="1" stop-color="#2a241b"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#a89874" stop-opacity=".55"/><stop offset="1" stop-color="#a89874" stop-opacity="0"/></radialGradient>
+<linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0c11" stop-opacity="0"/><stop offset="1" stop-color="#0a0c11" stop-opacity=".55"/></linearGradient>
+<linearGradient id="d0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3122"/><stop offset="1" stop-color="#221d16"/></linearGradient><linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b251b"/><stop offset="1" stop-color="#17140f"/></linearGradient><linearGradient id="d2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1914"/><stop offset="1" stop-color="#0c0d10"/></linearGradient>
+<filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .38  0 0 0 1.2 -.35"/></filter>
+</defs>
+<rect width="720" height="1040" fill="url(#sky)"/>
+<rect width="720" height="1040" fill="url(#glow)"/>
+<path d="M0 690 C150 640 290 700 430 668 S640 600 720 628 V1040 H0Z" fill="url(#d0)"/><path d="M0 690 C150 640 290 700 430 668 S640 600 720 628" fill="none" stroke="#beb397" stroke-opacity="0.35" stroke-width="1.2"/><path d="M0 790 C120 748 250 812 390 784 S610 720 720 760 V1040 H0Z" fill="url(#d1)"/><path d="M0 790 C120 748 250 812 390 784 S610 720 720 760" fill="none" stroke="#beb397" stroke-opacity="0.28" stroke-width="1.2"/><path d="M0 892 C170 850 330 924 500 884 S680 852 720 872 V1040 H0Z" fill="url(#d2)"/><path d="M0 892 C170 850 330 924 500 884 S680 852 720 872" fill="none" stroke="#beb397" stroke-opacity="0.22" stroke-width="1.2"/>
+<rect y="560" width="720" height="480" fill="url(#haze)"/>
+<rect width="720" height="1040" filter="url(#g)" opacity="0.35"/>
+</svg>
