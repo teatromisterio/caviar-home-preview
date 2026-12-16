@@ -271,8 +271,6 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 .vt.play video{opacity:1}
 .vt img{transition:transform 1.4s var(--ease)}
 .vt:hover img{transform:scale(1.05)}
-.vt .kind{position:absolute;top:12px;left:12px;z-index:1;height:22px;padding:0 9px;display:inline-flex;align-items:center;border:1px solid var(--line-tag);font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--caption);background:rgba(0,0,0,.25)}
-.vt .kind.gold{border-color:var(--accent);color:var(--accent)}
 .vt .pl{position:absolute;top:50%;left:50%;z-index:1;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:1px solid rgba(255,255,255,.7);display:grid;place-items:center;opacity:0;transform:scale(.9);transition:opacity .4s,transform .4s var(--ease);background:rgba(0,0,0,.2)}
 .vt .pl svg{width:16px;height:16px;margin-left:3px}
 .vt:hover .pl,.vt:focus-visible .pl{opacity:1;transform:none}
@@ -288,11 +286,6 @@ dialog.lb::backdrop{background:rgba(0,0,0,.8)}
 .lb .side .btns{justify-content:flex-start;flex-direction:column;align-items:stretch;margin-top:28px}
 .lb .x{position:absolute;top:14px;right:14px}
 .lb .num{font-size:12px;font-weight:400;letter-spacing:.24em;color:var(--dim);margin-bottom:16px;display:block}
-.starbtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid var(--line-tag);border-radius:var(--radius-pill);font-size:12px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;transition:border-color .3s,background-color .3s,color .3s}
-.starbtn svg{width:16px;height:16px;color:var(--accent);transition:transform .4s var(--ease)}
-.starbtn[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
-.starbtn[aria-pressed=true] svg{fill:currentColor;transform:scale(1.15)}
-.starbtn:hover{border-color:#fff}
 @media(max-width:1200px){.vgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:900px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .lb .wrap{grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:16px;overflow:auto}.lb .side{text-align:center}.lb .side .btns{align-items:center}.lb .arr{display:none}.lb video{height:min(64svh,640px)}}
@@ -412,7 +405,6 @@ dialog.lb::backdrop{background:rgba(0,0,0,.8)}
    <span class="num" id="lbN"></span>
    <h3 id="lbT"></h3>
    <p id="lbD"></p>
-   <button class="starbtn" id="lbS" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span id="lbSc"></span></button>
    <div class="btns"><a class="btn" id="lbGo" href="#">Смотреть модель</a><button class="btn ring" data-contact="Модель из галереи">Хочу такой же</button></div>
   </div>
   <button class="arr" id="lbNx" aria-label="Следующее видео"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="m6 3 5 5-5 5"/></svg></button>
@@ -598,7 +590,7 @@ let kind='all',sort='new',view=G.slice();
 const grid=$('#vgrid');
 function render(){
  view=G.filter(g=>kind==='all'||kindOf(g[1])==+kind);if(sort==='pop')view.sort((a,b)=>stars(b)-stars(a));
- grid.innerHTML=view.map((g,i)=>`<button class="vt rise" data-id="${g[0]}" aria-label="${esc(title(g[1]))}, смотреть видео"><img src="assets/gallery/${g[0]}.webp" alt="" loading="${i<10?'eager':'lazy'}"><video muted loop playsinline preload="none" data-src="assets/gallery/${g[0]}.p.mp4"></video>${kindOf(g[1])?'<span class="kind gold">Индивидуальный</span>':''}<span class="pl">${PLAY}</span></button>`).join('');
+ grid.innerHTML=view.map((g,i)=>`<button class="vt rise" data-id="${g[0]}" aria-label="${esc(title(g[1]))}, смотреть видео"><img src="assets/gallery/${g[0]}.webp" alt="" loading="${i<10?'eager':'lazy'}"><video muted loop playsinline preload="none" data-src="assets/gallery/${g[0]}.p.mp4"></video><span class="pl">${PLAY}</span></button>`).join('');
  watchRise(grid);bindHover()}
 function bindHover(){$$('.vt').forEach(t=>{const v=t.querySelector('video');
  const on=()=>{if(reduce)return;if(!v.src)v.src=v.dataset.src;const p=v.play();p&&p.then(()=>t.classList.add('play')).catch(()=>{})};
@@ -615,16 +607,12 @@ const lb=$('#lb'),lv=$('#lbV');let li=0;
 function showLb(i){li=(i+view.length)%view.length;const g=view[li];lv.poster=`assets/gallery/${g[0]}.webp`;lv.src=`assets/gallery/${g[0]}.mp4`;const p=lv.play();p&&p.catch(()=>{});
  $('#lbN').textContent=`${String(li+1).padStart(2,'0')} / ${String(view.length).padStart(2,'0')}`;$('#lbT').textContent=title(g[1]);
  $('#lbD').textContent=kindOf(g[1])?'Работа, выполненная в единственном экземпляре по индивидуальному заказу.':g[1].includes('/constructor/')?'Дизайн, собранный владельцем в конструкторе Caviar.':'Модель из коллекции Caviar — живое видео без ретуши.';
- const s=$('#lbS');s.setAttribute('aria-pressed',liked.has(g[0]));$('#lbSc').textContent=stars(g);s.setAttribute('aria-label',(liked.has(g[0])?'Убрать звезду':'Отметить звездой')+`, звёзд: ${stars(g)}`);
  const go=$('#lbGo');go.href=U+g[1].replace(/^\//,'');go.textContent=kindOf(g[1])?'О Bespoke':g[1].includes('/constructor/')?'Открыть конструктор':'Смотреть модель'}
 function openLb(i){showLb(i);lb.showModal()}
 $('#lbX').addEventListener('click',()=>lb.close());
 lb.addEventListener('close',()=>{lv.pause();lv.removeAttribute('src');lv.load()});
 $('#lbP').addEventListener('click',()=>showLb(li-1));$('#lbNx').addEventListener('click',()=>showLb(li+1));
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showLb(li-1);if(e.key==='ArrowRight')showLb(li+1)});
-$('#lbS').addEventListener('click',()=>{const g=view[li];liked.has(g[0])?liked.delete(g[0]):liked.add(g[0]);saveLikes();showLbStar();
- if(liked.has(g[0]))toast('Спасибо! Звезда учтена')});
-function showLbStar(){const g=view[li],s=$('#lbS');s.setAttribute('aria-pressed',liked.has(g[0]));$('#lbSc').textContent=stars(g)}
 let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)showLb(li+(d<0?1:-1));tx=null});
 
 watchRise();
