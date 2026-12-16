@@ -336,8 +336,10 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 @media(max-width:1000px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
  .collage{aspect-ratio:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px}
- .collage figure{position:static;width:auto;box-shadow:none}
- .collage .c1{grid-column:1/-1}
+ .collage figure,.collage .c1,.collage .c2,.collage .c3,.collage .c4,.collage .c5{position:static;width:auto;box-shadow:none}
+ .collage .c1{grid-column:1/-1;aspect-ratio:4/3}
+ #discover{padding-bottom:96px}
+ .stmt.cont{padding:140px var(--pad) 160px}
 }
 @media(max-width:600px){.models{grid-template-columns:minmax(0,1fr)}.model .im{aspect-ratio:5/4}.model .im img{width:62%}}
 
