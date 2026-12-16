@@ -289,7 +289,6 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 .model .im{position:relative;aspect-ratio:1/1;display:grid;place-items:center;background:radial-gradient(60% 55% at 50% 55%,rgba(255,255,255,.07),transparent 70%)}
 .model .im img{width:78%;height:auto;transition:transform 1.4s var(--ease)}
 .model:hover .im img{transform:scale(1.05) translateY(-6px)}
-.model .tag{position:absolute;top:18px;left:20px;font-size:11px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
 .model .tx{padding:0 28px 30px;text-align:center}
 .model h3{font-size:clamp(18px,1.6vw,24px);letter-spacing:.24em;margin:0 -.24em 8px 0}
 .model p{font-size:13px;margin:0 0 22px}
@@ -651,7 +650,7 @@ $$('.stage').forEach(initStage);
 /* models of the Auto collection, from caviar-phones.ru/collections/auto/ */
 const AUTO=[['28984','Bentley'],['28983','BMW'],['28982','Brabus'],['28981','Porsche'],['28980','Mercedes'],['28979','Lamborghini']];
 const mg=$('#models-grid');
-mg.innerHTML=AUTO.map(([id,n])=>`<article class="model rise" data-m="${id}"><div class="im"><span class="tag">Кастом</span><img src="assets/auto/${id}.webp" alt="iPhone Caviar ${esc(n)}" loading="lazy"></div><div class="tx"><h3>${esc(n)}</h3><p>iPhone 18 Pro / Pro Max</p><a class="btn ring" href="constructor.html">Открыть конструктор</a></div></article>`).join('');
+mg.innerHTML=AUTO.map(([id,n])=>`<article class="model rise" data-m="${id}"><div class="im"><img src="assets/auto/${id}.webp" alt="iPhone Caviar ${esc(n)}" loading="lazy"></div><div class="tx"><h3>${esc(n)}</h3><p>iPhone 18 Pro / Pro Max</p><a class="btn ring" href="constructor.html">Открыть конструктор</a></div></article>`).join('');
 const mq=$('#marques');
 mq.innerHTML=[['all','Все']].concat(AUTO).map(([id,n])=>`<button class="chip" data-m="${id}" aria-pressed="${id==='all'}">${esc(n)}</button>`).join('');
 mq.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const m=b.dataset.m;
