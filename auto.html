@@ -275,7 +275,9 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 .rr-hero .down::after{content:"";width:1px;height:44px;background:linear-gradient(var(--ink),transparent);animation:cue 2.4s ease-in-out infinite}
 
 .stmt{position:relative;padding:clamp(88px,11vw,160px) var(--pad);text-align:center;background:radial-gradient(90% 70% at 50% 0%,#1d1d21 0,var(--bg) 70%)}
-.stmt.cont{background:none;padding-top:clamp(32px,4vw,64px)}
+.stmt.cont{background:none;isolation:isolate;overflow:hidden;padding:clamp(220px,24vw,380px) var(--pad) clamp(220px,24vw,380px)}
+.stmt.cont .mbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 55%;z-index:-1;filter:brightness(.7);-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 22%,#000 40%,#000 60%,rgba(0,0,0,.6) 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 22%,#000 40%,#000 60%,rgba(0,0,0,.6) 78%,transparent 100%)}
+.stmt.cont p.big{text-shadow:0 2px 28px rgba(0,0,0,.65)}
 #discover{padding-bottom:clamp(180px,16vw,280px);overflow:hidden;isolation:isolate;background:#000}
 .blk{background:#000}
 #discover .stmt-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 50%;z-index:-2;filter:saturate(.85);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 40%,rgba(0,0,0,.35) 70%,transparent 90%);mask-image:linear-gradient(180deg,#000 0,#000 40%,rgba(0,0,0,.35) 70%,transparent 90%)}
@@ -295,10 +297,7 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 .collage .c5{left:44%;top:44%;width:34%;z-index:4}
 
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.models-wrap{padding:0 var(--pad) clamp(96px,12vw,180px);background:linear-gradient(180deg,#000 0,#000 30%,var(--bg) 100%)}
-.models-wrap .mhero{position:relative;isolation:isolate;margin:0 calc(var(--pad) * -1) clamp(48px,6vw,80px);padding:clamp(260px,28vw,440px) var(--pad) clamp(120px,12vw,180px)}
-.models-wrap .mbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 55%;z-index:-1;filter:brightness(.72);-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 20%,#000 40%,#000 60%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 20%,#000 40%,#000 60%,transparent 100%)}
-.models-wrap .head{position:relative;margin:0;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.models-wrap{padding:clamp(64px,8vw,120px) var(--pad) clamp(96px,12vw,180px);background:linear-gradient(180deg,#000 0,var(--bg) 60%)}
 .models-wrap .head{text-align:center;margin-bottom:clamp(48px,6vw,80px)}
 .models-wrap .head p.big{max-width:14em;margin:0 auto;font-weight:200;font-size:clamp(24px,3vw,44px);line-height:1.22;letter-spacing:.04em;text-transform:uppercase}
 .models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;max-width:var(--max);margin:0 auto}
@@ -455,15 +454,13 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 </section>
 
 <section class="stmt cont">
+ <img class="mbg" src="assets/auto/rr/models-bg.jpg" alt="" loading="lazy">
  <p class="big rise">Ручная работа, где точность и характер марки сходятся в одной детали.</p>
 </section>
 </div>
 
 <section class="models-wrap" id="models" aria-labelledby="mH">
- <div class="mhero">
-  <img class="mbg" src="assets/auto/rr/models-bg.jpg" alt="" loading="lazy">
-  <div class="head"><span class="label gold">Модели</span><h2 class="sr-only" id="mH">Модели коллекции</h2><p class="big rise">Выберите свою марку</p></div>
- </div>
+ <div class="head"><span class="label gold">Модели</span><h2 class="sr-only" id="mH">Модели коллекции</h2><p class="big rise">Выберите свою марку</p></div>
  <div class="models" id="models-grid"></div>
 </section>
 
