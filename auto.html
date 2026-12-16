@@ -265,7 +265,8 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 .cm .lead2{font-size:14px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin:-4px 0 18px}
 
 .phero.auto{place-items:end start;text-align:left}
-.phero.auto>img{object-position:70% 60%}
+.phero.auto>img{object-position:20% 55%}
+.phero.auto::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.6) 0,rgba(0,0,0,.25) 40%,transparent 60%)}
 .phero.auto .hc{max-width:640px}
 .phero.auto .lead{margin-inline:0}
 .phero.auto .btns{justify-content:flex-start}
@@ -279,6 +280,11 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 .facts b{display:block;font-weight:300;font-size:var(--fs-display-m);letter-spacing:.12em;color:var(--accent);margin-bottom:8px}
 .facts span{font-size:13px;letter-spacing:.06em;color:var(--caption)}
 
+.look{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.look figure{margin:0;overflow:hidden;background:var(--bg-ph)}
+.look img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.6s var(--ease)}
+.look figure:hover img{transform:scale(1.04)}
+.closing>img{opacity:.8;object-position:50% 40%}
 .marques{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto clamp(28px,3vw,40px)}
 .models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;max-width:var(--max);margin:0 auto}
 .model{position:relative;display:flex;flex-direction:column;background:var(--bg2);overflow:hidden;isolation:isolate;transition:opacity .5s var(--ease)}
@@ -300,7 +306,7 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 .split .media.tall{aspect-ratio:4/5}
 
 .road{position:relative;min-height:min(86svh,860px);display:grid;align-items:end;padding:clamp(72px,9vw,140px) var(--pad);overflow:hidden;isolation:isolate}
-.road>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.road>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 50%;z-index:-2}
 .road::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg) 0,rgba(17,17,17,0) 22%,rgba(17,17,17,0) 45%,rgba(17,17,17,.85) 78%,var(--bg) 100%)}
 .road .in{max-width:var(--max);margin:0 auto;width:100%}
 .road h2{margin-bottom:clamp(32px,4vw,56px);max-width:760px}
@@ -314,7 +320,9 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 @media(max-width:1000px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}.manifest{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.facts div{display:flex;align-items:baseline;gap:16px}.facts b{margin:0;min-width:64px}}
 @media(max-width:600px){
- .phero.auto>img{object-position:88% 60%}
+ .look{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.look figure:first-child{grid-column:1/-1}.look figure:first-child img{aspect-ratio:4/3;object-position:50% 30%}
+ .phero.auto>img{object-position:70% 50%;height:62%}
+ .phero.auto::before{background:linear-gradient(180deg,transparent 0,transparent 30%,var(--bg) 62%)}
  .models{grid-template-columns:minmax(0,1fr)}
  .model .im{aspect-ratio:5/4}.model .im img{width:62%}
  .marques{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad) * -1);padding:4px var(--pad)}
@@ -437,6 +445,12 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
  </div>
 </section>
 
+<section class="look" aria-label="Атмосфера коллекции">
+ <figure class="rise"><img src="assets/auto/look-1.jpg" alt="Силуэт в вечернем платье рядом с фарой автомобиля" loading="lazy"></figure>
+ <figure class="rise"><img src="assets/auto/look-2.jpg" alt="Решётка радиатора бронзового автомобиля в движении" loading="lazy"></figure>
+ <figure class="rise"><img src="assets/auto/look-3.jpg" alt="Профиль бронзового внедорожника в тёплой дымке" loading="lazy"></figure>
+</section>
+
 <section class="sec tight" id="models" aria-labelledby="mH">
  <div class="sec-h"><span class="label">Модели</span><h2 class="t-l rise" id="mH">Выберите марку</h2></div>
  <div class="marques" id="marques" role="group" aria-label="Марка"></div>
@@ -444,7 +458,7 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 </section>
 
 <div class="split rev">
- <div class="media tall rise"><img src="assets/auto/materials.jpg" alt="Стёганая кожа, кованый карбон и шлифованный металл" loading="lazy"></div>
+ <div class="media tall rise"><img src="assets/auto/interior.jpg" alt="Салон со стёганой кожей в тёмно-зелёной дымке" loading="lazy"></div>
  <div class="txt rise">
   <span class="label gold">Материалы</span>
   <h2 class="t-l">Как в салоне</h2>
@@ -459,7 +473,7 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 </div>
 
 <section class="road">
- <img src="assets/auto/road.jpg" alt="" loading="lazy">
+ <img src="assets/auto/tail.jpg" alt="" loading="lazy">
  <div class="in">
   <span class="label gold rise">Индивидуализация</span>
   <h2 class="t-l rise">Соберите свой телефон, как комплектацию автомобиля</h2>
@@ -472,6 +486,7 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 </section>
 
 <section class="closing">
+ <img src="assets/auto/gt.jpg" alt="" loading="lazy">
  <span class="label gold rise">Подарок автомобилисту</span>
  <h2 class="t-l rise">Не нашли свою марку?</h2>
  <p class="lead rise">Мастерская Caviar создаст дизайн под ваш автомобиль в единственном экземпляре. Расскажите менеджеру о машине — мы предложим эскиз.</p>
