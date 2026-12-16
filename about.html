@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
-<meta name="robots" content="noindex,nofollow">
+<head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>О компании Caviar · 15 лет — Caviar</title>
@@ -389,17 +388,37 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 
 /* footer */
 .foot{border-top:1px solid var(--line);padding:72px var(--pad) 40px;background:var(--bg-header)}
-.fgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,2fr) minmax(0,1fr) minmax(0,1.2fr);gap:40px;max-width:1440px;margin:0 auto}
-.foot h4{margin:0 0 18px;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
+.fgrid{display:grid;grid-template-columns:minmax(200px,auto) auto auto auto;justify-content:space-between;column-gap:clamp(32px,4vw,72px);row-gap:40px;max-width:1440px;margin:0 auto;align-items:start}
+.foot h4{margin:0 0 20px;font-size:12px;font-weight:600;line-height:1.35;letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
 .foot ul{list-style:none;margin:0;padding:0;columns:1}
-.foot li a{display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding:5px 0;transition:color .3s}
+.foot li+li{margin-top:12px}
+.foot li a{display:inline-block;font-size:12px;line-height:1.35;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);transition:color .3s}
 .foot li a:hover{color:var(--ink)}
-.foot .coll ul{columns:2;column-gap:24px}
+.foot .ccols{display:flex;gap:clamp(28px,3vw,48px)}
+.foot .coll .ccols ul{columns:auto}
+.fstack{display:flex;flex-direction:column;gap:44px}
 .foot details summary{list-style:none;cursor:default}
 .foot details summary::-webkit-details-marker{display:none}
-.brand img{width:72px;margin-bottom:24px}
-.brand p{font-size:14px;margin:0 0 6px}
-.brand a{font-size:18px;letter-spacing:.06em}
+.brand{display:flex;flex-direction:column;align-items:flex-start}
+.brand .bmain{display:flex;flex-direction:column;align-items:flex-start}
+.brand img{display:block;width:72px;margin:-8px 0 20px -9px}
+.brand .loc{display:inline-flex;align-items:center;gap:8px;margin:0 0 22px;padding:0;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);transition:color .3s}
+.brand .loc:hover{color:var(--ink)}
+.brand .loc svg{width:9px;height:9px;transition:transform .3s}
+.brand .loc:hover svg{transform:translateY(1px)}
+.brand .tel{font-size:20px;line-height:1.2;letter-spacing:.06em;color:var(--ink)}
+.brand .tel-n{margin:6px 0 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.brand dl{margin:24px 0 0;display:grid;gap:14px}
+.brand dl div{display:grid;gap:3px}
+.brand dt{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.brand dd{margin:0;font-size:14px;letter-spacing:.04em}
+.brand dd a{color:var(--soft);transition:color .3s}
+.brand dd a:hover{color:var(--ink)}
+.brand dd i{font-style:normal;color:var(--line-tag);margin:0 8px}
+@media(max-width:1360px){.foot .fgrid{grid-template-columns:repeat(3,auto)}.foot .brand{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;column-gap:clamp(40px,6vw,88px);row-gap:24px;padding-bottom:36px;border-bottom:1px solid var(--line)}.brand img{margin:-8px 0 0 -9px}.brand dl{margin:0;grid-auto-flow:column;column-gap:clamp(32px,4vw,56px)}}
+@media(max-width:1100px){.foot .fgrid{grid-template-columns:repeat(2,auto);justify-content:start;column-gap:clamp(48px,9vw,112px)}.fstack{display:contents}}
+@media(max-width:760px){.foot .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fstack{display:flex}.foot .brand{order:-2}.foot .coll{grid-column:1/-1;order:-1}.brand dl{grid-auto-flow:row}}
+@media(max-width:600px){.foot .fgrid{grid-template-columns:minmax(0,1fr)}.foot .brand{flex-direction:column;row-gap:0;border-bottom:0;padding-bottom:28px}.brand img{margin:-8px 0 20px -9px}.foot .coll{grid-column:auto;order:0}.fstack{display:contents}.foot .ccols{flex-direction:column;gap:10px}.foot li+li{margin-top:10px}}
 .copy{max-width:1440px;margin:56px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
 
 @media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.brand{grid-column:1/-1}}
@@ -876,7 +895,12 @@ $('#stars').innerHTML=STARS.map(([im,n,d])=>`<article class="star rise"><img src
 watchRise();
 
 const small=matchMedia('(max-width:600px)');
-const renderFoot=()=>{$('#fgrid').innerHTML=`<div class="brand"><img src="assets/misc/logo.svg" alt="Caviar"><p>Россия · РУБ</p><a href="tel:88003334834">8 800 333 48 34</a><p style="margin-top:6px">+7 910 104 04 90</p><p>caviar@caviar-phones.ru</p></div>`+FOOT.map(([h,items,base],i)=>`<details class="${i===1?'coll':''}" ${small.matches?'':'open'}><summary><h4>${h}</h4></summary><ul>${items.map(t=>`<li><a href="${LOC[t]||U+base}">${t}</a></li>`).join('')}</ul></details>`).join('')};
+const renderFoot=()=>{const li=l=>`<ul>${l.map(t=>`<li><a href="${LOC[t]||U+FOOT[1][2]}">${t}</a></li>`).join('')}</ul>`;
+ const det=([h,items,base],cls='',body)=>`<details class="${cls}" ${small.matches?'':'open'}><summary><h4>${h}</h4></summary>${body||`<ul>${items.map(t=>`<li><a href="${LOC[t]||U+base}">${t}</a></li>`).join('')}</ul>`}</details>`;
+ const C=FOOT[1][1],half=Math.ceil(C.length/2);
+ $('#fgrid').innerHTML=`<div class="brand"><img src="assets/misc/logo.svg" alt="Caviar"><div class="bmain"><button type="button" class="loc" data-loc>Россия · <span>РУБ</span><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" aria-hidden="true"><path d="m1 3 4 4 4-4"/></svg></button><a class="tel" href="tel:88003334834">8 800 333 48 34</a><p class="tel-n">Бесплатно по России</p></div><dl><div><dt>Телефон</dt><dd><a href="tel:+79101040490">+7 910 104 04 90</a></dd></div><div><dt>Почта</dt><dd><a href="mailto:caviar@caviar-phones.ru">caviar@caviar-phones.ru</a></dd></div><div><dt>Мессенджеры</dt><dd><a href="contacts.html">Telegram</a><i>·</i><a href="contacts.html">WhatsApp</a></dd></div></dl></div>`
+ +det(FOOT[0])+det(FOOT[1],'coll',`<div class="ccols">${li(C.slice(0,half))}${li(C.slice(half))}</div>`)+`<div class="fstack">${det(FOOT[2])}${det(FOOT[3])}</div>`;
+ const lb=$('#fgrid [data-loc]'),cu=document.getElementById('cur');if(lb){if(cu)lb.querySelector('span').textContent=cu.textContent;lb.addEventListener('click',()=>{if(cu){cu.click();lb.querySelector('span').textContent=cu.textContent}else location.href='contacts.html'})}};
 renderFoot();small.addEventListener('change',renderFoot);
 $('#fgrid').addEventListener('click',e=>{if(!small.matches&&e.target.closest('summary'))e.preventDefault()});
 }
