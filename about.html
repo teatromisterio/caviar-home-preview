@@ -140,7 +140,7 @@ p{margin:0 0 1em;color:var(--soft)}
 }
 
 /* ---------- INFO PAGES: shared ---------- */
-.crumbs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:11px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin:0 0 clamp(28px,4vw,48px);padding:0;list-style:none}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;font-size:11px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin:0 0 clamp(28px,4vw,48px);padding:0;list-style:none}
 .crumbs li+li::before{content:"/";margin-right:10px;color:var(--line-tag)}
 .crumbs a:hover{color:var(--ink)}
 .crumbs [aria-current]{color:var(--soft)}
@@ -370,7 +370,7 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
  .ahero .pic{order:-1;aspect-ratio:4/5;max-height:76svh}
  .ahero .pic::after{background:linear-gradient(0deg,var(--bg),transparent 35%)}
  .ahero .hc{padding:8px var(--pad) 56px;text-align:center}
- .ahero .crumbs{position:absolute;top:calc(var(--hdr) + 14px);left:0;right:0;justify-content:center}
+ .ahero .crumbs{position:absolute;top:calc(var(--hdr) + 14px);left:0;right:0;padding:0 var(--pad);justify-content:flex-start}
  .ahero .btns{justify-content:center}.ahero .lead{margin-inline:auto}
  .story,.world,.ach{grid-template-columns:minmax(0,1fr)}
  .story .date,.ach .pics{position:static}
