@@ -275,12 +275,13 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 .rr-hero .down::after{content:"";width:1px;height:44px;background:linear-gradient(var(--ink),transparent);animation:cue 2.4s ease-in-out infinite}
 
 .stmt{position:relative;padding:clamp(88px,11vw,160px) var(--pad);text-align:center;background:radial-gradient(90% 70% at 50% 0%,#1d1d21 0,var(--bg) 70%)}
+.stmt.cont{background:none;padding-top:clamp(8px,1.5vw,24px)}
 #discover{padding-bottom:clamp(48px,5vw,72px)}
 .stmt.lo{background:radial-gradient(90% 70% at 50% 100%,#1d1d21 0,var(--bg) 70%)}
 .stmt p.big{max-width:15em;margin:0 auto;font-weight:200;font-size:clamp(26px,3.6vw,54px);line-height:1.22;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
 .stmt .btns{justify-content:center;margin-top:clamp(40px,5vw,64px)}
 
-.collage{position:relative;width:min(100% - 2 * var(--pad),1180px);margin:0 auto clamp(24px,4vw,56px);aspect-ratio:16/10}
+.collage{position:relative;width:min(100% - 2 * var(--pad),1180px);margin:0 auto;aspect-ratio:16/9.3}
 .collage figure{position:absolute;margin:0;aspect-ratio:5/4;overflow:hidden;background:var(--bg-ph);box-shadow:0 30px 70px rgba(0,0,0,.6)}
 .collage img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
 .collage figure:hover img{transform:scale(1.04)}
@@ -436,7 +437,7 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
  <figure class="c5 rise"><img src="assets/auto/rr/gold-cam.jpg" alt="Золотая гравированная камерная площадка iPhone Caviar" loading="lazy"></figure>
 </section>
 
-<section class="stmt">
+<section class="stmt cont">
  <p class="big rise">Ручная работа, где точность и характер марки сходятся в одной детали.</p>
 </section>
 
