@@ -306,24 +306,33 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 .model .btns{flex-direction:column;align-items:center;gap:10px}
 .model .btn{min-width:0;width:100%;max-width:300px;white-space:nowrap}
 
-.more{padding:clamp(80px,10vw,140px) var(--pad);background:#0b0c0f}
-.more .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);max-width:var(--max);margin:0 auto}
-.more a,.more button{display:block;text-align:left;color:inherit;background:none;border:0;padding:0;font:inherit;cursor:pointer}
-.more .im{overflow:hidden;aspect-ratio:5/4;background:var(--bg-ph)}
-.more .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
-.more a:hover .im img,.more button:hover .im img{transform:scale(1.05)}
-.more h3{font-size:15px;letter-spacing:.2em;margin:24px 0 10px}
-.more p{font-size:14px;color:var(--caption);margin:0}
-.more .go{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
-.more .go::after{content:"→";transition:transform .4s var(--ease)}
-.more a:hover .go::after,.more button:hover .go::after{transform:translateX(5px)}
 
+.gift-h{padding:clamp(8px,1.5vw,24px) var(--pad) clamp(48px,6vw,80px);text-align:center}
+.gift-h h2{max-width:15em;margin:0 auto;font-weight:200;font-size:clamp(26px,3.6vw,54px);line-height:1.22;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.paths{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line);background:var(--bg)}
+.path{display:flex;flex-direction:column;text-align:center}
+.path+.path{border-left:1px solid var(--line)}
+.path .scene{position:relative;display:grid;place-items:center;aspect-ratio:16/11.7;max-height:78svh;overflow:hidden;background:var(--bg-media);isolation:isolate;color:inherit}
+.path .scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04);transition:transform 1.6s var(--ease)}
+.path .scene:hover img{transform:scale(1)}
+.path .veil{position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.18);transition:background-color .6s}
+.path .scene:hover .veil{background:rgba(0,0,0,.32)}
+.path .pcopy{padding:24px;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.path .pre{margin:0 0 18px;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.path .title{font-size:var(--fs-display-l);letter-spacing:.2em;margin:0 -.2em 22px 0;color:var(--ink)}
+.path .post{margin:0;font-size:17px;letter-spacing:.3em;margin-right:-.3em;text-transform:uppercase;color:var(--ink)}
+.facts{margin:0;padding:clamp(40px,5vw,64px) clamp(24px,8vw,120px) 0;flex:1}
+.facts div{padding:26px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border-bottom:0}
+.facts dt{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.facts dd{margin:0;font-size:clamp(18px,1.7vw,24px);letter-spacing:.04em;color:var(--ink)}
+.path .go{padding:24px 24px clamp(56px,6vw,96px)}
+@media(max-width:900px){.paths{grid-template-columns:minmax(0,1fr)}.path+.path{border-left:0;border-top:1px solid var(--line)}.path .scene{aspect-ratio:4/3}}
 @media(max-width:1000px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
  .collage{aspect-ratio:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px}
  .collage figure{position:static;width:auto;box-shadow:none}
  .collage .c1{grid-column:1/-1}
- .more .grid{grid-template-columns:minmax(0,1fr);gap:48px}
 }
 @media(max-width:600px){.models{grid-template-columns:minmax(0,1fr)}.model .im{aspect-ratio:5/4}.model .im img{width:62%}}
 
@@ -446,16 +455,20 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
  <div class="models" id="models-grid"></div>
 </section>
 
-<section class="stmt lo">
- <p class="big rise">Редкая вещь — для тех, кто знает толк в автомобилях.</p>
- <div class="btns rise"><a class="btn" href="constructor.html">Открыть конструктор</a><button class="btn ring" data-contact="Коллекция Auto: индивидуальный дизайн">Обсудить Bespoke</button></div>
+<section class="gift-h" aria-labelledby="giftH">
+ <h2 class="rise" id="giftH">Роскошный подарок автомобилисту</h2>
 </section>
 
-<section class="more" aria-label="Дальше">
- <div class="grid">
-  <a class="rise" href="constructor.html"><div class="im"><img src="assets/auto/rr/bmw.jpg" alt="" loading="lazy"></div><h3>Конструктор</h3><p>Соберите модель онлайн: корпус, материалы, эмблема и гравировка.</p><span class="go">Открыть</span></a>
-  <button class="rise" data-contact="Коллекция Auto: Bespoke"><div class="im"><img src="assets/auto/rr/maybach.jpg" alt="" loading="lazy"></div><h3>Bespoke</h3><p>Дизайн под ваш автомобиль в единственном экземпляре.</p><span class="go">Обсудить</span></button>
-  <button class="rise" data-contact="Коллекция Auto: подарок"><div class="im"><img src="assets/auto/rr/brabus.jpg" alt="" loading="lazy"></div><h3>Подарок автомобилисту</h3><p>Поможем выбрать модель и оформим к нужной дате.</p><span class="go">Подобрать</span></button>
+<section class="paths" aria-label="Два пути к своему телефону">
+ <div class="path">
+  <a class="scene" href="constructor.html"><img src="assets/fenrir/path-constructor.webp" alt="Эмблема Porsche на корпусе из конструктора" loading="lazy"><div class="veil"></div><div class="pcopy"><p class="pre rise">Путь первый</p><h3 class="title rise">Конструктор</h3><p class="post rise">Соберите сами</p></div></a>
+  <dl class="facts"><div class="rise"><dt>Автор</dt><dd>Вы</dd></div><div class="rise"><dt>Из чего</dt><dd>Детали конструктора</dd></div><div class="rise"><dt>Экземпляр</dt><dd>Ваша комбинация</dd></div><div class="rise"><dt>Упаковка</dt><dd>Classic</dd></div><div class="rise"><dt>Начало</dt><dd>Сейчас, в конструкторе</dd></div></dl>
+  <div class="go"><a class="btn" href="constructor.html">Открыть конструктор</a></div>
+ </div>
+ <div class="path">
+  <button class="scene" type="button" data-contact="Коллекция Auto: Bespoke" style="border:0;padding:0;width:100%;font:inherit;cursor:pointer"><img src="assets/fenrir/path-bespoke.webp" alt="Дизайнер Caviar рисует эскиз корпуса от руки" loading="lazy"><div class="veil"></div><div class="pcopy"><p class="pre rise">Путь второй</p><h3 class="title rise">Bespoke</h3><p class="post rise">Создайте с дизайнером</p></div></button>
+  <dl class="facts"><div class="rise"><dt>Автор</dt><dd>Вы и дизайнер Caviar</dd></div><div class="rise"><dt>Из чего</dt><dd>Любые решения</dd></div><div class="rise"><dt>Экземпляр</dt><dd>Единственный в мире</dd></div><div class="rise"><dt>Упаковка</dt><dd>Supreme</dd></div><div class="rise"><dt>Начало</dt><dd>С разговора с менеджером</dd></div></dl>
+  <div class="go"><button class="btn ring" type="button" data-contact="Коллекция Auto: Bespoke">Обсудить Bespoke</button></div>
  </div>
 </section>
 </main>
