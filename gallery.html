@@ -271,10 +271,6 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 .vt.play video{opacity:1}
 .vt img{transition:transform 1.4s var(--ease)}
 .vt:hover img{transform:scale(1.05)}
-.vt::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 34%);pointer-events:none}
-.vt .meta{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--caption)}
-.vt .meta span{display:inline-flex;align-items:center;gap:6px}
-.vt .meta svg{width:13px;height:13px;color:var(--accent)}
 .vt .kind{position:absolute;top:12px;left:12px;z-index:1;height:22px;padding:0 9px;display:inline-flex;align-items:center;border:1px solid var(--line-tag);font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--caption);background:rgba(0,0,0,.25)}
 .vt .kind.gold{border-color:var(--accent);color:var(--accent)}
 .vt .pl{position:absolute;top:50%;left:50%;z-index:1;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:1px solid rgba(255,255,255,.7);display:grid;place-items:center;opacity:0;transform:scale(.9);transition:opacity .4s,transform .4s var(--ease);background:rgba(0,0,0,.2)}
@@ -602,7 +598,7 @@ let kind='all',sort='new',view=G.slice();
 const grid=$('#vgrid');
 function render(){
  view=G.filter(g=>kind==='all'||kindOf(g[1])==+kind);if(sort==='pop')view.sort((a,b)=>stars(b)-stars(a));
- grid.innerHTML=view.map((g,i)=>`<button class="vt rise" data-id="${g[0]}" aria-label="${esc(title(g[1]))}, смотреть видео"><img src="assets/gallery/${g[0]}.webp" alt="" loading="${i<10?'eager':'lazy'}"><video muted loop playsinline preload="none" data-src="assets/gallery/${g[0]}.p.mp4"></video>${kindOf(g[1])?'<span class="kind gold">Индивидуальный</span>':''}<span class="pl">${PLAY}</span><span class="meta"><span>${esc(title(g[1]))}</span><span>${STAR}${stars(g)}</span></span></button>`).join('');
+ grid.innerHTML=view.map((g,i)=>`<button class="vt rise" data-id="${g[0]}" aria-label="${esc(title(g[1]))}, смотреть видео"><img src="assets/gallery/${g[0]}.webp" alt="" loading="${i<10?'eager':'lazy'}"><video muted loop playsinline preload="none" data-src="assets/gallery/${g[0]}.p.mp4"></video>${kindOf(g[1])?'<span class="kind gold">Индивидуальный</span>':''}<span class="pl">${PLAY}</span></button>`).join('');
  watchRise(grid);bindHover()}
 function bindHover(){$$('.vt').forEach(t=>{const v=t.querySelector('video');
  const on=()=>{if(reduce)return;if(!v.src)v.src=v.dataset.src;const p=v.play();p&&p.then(()=>t.classList.add('play')).catch(()=>{})};
@@ -627,7 +623,7 @@ lb.addEventListener('close',()=>{lv.pause();lv.removeAttribute('src');lv.load()}
 $('#lbP').addEventListener('click',()=>showLb(li-1));$('#lbNx').addEventListener('click',()=>showLb(li+1));
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showLb(li-1);if(e.key==='ArrowRight')showLb(li+1)});
 $('#lbS').addEventListener('click',()=>{const g=view[li];liked.has(g[0])?liked.delete(g[0]):liked.add(g[0]);saveLikes();showLbStar();
- const t=grid.querySelector(`[data-id="${g[0]}"] .meta span:last-child`);if(t)t.innerHTML=STAR+stars(g);if(liked.has(g[0]))toast('Спасибо! Звезда учтена')});
+ if(liked.has(g[0]))toast('Спасибо! Звезда учтена')});
 function showLbStar(){const g=view[li],s=$('#lbS');s.setAttribute('aria-pressed',liked.has(g[0]));$('#lbSc').textContent=stars(g)}
 let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)showLb(li+(d<0?1:-1));tx=null});
 
