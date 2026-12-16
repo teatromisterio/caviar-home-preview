@@ -315,9 +315,9 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 .path .scene{position:relative;display:grid;place-items:center;aspect-ratio:16/11.7;max-height:78svh;overflow:hidden;background:var(--bg-media);isolation:isolate;color:inherit}
 .path .scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04);transition:transform 1.6s var(--ease)}
 .path .scene:hover img{transform:scale(1)}
-.path .veil{position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.18);transition:background-color .6s}
-.path .scene:hover .veil{background:rgba(0,0,0,.32)}
-.path .pcopy{padding:24px;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.path .veil{position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 45% at 50% 50%,rgba(0,0,0,.45),rgba(0,0,0,0) 100%),rgba(0,0,0,.5);transition:opacity .6s}
+.path .scene:hover .veil{opacity:.85}
+.path .pcopy{padding:24px;text-shadow:0 2px 24px rgba(0,0,0,.7)}
 .path .pre{margin:0 0 18px;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .path .title{font-size:var(--fs-display-l);letter-spacing:.2em;margin:0 -.2em 22px 0;color:var(--ink)}
 .path .post{margin:0;font-size:17px;letter-spacing:.3em;margin-right:-.3em;text-transform:uppercase;color:var(--ink)}
