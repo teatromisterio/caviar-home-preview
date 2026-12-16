@@ -279,20 +279,15 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 .stmt p.big{max-width:15em;margin:0 auto;font-weight:200;font-size:clamp(26px,3.6vw,54px);line-height:1.22;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
 .stmt .btns{justify-content:center;margin-top:clamp(40px,5vw,64px)}
 
-.frame{position:relative;margin:0;background:#000;overflow:hidden}
-.frame img{display:block;width:100%;height:min(100svh,62vw);object-fit:cover}
-.frame.inset{padding:0 var(--pad);background:transparent}
-.frame.inset img{max-width:var(--max);margin:0 auto;height:auto;aspect-ratio:16/9}
-.frame figcaption{position:absolute;left:var(--pad);bottom:clamp(20px,3vw,36px);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--caption)}
-.frame.inset figcaption{left:calc(var(--pad) * 2)}
-
-.collage{position:relative;max-width:var(--max);margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(12,minmax(0,1fr));aspect-ratio:12/11}
-.collage figure{margin:0;overflow:hidden;background:var(--bg-ph);box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.collage{position:relative;width:min(100% - 2 * var(--pad),1180px);margin:clamp(24px,4vw,64px) auto clamp(40px,6vw,96px);aspect-ratio:16/10}
+.collage figure{position:absolute;margin:0;aspect-ratio:5/4;overflow:hidden;background:var(--bg-ph);box-shadow:0 30px 70px rgba(0,0,0,.6)}
 .collage img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
 .collage figure:hover img{transform:scale(1.04)}
-.collage .c1{grid-column:1/7;grid-row:2/9;z-index:2}
-.collage .c2{grid-column:6/13;grid-row:1/6;z-index:1}
-.collage .c3{grid-column:5/11;grid-row:6/13;z-index:3}
+.collage .c1{left:0;top:6%;width:36%;z-index:2}
+.collage .c2{left:30%;top:0;width:30%;z-index:1}
+.collage .c3{left:62%;top:10%;width:38%;z-index:2}
+.collage .c4{left:8%;top:50%;width:32%;z-index:3}
+.collage .c5{left:44%;top:44%;width:34%;z-index:4}
 
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .models-wrap{padding:clamp(96px,12vw,180px) var(--pad);background:linear-gradient(180deg,var(--bg) 0,#141519 50%,var(--bg) 100%)}
@@ -323,11 +318,9 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 
 @media(max-width:1000px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
- .frame img{height:auto;aspect-ratio:4/5}
- .collage{aspect-ratio:auto;grid-template-rows:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px}
- .collage .c1,.collage .c2,.collage .c3{grid-column:auto;grid-row:auto}
+ .collage{aspect-ratio:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px}
+ .collage figure{position:static;width:auto;box-shadow:none}
  .collage .c1{grid-column:1/-1}
- .collage figure{aspect-ratio:4/5;box-shadow:none}
  .more .grid{grid-template-columns:minmax(0,1fr);gap:48px}
 }
 @media(max-width:600px){.models{grid-template-columns:minmax(0,1fr)}.model .im{aspect-ratio:5/4}.model .im img{width:62%}}
@@ -434,24 +427,16 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
  <div class="btns rise"><a class="btn ring" href="#models">Смотреть модели</a></div>
 </section>
 
-<figure class="frame">
- <img src="assets/auto/rr/ferrari.jpg" alt="iPhone Caviar Signature Ferrari с кованым карбоном" loading="lazy">
- <figcaption>Signature Ferrari</figcaption>
-</figure>
-
-<figure class="frame inset">
- <img src="assets/auto/rr/maybach-cam.jpg" alt="Золотая гравированная камерная площадка iPhone Caviar Maybach" loading="lazy">
- <figcaption>Signature Maybach</figcaption>
-</figure>
+<section class="collage" aria-label="Детали коллекции">
+ <figure class="c1 rise"><img src="assets/auto/rr/ferrari.jpg" alt="iPhone Caviar Signature Ferrari с кованым карбоном" loading="lazy"></figure>
+ <figure class="c2 rise"><img src="assets/auto/rr/lambo.jpg" alt="Эмблема Lamborghini на кованом карбоне" loading="lazy"></figure>
+ <figure class="c3 rise"><img src="assets/auto/rr/bentley.jpg" alt="iPhone Caviar Signature Bentley с синей кожей" loading="lazy"></figure>
+ <figure class="c4 rise"><img src="assets/auto/rr/rr-plate.jpg" alt="Шлифованный титан и шильд Range Rover" loading="lazy"></figure>
+ <figure class="c5 rise"><img src="assets/auto/rr/gold-cam.jpg" alt="Золотая гравированная камерная площадка iPhone Caviar" loading="lazy"></figure>
+</section>
 
 <section class="stmt">
  <p class="big rise">Ручная работа, где точность и характер марки сходятся в одной детали.</p>
-</section>
-
-<section class="collage" aria-label="Детали коллекции">
- <figure class="c1 rise"><img src="assets/auto/rr/lambo.jpg" alt="Эмблема Lamborghini на кованом карбоне" loading="lazy"></figure>
- <figure class="c2 rise"><img src="assets/auto/rr/bentley.jpg" alt="iPhone Caviar Signature Bentley с синей кожей" loading="lazy"></figure>
- <figure class="c3 rise"><img src="assets/auto/rr/rangerover.jpg" alt="Шлифованный титан и шильд Range Rover" loading="lazy"></figure>
 </section>
 
 <section class="models-wrap" id="models" aria-labelledby="mH">
