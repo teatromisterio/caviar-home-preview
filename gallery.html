@@ -264,13 +264,6 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 .note{font-size:12px;color:var(--dim);margin:14px 0 0;text-align:center}
 .cm .lead2{font-size:14px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin:-4px 0 18px}
 
-.gbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:var(--max);margin:0 auto clamp(28px,3vw,40px)}
-.gbar .grp{display:flex;gap:8px;flex-wrap:wrap}
-.gintro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;max-width:var(--max);margin:0 auto clamp(40px,5vw,64px)}
-.gintro h2{margin:0}
-.gintro p{margin:0 0 .6em}
-.gintro .star-note{display:flex;gap:12px;align-items:flex-start;font-size:14px}
-.gintro .star-note svg{width:18px;height:18px;flex:none;color:var(--accent);margin-top:3px}
 .vgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;max-width:var(--max);margin:0 auto}
 .vt{position:relative;aspect-ratio:9/16;overflow:hidden;background:var(--bg-ph);cursor:pointer;isolation:isolate;border:0;padding:0;text-align:left;width:100%}
 .vt img,.vt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -305,9 +298,9 @@ dialog.lb::backdrop{background:rgba(0,0,0,.8)}
 .starbtn[aria-pressed=true] svg{fill:currentColor;transform:scale(1.15)}
 .starbtn:hover{border-color:#fff}
 @media(max-width:1200px){.vgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:900px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.gintro{grid-template-columns:minmax(0,1fr);text-align:center}.gintro .star-note{justify-content:center;text-align:left}
+@media(max-width:900px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .lb .wrap{grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:16px;overflow:auto}.lb .side{text-align:center}.lb .side .btns{align-items:center}.lb .arr{display:none}.lb video{height:min(64svh,640px)}}
-@media(max-width:600px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.gbar{justify-content:center}}
+@media(max-width:600px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* footer */
 .foot{border-top:1px solid var(--line);padding:72px var(--pad) 40px;background:var(--bg-header)}
@@ -409,20 +402,7 @@ dialog.lb::backdrop{background:rgba(0,0,0,.8)}
  </div>
 </section>
 
-<nav class="subnav" aria-label="Дом Caviar"><div class="in"><a class="chip" href="about.html">О компании</a><a class="chip" href="friends.html">Друзья Caviar</a><a class="chip" href="gallery.html" aria-current=page>Галерея</a><a class="chip" href="news.html">Новости</a><a class="chip" href="b2b.html">Для бизнеса</a><a class="chip" href="restoration.html">Реставрация</a><a class="chip" href="contacts.html">Контакты</a></div></nav>
-
 <section class="sec tight">
- <div class="gintro">
-  <h2 class="t-l rise">Галерея Caviar</h2>
-  <div class="rise">
-   <p>Нажмите на модель, чтобы посмотреть подробное видео. Здесь собраны как модели из лимитированных коллекций, так и созданные в единственном экземпляре.</p>
-   <p class="star-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Понравился дизайн — отметьте звездой. Так вы помогаете мастерам Caviar создавать больше подобных устройств, а новым гостям — выбрать свой первый Caviar.</span></p>
-  </div>
- </div>
- <div class="gbar">
-  <div class="grp" id="kinds" role="group" aria-label="Уникальность"></div>
-  <div class="grp" id="sorts" role="group" aria-label="Сортировка"></div>
- </div>
  <div class="vgrid" id="vgrid"></div>
  <div class="btns" style="margin-top:48px"><a class="btn ring" href="https://caviar-phones.ru/gallery/">Вся галерея — 170 видео</a></div>
 </section>
@@ -619,9 +599,6 @@ const stars=g=>g[2]+(liked.has(g[0])?1:0);
 const STAR='<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
 const PLAY='<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11L13 8z"/></svg>';
 let kind='all',sort='new',view=G.slice();
-const KN=[['all','Все'],['0','Кастом'],['1','Индивидуальный']],SN=[['new','Новые'],['pop','Популярные']];
-$('#kinds').innerHTML=KN.map(([k,t])=>`<button class="chip" data-k="${k}" aria-pressed="${k==='all'}">${t}<sup>${k==='all'?G.length:G.filter(g=>kindOf(g[1])==+k).length}</sup></button>`).join('');
-$('#sorts').innerHTML=SN.map(([k,t])=>`<button class="chip" data-s="${k}" aria-pressed="${k==='new'}">${t}</button>`).join('');
 const grid=$('#vgrid');
 function render(){
  view=G.filter(g=>kind==='all'||kindOf(g[1])==+kind);if(sort==='pop')view.sort((a,b)=>stars(b)-stars(a));
@@ -632,8 +609,6 @@ function bindHover(){$$('.vt').forEach(t=>{const v=t.querySelector('video');
  const off=()=>{t.classList.remove('play');v.pause()};
  t.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')on()});t.addEventListener('pointerleave',off);t.addEventListener('focus',on);t.addEventListener('blur',off);
  t.addEventListener('click',()=>openLb(view.findIndex(g=>g[0]===t.dataset.id)))})}
-$('#kinds').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;kind=b.dataset.k;$$('#kinds .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
-$('#sorts').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sort=b.dataset.s;$$('#sorts .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
 /* on touch screens play previews that are in view */
 if(matchMedia('(hover: none)').matches&&!reduce){const tIO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().then(()=>e.target.classList.add('play')).catch(()=>{})}else{v.pause();e.target.classList.remove('play')}}),{threshold:.6});
  new MutationObserver(()=>$$('.vt').forEach(t=>tIO.observe(t))).observe(grid,{childList:true})}
