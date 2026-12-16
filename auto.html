@@ -276,9 +276,10 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 
 .stmt{position:relative;padding:clamp(88px,11vw,160px) var(--pad);text-align:center;background:radial-gradient(90% 70% at 50% 0%,#1d1d21 0,var(--bg) 70%)}
 .stmt.cont{background:none;padding-top:clamp(32px,4vw,64px)}
-#discover{padding-bottom:clamp(80px,8vw,120px);overflow:hidden;isolation:isolate;background:#0b0b0d}
+#discover{padding-bottom:clamp(180px,16vw,280px);overflow:hidden;isolation:isolate;background:#000}
+.blk{background:#000}
 #discover .stmt-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 50%;z-index:-2;filter:saturate(.85)}
-#discover::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 55% at 50% 45%,rgba(0,0,0,.55),rgba(0,0,0,.25) 80%),linear-gradient(180deg,var(--bg) 0,rgba(17,17,17,.55) 18%,rgba(17,17,17,.55) 70%,var(--bg) 100%)}
+#discover::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 55% at 50% 45%,rgba(0,0,0,.55),rgba(0,0,0,.25) 80%),linear-gradient(180deg,var(--bg) 0,rgba(0,0,0,.5) 16%,rgba(0,0,0,.45) 42%,rgba(0,0,0,.8) 70%,#000 100%)}
 .stmt.lo{background:radial-gradient(90% 70% at 50% 100%,#1d1d21 0,var(--bg) 70%)}
 .stmt p.big{max-width:15em;margin:0 auto;font-weight:200;font-size:clamp(26px,3.6vw,54px);line-height:1.22;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
 .stmt .btns{justify-content:center;margin-top:clamp(40px,5vw,64px)}
@@ -294,7 +295,7 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 .collage .c5{left:44%;top:44%;width:34%;z-index:4}
 
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.models-wrap{padding:clamp(96px,12vw,180px) var(--pad);background:linear-gradient(180deg,var(--bg) 0,#141519 50%,var(--bg) 100%)}
+.models-wrap{padding:clamp(96px,12vw,180px) var(--pad);background:linear-gradient(180deg,#000 0,#141519 50%,var(--bg) 100%)}
 .models-wrap .head{text-align:center;margin-bottom:clamp(48px,6vw,80px)}
 .models-wrap .head p.big{max-width:14em;margin:0 auto;font-weight:200;font-size:clamp(24px,3vw,44px);line-height:1.22;letter-spacing:.04em;text-transform:uppercase}
 .models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;max-width:var(--max);margin:0 auto}
@@ -441,6 +442,7 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
  <div class="btns rise"><a class="btn ring" href="#models">Смотреть модели</a></div>
 </section>
 
+<div class="blk">
 <section class="collage" aria-label="Детали коллекции">
  <figure class="c1 rise"><img src="assets/auto/rr/ferrari.jpg" alt="iPhone Caviar Signature Ferrari с кованым карбоном" loading="lazy"></figure>
  <figure class="c2 rise"><img src="assets/auto/rr/lambo.jpg" alt="Эмблема Lamborghini на кованом карбоне" loading="lazy"></figure>
@@ -452,6 +454,7 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 <section class="stmt cont">
  <p class="big rise">Ручная работа, где точность и характер марки сходятся в одной детали.</p>
 </section>
+</div>
 
 <section class="models-wrap" id="models" aria-labelledby="mH">
  <div class="head"><span class="label gold">Модели</span><h2 class="sr-only" id="mH">Модели коллекции</h2><p class="big rise">Выберите свою марку</p></div>
