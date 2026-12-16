@@ -264,13 +264,10 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 .note{font-size:12px;color:var(--dim);margin:14px 0 0;text-align:center}
 .cm .lead2{font-size:14px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin:-4px 0 18px}
 
-.phero.auto{place-items:end start;text-align:left}
-.phero.auto>img{object-position:20% 55%}
-.phero.auto::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.6) 0,rgba(0,0,0,.25) 40%,transparent 60%)}
-.phero.auto .hc{max-width:640px}
-.phero.auto .lead{margin-inline:0}
-.phero.auto .btns{justify-content:flex-start}
-.phero.auto .cue{margin:28px 0 0}
+.phero.auto>video{object-position:50% 40%}
+.phero.auto .hc{max-width:760px}
+.phero.auto .lead{margin-bottom:28px}
+.phero.auto::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 55% at 50% 78%,rgba(0,0,0,.55),rgba(0,0,0,.12) 70%)}
 
 .manifest{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,110px);align-items:start;max-width:var(--max);margin:0 auto}
 .manifest h2{margin:0}
@@ -321,8 +318,6 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 @media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.facts div{display:flex;align-items:baseline;gap:16px}.facts b{margin:0;min-width:64px}}
 @media(max-width:600px){
  .look{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.look figure:first-child{grid-column:1/-1}.look figure:first-child img{aspect-ratio:4/3;object-position:50% 30%}
- .phero.auto>img{object-position:70% 50%;height:62%}
- .phero.auto::before{background:linear-gradient(180deg,transparent 0,transparent 30%,var(--bg) 62%)}
  .models{grid-template-columns:minmax(0,1fr)}
  .model .im{aspect-ratio:5/4}.model .im img{width:62%}
  .marques{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad) * -1);padding:4px var(--pad)}
@@ -419,14 +414,13 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 
 <main id="top">
 <section class="phero auto">
- <img src="assets/auto/hero.jpg" alt="" fetchpriority="high">
+ <video src="assets/hero/auto.mp4" poster="assets/hero/auto.webp" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
  <ol class="crumbs" aria-label="Навигация"><li><a href="index.html">Главная</a></li><li><a href="catalog.html">Коллекции</a></li><li aria-current="page">Auto</li></ol>
  <div class="hc">
   <span class="label gold rise">Коллекция</span>
-  <h1 class="t-xl rise">Auto</h1>
-  <p class="lead rise">iPhone, вдохновлённые легендарными автомобильными марками. Каждый дизайн передаёт характер любимого автомобиля и сохраняет эмоциональную связь с ним.</p>
+  <h1 class="t-l rise">Caviar Auto</h1>
+  <p class="lead rise">iPhone под стать автомобилю</p>
   <div class="btns rise"><a class="btn" href="#models">Смотреть модели</a><a class="btn ring" href="constructor.html">Открыть конструктор</a></div>
-  <span class="cue" aria-hidden="true"></span>
  </div>
 </section>
 
