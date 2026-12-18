@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="robots" content="noindex,nofollow">
+<head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Caviar — главная</title>
@@ -289,6 +290,14 @@ p{margin:0 0 1em;color:var(--soft)}
 @media(max-width:600px){.foot .fgrid{grid-template-columns:minmax(0,1fr)}.foot .brand{flex-direction:column;row-gap:0;border-bottom:0;padding-bottom:28px}.brand img{margin:-8px 0 20px -9px}.foot .coll{grid-column:auto;order:0}.fstack{display:contents}.foot .ccols{flex-direction:column;gap:10px}.foot li+li{margin-top:10px}}
 .copy{max-width:1440px;margin:56px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
 
+/* press logos */
+.press{padding:clamp(48px,6vw,80px) var(--pad);background:var(--bg-deep);text-align:center;border-top:1px solid var(--line)}
+.press-t{font-size:14px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);margin:0 0 clamp(28px,3.4vw,44px)}
+.press-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(22px,2.6vw,44px) clamp(28px,3.4vw,56px);max-width:1180px;margin:0 auto}
+.press-row a{display:block;opacity:.85;transition:opacity .4s,transform .4s var(--ease)}
+.press-row a:hover,.press-row a:focus-visible{opacity:1;transform:translateY(-2px)}
+.press-row img{display:block;height:auto;max-height:30px;width:auto}
+@media(max-width:600px){.press-row{gap:22px 26px}.press-row img{max-height:20px}}
 /* dot nav */
 .dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:30;display:grid;gap:4px}
 .dots a{display:grid;place-items:center;width:28px;height:28px;position:relative}
@@ -408,6 +417,27 @@ dialog::backdrop{background:rgba(0,0,0,.92)}
  <div class="head"><span class="label">Пресса о Caviar</span><h2 class="t-l rise">Последние новости</h2></div>
  <div class="news" id="newsList"></div>
  <div class="btns"><a class="btn ring" href="news.html">Все новости</a></div>
+</section>
+
+<section class="press" id="press" data-name="Пресса" aria-label="Пресса о Caviar">
+ <h2 class="press-t">Пресса о Caviar</h2>
+ <div class="press-row">
+  <a href="https://www.lefigaro.fr/horlogerie/une-coque-d-iphone-14-a-138-000-eur-avec-une-rolex-daytona-en-or-integree-est-ce-bien-raisonnable-20221012" target="_blank" rel="noopener" title="Le Figaro"><img src="assets/press/lefigaro.webp" alt="Le Figaro" width="220" height="30" loading="lazy"></a>
+  <a href="https://www.forbes.com/sites/prakharkhanna/2025/02/14/this-valentines-special-iphone-16-pro-costs-more-than-three-apple-vision-pros/" target="_blank" rel="noopener" title="Forbes"><img src="assets/press/forbes.webp" alt="Forbes" width="100" height="30" loading="lazy"></a>
+  <a href="https://www.businessinsider.in/tech/mobile/news/you-can-pre-book-iphone-14-even-before-its-launch-only-if-you-are-willing-to-pay-9520-for-it/articleshow/92679865.cms" target="_blank" rel="noopener" title="Business Insider"><img src="assets/press/business_insider.webp" alt="Business Insider" width="100" height="37" loading="lazy"></a>
+  <a href="https://hypebeast.com/2019/10/caviar-70000-gold-encrusted-iphone-11-pro" target="_blank" rel="noopener" title="Hypebeast"><img src="assets/press/hyperbeast.webp" alt="Hypebeast" width="200" height="30" loading="lazy"></a>
+  <a href="https://www.revistagq.com/noticias/articulo/iphone-13-pro-caviar-steve-jobs-edition" target="_blank" rel="noopener" title="GQ"><img src="assets/press/gq.webp" alt="GQ" width="63" height="30" loading="lazy"></a>
+  <a href="https://www.spiegel.de/netzwelt/gadgets/caviar-cyberphone-jetzt-kommt-das-tesla-iphone-a-aa33451b-1bcc-494c-a64f-c77914d545df" target="_blank" rel="noopener" title="Der Spiegel"><img src="assets/press/der_spiegel.webp" alt="Der Spiegel" width="167" height="24" loading="lazy"></a>
+  <a href="https://www.esquireme.com/gear/tech/50069-caviar-releases-apple-1-iphone-12-edition-dedicated-to-steve-jobs" target="_blank" rel="noopener" title="Esquire"><img src="assets/press/esquire.webp" alt="Esquire" width="177" height="28" loading="lazy"></a>
+  <a href="https://finders.me/articles.php?id=1553" target="_blank" rel="noopener" title="Finders"><img src="assets/press/finders.webp" alt="Finders" width="129" height="22" loading="lazy"></a>
+  <a href="https://tech.hindustantimes.com/tech/news/just-in-time-for-christmas-a-gold-diamond-edition-of-iphone-11-pro-with-the-nativity-scene-story-NJ0XXNtXrJ2pmWhFCq1HJP.html" target="_blank" rel="noopener" title="Hindustan Times"><img src="assets/press/hindustan_times.webp" alt="Hindustan Times" width="208" height="22" loading="lazy"></a>
+  <a href="https://www.larazon.es/lujo/20200316/esxprelzafabpplznlzryxdyhu.html" target="_blank" rel="noopener" title="La Razón"><img src="assets/press/la_razon.webp" alt="La Razón" width="119" height="21" loading="lazy"></a>
+  <a href="https://www.theverge.com/2020/1/31/21117052/caviar-cybertruck-cyberphone-tesla-apple-iphone-11-pro-max" target="_blank" rel="noopener" title="The Verge"><img src="assets/press/the_verge.webp" alt="The Verge" width="121" height="23" loading="lazy"></a>
+  <a href="https://robbreport.com/gear/phones/caviar-iphone-14-rolex-1234756706/" target="_blank" rel="noopener" title="Robb Report"><img src="assets/press/robb_report.webp" alt="Robb Report" width="147" height="31" loading="lazy"></a>
+  <a href="https://mashable.com/article/caviar-cyberphone-iphone-cybertruck/" target="_blank" rel="noopener" title="Mashable"><img src="assets/press/mashable.webp" alt="Mashable" width="132" height="22" loading="lazy"></a>
+  <a href="https://www.slashgear.com/these-iphone-11-pro-units-include-macabre-bits-23592573/" target="_blank" rel="noopener" title="SlashGear"><img src="assets/press/slash_gear.webp" alt="SlashGear" width="185" height="28" loading="lazy"></a>
+  <a href="https://en.letsgodigital.org/game-consoles/sony-playstation-5-dualsense/" target="_blank" rel="noopener" title="LetsGoDigital"><img src="assets/press/letsgodigital.webp" alt="LetsGoDigital" width="140" height="24" loading="lazy"></a>
+ </div>
 </section>
 
 <section class="sec contact" id="contact" data-name="Контакты">
