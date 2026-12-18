@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="robots" content="noindex,nofollow">
+<head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Друзья Caviar — Caviar</title>
@@ -562,7 +563,7 @@ const FR=[['637','Мухаммед бин Заид Аль Нахайян','moham
  ['629','Арун Маини (Mrwhosetheboss)','arun-rupesh-maini','blog'],['630','Конор Макгрегор','conor-mcgregor','sport'],['631','Алекса Хирши (Supercar Blondie)','supercar-blondie','blog'],
  ['184','Джейкоб Арабо','jacob-arabo','biz'],['633','Александр Добровинский','aleksandr-dobrovinskij','biz'],['174','Алина Загитова','alina-zagitova','sport'],['634','Радислав Гандапас','radislav-gandapas','biz'],['635','Валентин Wylsacom','wylsacom','blog']];
 const GO='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M2 6h8M7 3l3 3-3 3"/></svg>';
-$('#people').innerHTML=FR.map(([id,n,s,c],i)=>`<a class="person rise${i===0?' big':''}" data-c="${c}" href="${U}info/famous-clients/${s}/"><img src="assets/friends/f${id}.webp" alt="${esc(n)}" loading="${i<6?'eager':'lazy'}"><div class="tx"><span class="cat">${CATN[c]}</span><h3>${esc(n)}</h3><span class="go">Подробнее ${GO}</span></div></a>`).join('');
+$('#people').innerHTML=FR.map(([id,n,s,c],i)=>`<a class="person rise${i===0?' big':''}" data-c="${c}" href="friend-${s}.html"><img src="assets/friends/f${id}.webp" alt="${esc(n)}" loading="${i<6?'eager':'lazy'}"><div class="tx"><span class="cat">${CATN[c]}</span><h3>${esc(n)}</h3><span class="go">Подробнее ${GO}</span></div></a>`).join('');
 const cnt=c=>c==='all'?FR.length:FR.filter(f=>f[3]===c).length;
 $('#fbar').innerHTML=CATS.map(([k,t])=>`<button class="chip" aria-pressed="${k==='all'}" data-k="${k}">${t}<sup>${cnt(k)}</sup></button>`).join('');
 const plural=n=>n%10===1&&n%100!==11?'друг':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'друга':'друзей';
