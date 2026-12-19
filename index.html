@@ -664,5 +664,6 @@ secs.forEach(s=>dotIO.observe(s));
 if(!reduce){const rises=document.querySelectorAll('.rise');rises.forEach(r=>r.classList.add('pre'));const rIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.remove('pre');rIO.unobserve(e.target)}},{threshold:.4});rises.forEach(r=>rIO.observe(r))}
 }
 </script>
+<script src="assets/ui/dropdown.js" defer></script>
 </body>
 </html>
