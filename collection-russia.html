@@ -373,7 +373,8 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.card{opacity:1;transform:none}}
 .film{max-width:1600px;margin:0 auto clamp(40px,5vw,72px);padding:0 var(--pad)}
-.film video{display:block;width:100%;aspect-ratio:16/9;max-height:78svh;object-fit:cover;background:#000}
+.film video,.film img{display:block;width:100%;aspect-ratio:16/9;max-height:78svh;object-fit:cover;background:#000}
+.film img{height:auto}.film img.wide{aspect-ratio:auto}
 </style>
 <script src="assets/cta.js" defer></script>
 </head>
@@ -404,7 +405,7 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
  <h1 class="t-l">Россия</h1>
  <p class="lead">В Caviar гордятся многовековой российской историей, традициями великой страны и ее независимостью. В честь России мы создали одноименную коллекцию, которая воплощает её изобилие, красоту и щедрость. Телефоны из этой коллекции станут великолепным подарком тем, кто любят свою страну, кто сделал для неё много полезных и важных дел.</p>
 </section>
-<section class="film" aria-label="Фильм о коллекции"><video src="assets/collections/russia/hero.mp4" poster="assets/collections/russia/hero.webp" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video></section>
+<section class="film" aria-label="Фильм о коллекции"><video muted loop playsinline autoplay preload="metadata" poster="assets/collections/russia/hero.webp" aria-hidden="true"><source src="assets/collections/russia/hero.mp4"></video></section>
 
 <div class="bar" id="bar">
  <div class="in">

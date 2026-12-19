@@ -373,7 +373,8 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.card{opacity:1;transform:none}}
 .film{max-width:1600px;margin:0 auto clamp(40px,5vw,72px);padding:0 var(--pad)}
-.film video{display:block;width:100%;aspect-ratio:16/9;max-height:78svh;object-fit:cover;background:#000}
+.film video,.film img{display:block;width:100%;aspect-ratio:16/9;max-height:78svh;object-fit:cover;background:#000}
+.film img{height:auto}.film img.wide{aspect-ratio:auto}
 </style>
 <script src="assets/cta.js" defer></script>
 </head>
@@ -404,7 +405,7 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
  <h1 class="t-l">Флагман</h1>
  <p class="lead">Коллекция «Флагман» создана Caviar на базе революционного складного iPhone Duo. Новый форм-фактор получил премиальное прочтение с благородными металлами, титаном, карбоном и натуральной кожей крокодила. Все модели строго лимитированы.</p>
 </section>
-<section class="film" aria-label="Фильм о коллекции"><video src="assets/collections/flagship/hero.mp4" poster="assets/collections/flagship/hero.webp" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video></section>
+<section class="film" aria-label="Фильм о коллекции"><video muted loop playsinline autoplay preload="metadata" poster="assets/collections/flagship/hero.webp" aria-hidden="true"><source src="assets/collections/flagship/hero.mp4"></video></section>
 
 <div class="bar" id="bar">
  <div class="in">
