@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="robots" content="noindex,nofollow">
+<head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Новости Caviar — Caviar</title>
@@ -278,9 +279,9 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 .nc .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .nc:hover .im img{transform:scale(1.05)}
 .nc .tx{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
-.nc h3{font-size:15px;letter-spacing:.1em;line-height:1.45;margin:10px 0 18px;text-transform:none;font-weight:400}
+.nc h3{font-size:17px;letter-spacing:.02em;line-height:1.45;margin:10px 0 18px;text-transform:none;font-weight:300;text-wrap:pretty}
 .nc .more{margin-top:auto;align-self:flex-start}
-time.d{font-size:11px;font-weight:400;letter-spacing:.24em;color:var(--accent)}
+time.d{font-size:12px;font-weight:400;letter-spacing:.24em;color:var(--dim)}
 .tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border:1px solid var(--line-tag);font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--caption);margin-left:12px;vertical-align:middle}
 .nbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:clamp(28px,3vw,40px)}
 .nc.hide,.lead-news.hide{display:none}
@@ -329,6 +330,26 @@ time.d{font-size:11px;font-weight:400;letter-spacing:.24em;color:var(--accent)}
 @media(max-width:760px){.foot .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fstack{display:flex}.foot .brand{order:-2}.foot .coll{grid-column:1/-1;order:-1}.brand dl{grid-auto-flow:row}}
 @media(max-width:600px){.foot .fgrid{grid-template-columns:minmax(0,1fr)}.foot .brand{flex-direction:column;row-gap:0;border-bottom:0;padding-bottom:28px}.brand img{margin:-8px 0 20px -9px}.foot .coll{grid-column:auto;order:0}.fstack{display:contents}.foot .ccols{flex-direction:column;gap:10px}.foot li+li{margin-top:10px}}
 .copy{max-width:1440px;margin:56px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+
+/* press: headline + marquee of publications */
+.press{position:relative;padding:clamp(64px,8vw,120px) 0;background:var(--bg-deep);overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.press-h{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 48px;flex-wrap:wrap;padding:0 var(--pad);max-width:var(--max);margin:0 auto clamp(40px,5vw,72px)}
+.press-h .label{color:var(--accent);margin-bottom:14px}
+.press-h h2{margin:0;text-align:left}
+.press-h p{max-width:26em;margin:0;letter-spacing:0;text-transform:none;color:var(--soft);font-size:15px;line-height:1.7;text-align:left}
+.press-h b{font-weight:300;color:var(--ink)}
+.mq{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq+.mq{margin-top:2px}
+.mq-t{display:flex;flex:none;animation:mq 60s linear infinite}
+.mq.rev .mq-t{animation-direction:reverse;animation-duration:72s}
+.mq:hover .mq-t{animation-play-state:paused}
+.mq a{flex:none;display:grid;place-items:center;width:clamp(180px,17vw,260px);height:clamp(92px,8vw,120px);margin-right:2px;background:var(--bg2);transition:background .5s}
+.mq img{max-height:26px;max-width:66%;width:auto;height:auto;filter:brightness(0) invert(1);opacity:.42;transition:filter .5s,opacity .5s,transform .5s var(--ease)}
+.mq a:hover,.mq a:focus-visible{background:var(--bg-glow)}
+.mq a:hover img,.mq a:focus-visible img{filter:none;opacity:1;transform:scale(1.06)}
+@keyframes mq{to{transform:translateX(-100%)}}
+@media(max-width:600px){.mq img{max-height:20px}}
+@media(prefers-reduced-motion:reduce){.mq-t{animation:none}.mq{overflow-x:auto}}
 
 @media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.brand{grid-column:1/-1}}
 @media(max-width:600px){
