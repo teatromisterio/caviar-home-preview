@@ -180,7 +180,7 @@ p{margin:0 0 1em;color:var(--soft)}
 .card:hover img{transform:translateY(-6px) scale(1.04)}
 .card .badge{position:absolute;top:16px;left:16px;z-index:1;display:inline-flex;align-items:center;height:22px;padding:0 9px;border:1px solid var(--line-tag);font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--caption)}
 .card .badge.gold{border-color:var(--accent);color:var(--accent)}
-.card .cat{font-size:11px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:20px;min-height:2.9em;line-height:1.45}
+.card .cat{font-size:11px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:20px;min-height:2.9em;line-height:1.45}.card .cat:has(.ck){min-height:4.4em}
 .card h3{font-size:18px;letter-spacing:.14em;margin:6px 0 10px}
 .card .pr{font-size:15px;font-weight:400;letter-spacing:.1em;color:var(--soft);font-variant-numeric:tabular-nums;margin-bottom:20px;min-height:1.5em}
 .card .pr.q{color:var(--dim);font-size:12px;letter-spacing:.2em;text-transform:uppercase;line-height:2}
@@ -399,6 +399,7 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
  .bar .sort select,.bar .fbtn{min-height:52px}
 }
 @media(max-width:600px){.bar .kinds .chip,.bar .sort select{font-size:11px;letter-spacing:.14em}.bar .tools>*+*{margin-left:16px;padding-left:16px}}
+.card .cat span{display:block}.card .cat .ck{color:var(--accent);margin-bottom:4px}
 .film{max-width:1600px;margin:0 auto clamp(40px,5vw,72px);padding:0 var(--pad)}
 .film video,.film img{display:block;width:100%;aspect-ratio:16/9;max-height:78svh;object-fit:cover;background:#000}
 .film img{height:auto}.film img.wide{aspect-ratio:auto}
@@ -634,11 +635,12 @@ $('#sort').addEventListener('change',e=>{S.sort=e.target.value;S.shown=PAGE;rend
 
 /* grid */
 const grid=$('#grid');
+const catH=t=>{const m=/^(лёгкий кастом|легкий кастом|кастом)\s+(.+)$/i.exec(t||'');return m?`<span class="ck">${esc(m[1])}</span><span class="cd">${esc(m[2])}</span>`:`<span class="cd">${esc(t||'')}</span>`};
 const card=(x,i)=>{const nw=NEW.has(x[0]),lim=x[3]>=1e6;
  const badge=x[1]===2?'<span class="badge">Конструктор</span>':nw?'<span class="badge gold">Новинка</span>':lim?'<span class="badge">Лимитированная</span>':'';
  const pr=x[3]?`<div class="pr">${fmt(x[3])} руб.</div>`:`<div class="pr q">${x[1]===2?'Соберите в конструкторе':'Цена по запросу'}</div>`;
  const cta=x[1]===2?`<a class="chip" href="${esc(link(x))}">Открыть конструктор</a>`:x[3]?`<a class="chip" href="${esc(link(x))}">Подробнее</a>`:`<button class="chip" type="button" data-ask="${esc(x[2])}">Узнать цену</button>`;
- return `<article class="card" style="animation-delay:${(i%STEP)*.05}s">${badge}<a class="pic" href="${esc(link(x))}" aria-label="${esc(CATN[x[1]]+' '+x[2])}"><img src="assets/catalog/${x[0]}.webp" alt="${esc(CATN[x[1]]+' '+x[2])}" loading="lazy" width="640" height="720"></a><div class="cat">${CATN[x[1]]}</div><h3>${esc(x[2])}</h3>${pr}${cta}</article>`};
+ return `<article class="card" style="animation-delay:${(i%STEP)*.05}s">${badge}<a class="pic" href="${esc(link(x))}" aria-label="${esc(CATN[x[1]]+' '+x[2])}"><img src="assets/catalog/${x[0]}.webp" alt="${esc(CATN[x[1]]+' '+x[2])}" loading="lazy" width="640" height="720"></a><div class="cat">${catH(CATN[x[1]])}</div><h3>${esc(x[2])}</h3>${pr}${cta}</article>`};
 let list=[];
 function render(reset){
  list=ITEMS.filter(x=>match(x,S)).sort(sorters[S.sort]);
