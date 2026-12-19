@@ -23,7 +23,7 @@
  --ink:var(--c-white);--soft:rgba(255,255,255,.72);--dim:rgba(255,255,255,.5);--caption:rgba(255,255,255,.85);--ink-inverse:var(--ink-900);--accent:var(--gold-500);--accent-soft:var(--gold-300);--accent-deep:var(--gold-700);
  --line:rgba(247,247,247,.14);--line-tag:rgba(247,247,247,.4);--line-strong:var(--c-white);
  --radius-pill:30px;--f:"Nunito Sans","Helvetica Neue",Arial,sans-serif;
- --fs-display-xl:clamp(40px,7vw,96px);--fs-display-l:clamp(30px,4.2vw,56px);--fs-display-m:clamp(22px,2.4vw,32px);--fs-subtitle:clamp(14px,1.4vw,18px);
+ --fs-display-xl:clamp(40px,7vw,96px);--fs-display-l:clamp(30px,4.2vw,56px);--fs-display-m:clamp(22px,2.4vw,32px);--fs-subtitle:clamp(14px,1.4vw,18px);--fs-hero:clamp(44px,8.4vw,128px);--fs-card:18px;--fs-mini:14px;
  --hdr:64px;--pad:max(5vw,16px);--max:1440px;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -123,7 +123,7 @@ p{margin:0 0 1em;color:var(--soft)}
 .sub-p{display:flex;flex-direction:column;justify-content:center;padding:48px clamp(24px,4vw,56px);border-left:1px solid var(--line);overflow:auto}
 .sub-p>*{transition:opacity .45s,transform .45s}
 .sub-p.swap>*{opacity:0;transform:translateY(10px)}
-.sub-p h3{font-size:var(--fs-display-m);letter-spacing:.2em;margin:0 0 16px}
+.sub-p h3{font-size:var(--fs-display-m);letter-spacing:.18em;margin:0 0 16px}
 .sub-p p{font-size:15px;max-width:340px;margin:0 0 28px}
 .sub-p ul{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}
 .sub-p li a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;letter-spacing:.04em;transition:color .3s,padding .4s}
@@ -204,7 +204,7 @@ p{margin:0 0 1em;color:var(--soft)}
 .stage .slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 6s linear}
 .stage .slide.on img{transform:none}
 .stage .cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:clamp(18px,3vw,36px);background:linear-gradient(0deg,rgba(0,0,0,.7),transparent)}
-.stage .cap h3{font-size:var(--fs-display-m);letter-spacing:.16em}
+.stage .cap h3{font-size:var(--fs-display-m);letter-spacing:.18em}
 .stage .cap .n{display:block;font-size:12px;font-weight:400;letter-spacing:.24em;color:var(--accent);margin-bottom:10px}
 .stage .ctrl{display:flex;align-items:center;gap:16px;margin-top:20px}
 .stage .tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;padding:4px;margin:-4px;scroll-behavior:smooth}
@@ -239,7 +239,7 @@ p{margin:0 0 1em;color:var(--soft)}
 dialog.cm{border:0;padding:0;margin:auto;width:min(560px,calc(100vw - 32px));max-height:calc(100svh - 32px);background:var(--bg-header);color:var(--ink);border:1px solid var(--line);overflow:auto}
 dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .cm .in{padding:48px clamp(24px,5vw,48px) 40px;text-align:center}
-.cm h2{font-size:var(--fs-display-m);letter-spacing:.2em;margin:0 -.2em 16px 0}
+.cm h2{font-size:var(--fs-display-m);letter-spacing:.18em;margin:0 -.18em 16px 0}
 .x{width:44px;height:44px;display:grid;place-items:center}
 .x svg{width:18px;height:18px}
 .cm .x{position:absolute;top:10px;right:10px}
@@ -273,7 +273,7 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 .rr-hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2}
 .rr-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 45% at 50% 50%,rgba(0,0,0,.45),rgba(0,0,0,0) 75%),linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 25%,rgba(0,0,0,0) 70%,var(--bg) 100%)}
 .rr-hero .crumbs{position:absolute;top:calc(var(--hdr) + 20px);left:0;right:0;margin:0;padding:0 var(--pad);color:var(--caption)}
-.rr-hero h1{text-shadow:0 2px 30px rgba(0,0,0,.5);font-weight:200;font-size:clamp(48px,9.4vw,150px);line-height:1;letter-spacing:.16em;margin:0 -.16em 0 0;text-transform:uppercase}
+.rr-hero h1{text-shadow:0 2px 30px rgba(0,0,0,.5);font-weight:200;font-size:var(--fs-hero);line-height:1;letter-spacing:.16em;margin:0 -.16em 0 0;text-transform:uppercase}
 .rr-hero .sub{display:block;margin-top:clamp(12px,1.6vw,22px);font-size:clamp(13px,1.3vw,18px);letter-spacing:.42em;margin-right:-.42em;text-transform:uppercase;color:var(--caption)}
 .rr-hero .down{position:absolute;left:50%;bottom:clamp(28px,5svh,48px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:14px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--caption)}
 .rr-hero .down::after{content:"";width:1px;height:44px;background:linear-gradient(var(--ink),transparent);animation:cue 2.4s ease-in-out infinite}
@@ -310,14 +310,14 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
 .model .im img{width:78%;height:auto;transition:transform 1.4s var(--ease)}
 .model:hover .im img{transform:scale(1.05) translateY(-6px)}
 .model .tx{padding:0 28px 30px;text-align:center}
-.model h3{font-size:clamp(18px,1.6vw,24px);letter-spacing:.24em;margin:0 -.24em 8px 0}
+.model h3{font-size:var(--fs-card);letter-spacing:.14em;margin:0 -.24em 8px 0}
 .model p{font-size:13px;margin:0 0 22px}
 .model .btns{flex-direction:column;align-items:center;gap:10px}
 .model .btn{min-width:0;width:100%;max-width:300px;white-space:nowrap}
 
 
 .gift-h{padding:clamp(8px,1.5vw,24px) var(--pad) clamp(48px,6vw,80px);text-align:center}
-.gift-h h2{max-width:15em;margin:0 auto;font-weight:200;font-size:clamp(26px,3.6vw,54px);line-height:1.22;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.gift-h h2{max-width:15em;margin:0 auto;font-weight:300;font-size:var(--fs-display-l);line-height:1.22;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
 .paths{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line);background:var(--bg)}
 .path{display:flex;flex-direction:column;text-align:center}
 .path+.path{border-left:1px solid var(--line)}
