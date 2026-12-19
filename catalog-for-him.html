@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Коллекция для мужчин — Caviar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+ /* brand primaries */
+ --c-gold:#a89874;--c-champagne:#beb397;--c-ink:#0e1118;--c-graphite:#393738;--c-paper:#f7f7f7;--c-white:#fff;
+ /* secondary: gold tonal scale, hue 42° */
+ --gold-50:#ebe9e3;--gold-100:#dfdad0;--gold-200:#ccc3af;--gold-300:#beb397;--gold-500:#a89874;--gold-600:#8e7f5d;--gold-700:#6e6349;--gold-800:#423c2e;--gold-900:#23211a;
+ /* secondary: ink (222°, complement of gold) blending into warm graphite */
+ --ink-950:#0a0c11;--ink-900:#0e1118;--ink-850:#11141b;--ink-800:#16181e;--ink-700:#1c1d22;--ink-600:#26262a;--ink-500:#393738;--ink-400:#727171;--ink-300:#989798;
+ /* functional, muted to sit with gold: jade 162° (triad), oxblood 4°, steel 214°, amber 36° (analogous) */
+ --ok:#6c9d8e;--err:#ae4e47;--info:#7a90ae;--warn:#c59a59;
+ /* roles */
+ --bg:var(--ink-850);--bg2:var(--ink-800);--bg-media:#000;--bg-deep:var(--ink-950);--bg-header:var(--ink-900);--bg-ph:var(--ink-700);--bg-card:var(--ink-800);--bg-hover:#1d1c1a;--bg-sel:var(--gold-900);--bg-glow:#2a2822;--bg-glass:rgba(0,0,0,.2);--bg-inverse:var(--c-white);--bg-paper:var(--c-paper);
+ --ink:var(--c-white);--soft:rgba(255,255,255,.72);--dim:rgba(255,255,255,.5);--caption:rgba(255,255,255,.85);--ink-inverse:var(--ink-900);--accent:var(--gold-500);--accent-soft:var(--gold-300);--accent-deep:var(--gold-700);
+ --line:rgba(247,247,247,.14);--line-tag:rgba(247,247,247,.4);--line-strong:var(--c-white);
+ --radius-pill:30px;--f:"Nunito Sans","Helvetica Neue",Arial,sans-serif;
+ --fs-display-xl:clamp(40px,7vw,96px);--fs-display-l:clamp(30px,4.2vw,56px);--fs-display-m:clamp(22px,2.4vw,32px);--fs-subtitle:clamp(14px,1.4vw,18px);
+ --hdr:64px;--pad:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:calc(var(--hdr) + 80px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 var(--f);letter-spacing:.03em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+h1,h2,h3{font-weight:300;text-transform:uppercase;margin:0;line-height:1.14;text-wrap:balance}
+p{margin:0 0 1em;color:var(--soft)}
+:focus-visible{outline:1px solid #fff;outline-offset:4px}
+.t-l{font-size:var(--fs-display-l);letter-spacing:.2em;margin-right:-.2em}
+.label{display:block;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);margin:0 0 18px}
+.lead{max-width:760px;color:var(--soft);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:216px;min-height:48px;padding:0 28px;border-radius:var(--radius-pill);border:1px solid var(--line-strong);background:var(--bg-inverse);color:var(--ink-inverse);font-size:14px;font-weight:400;line-height:1;letter-spacing:.14em;text-transform:uppercase;transition:background-color .4s,color .4s;text-align:center}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.ring{background:transparent;color:var(--ink)}
+.btn.ring:hover{background:var(--bg-inverse);color:var(--ink-inverse)}
+.btn svg{width:16px;height:16px}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 20px;border-radius:var(--radius-pill);border:1px solid var(--line-tag);font-size:12px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;transition:background-color .3s,color .3s,border-color .3s}
+.chip:hover{border-color:#fff}
+.chip[aria-pressed=true]{background:var(--bg-inverse);color:var(--ink-inverse);border-color:var(--bg-inverse)}
+.chip sup{font-size:10px;letter-spacing:.06em;color:var(--dim);top:-.6em}
+.chip[aria-pressed=true] sup{color:rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:80;transform:translate(-50%,20px);opacity:0;background:var(--bg-inverse);color:var(--ink-inverse);padding:14px 24px;border-radius:var(--radius-pill);font-size:12px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;transition:opacity .3s,transform .3s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* HEADER — transparent over hero, solid below (Rolls-Royce pattern) */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--hdr);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:0 clamp(16px,3vw,40px);background:var(--bg-header);border-bottom:1px solid var(--line)}
+.hdr.solid{background-color:var(--bg-header);border-color:var(--line)}
+.mbtn{justify-self:start;display:flex;align-items:center;gap:14px;min-height:44px;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase}
+.mbtn i{position:relative;width:20px;height:9px;flex:none}
+.mbtn i::before,.mbtn i::after{content:"";position:absolute;left:0;width:20px;height:1px;background:currentColor;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.mbtn i::before{top:0}.mbtn i::after{bottom:0}
+.mbtn[aria-expanded=true] i::before{transform:translateY(4px) rotate(45deg)}
+.mbtn[aria-expanded=true] i::after{transform:translateY(-4px) rotate(-45deg)}
+.logo{justify-self:center;display:block;width:56px}
+.logo img{width:56px;height:auto}
+.tools{justify-self:end;display:flex;align-items:center;gap:20px;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.tools button{display:flex;align-items:center;gap:6px;min-height:44px}
+.cart{position:relative}
+.cart svg{width:18px;height:20px}
+.cart b{position:absolute;top:6px;right:-10px;min-width:16px;height:16px;border-radius:8px;background:var(--accent);color:var(--ink-inverse);font-size:10px;font-weight:600;letter-spacing:0;display:grid;place-items:center;padding:0 4px}
+.cart b[hidden]{display:none}
+@media(max-width:600px){.mbtn span,#cur{display:none}}
+
+/* NAV — desktop: horizontal menu with mega panels, as on caviar-phones.ru */
+.nav{display:none}
+.nav>div{display:flex;align-items:center}
+.nav>div>a{position:relative;display:flex;align-items:center;height:var(--hdr);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#f7f7f7;white-space:nowrap;transition:color .3s}
+.nav>div>a::after{content:"";position:absolute;left:0;right:0;bottom:calc(50% - 13px);height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.nav>div>a:hover,.nav>div.open>a,.nav>div>a[aria-current]{color:var(--accent)}
+.nav>div>a:hover::after,.nav>div.open>a::after,.nav>div>a[aria-current]::after{transform:none}
+.mega{position:fixed;left:0;right:0;top:var(--hdr);max-height:calc(100svh - var(--hdr));overflow:auto;background:var(--bg-header);border-top:1px solid var(--line);box-shadow:0 40px 80px rgba(0,0,0,.55);padding:44px var(--pad) 36px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .3s,transform .3s var(--ease),visibility 0s .3s}
+.nav>div.open .mega{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s var(--ease)}
+.mega .cols,.mega .mf{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,230px));gap:36px 40px}
+.mega h4{margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.mega ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.mega li a{font-size:14px;line-height:1.4;color:var(--soft);transition:color .3s}
+.mega li a:hover,.mega li a:focus-visible{color:var(--accent)}
+.mega .mf{margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+.mf a{display:block;font-size:12px;letter-spacing:.06em;line-height:2.1;color:var(--dim);transition:color .3s}
+.mf a:hover{color:#fff}
+.mf label{display:block;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.mf select{display:block;margin-top:10px;appearance:none;-webkit-appearance:none;width:170px;height:36px;padding:0 32px 0 12px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%23fff' stroke-opacity='.6'/%3E%3C/svg%3E") right 12px center/10px no-repeat;border:1px solid var(--line-tag);color:#fff;font:inherit;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.mf select option{background:var(--bg-header)}
+.hdr.nav-open{background-color:var(--bg-header);border-color:var(--line)}
+@media(min-width:1200px){
+ .hdr{grid-template-columns:auto minmax(0,1fr) auto;column-gap:clamp(20px,2.4vw,40px)}
+ .hdr .mbtn{display:none}
+ .hdr .logo{justify-self:start;width:50px}.hdr .logo img{width:50px}
+ .nav{display:flex;justify-content:center;gap:clamp(14px,1.9vw,32px)}
+ .mn{display:none}
+}
+
+/* MENU — dial: items sit on an arc and rotate to the gold ring */
+.mn{position:fixed;inset:0;z-index:45;visibility:hidden;transition:visibility 0s .8s}
+.mn.open{visibility:visible;transition:none}
+.mn .veil{position:absolute;inset:0;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .7s}
+.mn.open .veil{opacity:1}
+.pane{position:absolute;top:0;bottom:0;left:0;width:min(880px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-top:var(--hdr);background:linear-gradient(90deg,rgba(13,17,23,.98),rgba(13,17,23,.93));border-right:1px solid var(--line);transform:translateX(-101%);transition:transform .8s cubic-bezier(.7,0,.2,1)}
+.mn.open .pane{transform:none}
+.dial{position:relative;overflow:hidden;touch-action:none;outline:none;-webkit-user-select:none;user-select:none}
+.dial a{-webkit-user-drag:none}
+.dial a{position:absolute;left:0;top:0;white-space:nowrap;padding:8px 0;font-size:15px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s,color .4s}
+.dial a:hover,.dial a:focus-visible{color:var(--ink)}
+.dial a.on{color:var(--accent)}
+.dial .ring{position:absolute;left:0;top:0;width:9px;height:9px;border:1px solid var(--accent);border-radius:50%;pointer-events:none}
+.dial .hint{position:absolute;left:clamp(20px,3vw,40px);bottom:28px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.sub-p{display:flex;flex-direction:column;justify-content:center;padding:48px clamp(24px,4vw,56px);border-left:1px solid var(--line);overflow:auto}
+.sub-p>*{transition:opacity .45s,transform .45s}
+.sub-p.swap>*{opacity:0;transform:translateY(10px)}
+.sub-p h3{font-size:var(--fs-display-m);letter-spacing:.2em;margin:0 0 16px}
+.sub-p p{font-size:15px;max-width:340px;margin:0 0 28px}
+.sub-p ul{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}
+.sub-p li a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;letter-spacing:.04em;transition:color .3s,padding .4s}
+.sub-p li a::after{content:"→";color:var(--dim);transition:transform .4s}
+.sub-p li a:hover{color:var(--accent);padding-left:6px}
+.sub-p li a:hover::after{transform:translateX(4px);color:var(--accent)}
+.sub-p .btn{align-self:flex-start;min-width:0}
+.pane-foot{grid-column:1/-1;display:flex;gap:28px;flex-wrap:wrap;padding:18px clamp(20px,3vw,40px);border-top:1px solid var(--line);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.pane-foot a:hover{color:var(--ink)}
+.pane{grid-template-rows:minmax(0,1fr) auto}
+@media(max-width:760px){
+ .pane{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(260px,44svh) auto auto;overflow:auto}
+ .sub-p{border-left:0;border-top:1px solid var(--line);justify-content:flex-start;padding:28px 20px 32px;overflow:visible}
+ .dial .hint{display:none}
+}
+
+/* ---------- CATALOG ---------- */
+.intro{padding:calc(var(--hdr) + 28px) var(--pad) clamp(32px,4vw,56px);text-align:center;max-width:1600px;margin:0 auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;font-size:11px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin:0 0 clamp(32px,4vw,56px);padding:0;list-style:none}
+.crumbs li+li::before{content:"/";margin-right:10px;color:var(--line-tag)}
+.crumbs a:hover{color:var(--ink)}
+.crumbs [aria-current]{color:var(--soft)}
+.intro h1{margin-bottom:24px}
+.intro .lead{margin-bottom:28px}
+.intro .more{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid transparent;padding-bottom:4px;transition:border-color .3s}
+.intro .more:hover{border-color:var(--accent)}
+.intro .more svg{width:14px;height:14px}
+
+/* toolbar — sticky under header */
+.bar{position:sticky;top:var(--hdr);z-index:20;background:rgba(17,17,17,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1600px;margin:0 auto;padding:12px var(--pad);display:flex;align-items:center;gap:16px}
+.kinds{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;margin:-4px;padding:4px}
+.kinds::-webkit-scrollbar{display:none}
+.kinds .chip{flex:none}
+.tools{display:flex;align-items:center;gap:8px;flex:none}
+.sort{position:relative}
+.sort select{appearance:none;-webkit-appearance:none;min-height:40px;padding:0 42px 0 20px;border:1px solid var(--line-tag);border-radius:var(--radius-pill);font-size:12px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;background:transparent;transition:border-color .3s}
+.sort select:hover{border-color:#fff}
+.sort select option{background:var(--bg-header);color:var(--ink);text-transform:none;letter-spacing:.02em}
+.sort svg{position:absolute;right:18px;top:50%;width:10px;height:10px;transform:translateY(-50%);pointer-events:none}
+.fbtn svg{width:16px;height:16px}
+.fbtn b{display:none;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--accent);color:var(--ink-inverse);font-size:11px;font-weight:600;letter-spacing:0;line-height:20px}
+.fbtn.has b{display:inline-block}
+
+/* active filter pills */
+.active{max-width:1600px;margin:0 auto;padding:18px var(--pad) 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.active:empty{display:none}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:32px;padding:0 12px 0 16px;border-radius:var(--radius-pill);background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:11px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;transition:border-color .3s}
+.pill:hover{border-color:#fff}
+.pill svg{width:10px;height:10px;opacity:.7}
+.clear{font-size:11px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);padding:6px 8px}
+.count{max-width:1600px;margin:0 auto;padding:22px var(--pad) 18px;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+.count output{color:var(--ink)}
+
+/* product grid — Product Card */
+.grid{max-width:1600px;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;background:none;padding:28px 20px 26px;overflow:hidden;opacity:0;transform:translateY(16px);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.card .pic{position:relative;display:block;width:100%;aspect-ratio:640/720;flex:none}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:translateY(-6px) scale(1.04)}
+.card .badge{position:absolute;top:16px;left:16px;z-index:1;display:inline-flex;align-items:center;height:22px;padding:0 9px;border:1px solid var(--line-tag);font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--caption)}
+.card .badge.gold{border-color:var(--accent);color:var(--accent)}
+.card .cat{font-size:11px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:20px;min-height:2.9em;line-height:1.45}
+.card h3{font-size:18px;letter-spacing:.14em;margin:6px 0 10px}
+.card .pr{font-size:15px;font-weight:400;letter-spacing:.1em;color:var(--soft);font-variant-numeric:tabular-nums;margin-bottom:20px;min-height:1.5em}
+.card .pr.q{color:var(--dim);font-size:12px;letter-spacing:.2em;text-transform:uppercase;line-height:2}
+.card .chip{margin-top:auto}
+.card:hover .chip{border-color:#fff}
+.card .chip:hover{background:var(--bg-inverse);color:var(--ink-inverse)}
+
+.empty{grid-column:1/-1;text-align:center;padding:80px 24px 96px;background:var(--bg-deep)}
+.empty h3{font-size:var(--fs-display-m);letter-spacing:.2em;margin:0 -.2em 16px 0}
+.empty p{margin:0 auto 28px;max-width:440px}
+[hidden]{display:none!important}
+.loadmore{max-width:1600px;margin:0 auto;padding:clamp(40px,5vw,64px) var(--pad) clamp(64px,8vw,120px);display:flex;flex-direction:column;align-items:center;gap:18px}
+.loadmore .prog{width:min(240px,60vw);height:2px;background:var(--line)}
+.loadmore .prog i{display:block;height:100%;background:var(--accent);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.loadmore span{font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+
+/* filter drawer */
+dialog.fd{position:fixed;inset:0 0 0 auto;margin:0;height:100%;max-height:none;width:min(440px,100vw);max-width:100vw;border:0;border-left:1px solid var(--line);padding:0;background:var(--bg-header);color:var(--ink);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1),overlay .45s allow-discrete,display .45s allow-discrete}
+dialog.fd:not([open]){display:none}
+dialog.fd[open]{transform:none}
+@starting-style{dialog.fd[open]{transform:translateX(100%)}}
+dialog.fd::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.fd .top{display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 28px;height:var(--hdr);border-bottom:1px solid var(--line);flex:none}
+.fd .top h2{font-size:14px;font-weight:400;letter-spacing:.24em}
+.fd .x{width:44px;height:44px;display:grid;place-items:center}
+.fd .x svg{width:18px;height:18px}
+.fd .body{flex:1;overflow-y:auto;padding:8px 28px 28px;overscroll-behavior:contain}
+.fd .grp{border-bottom:1px solid var(--line)}
+.fd .grp summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;transition:color .3s}
+.fd .grp summary::-webkit-details-marker{display:none}
+.fd .grp summary:hover{color:var(--accent)}
+.fd .grp summary em{font-style:normal;color:var(--accent);margin-left:8px}
+.fd .grp summary i{position:relative;width:12px;height:12px;flex:none}
+.fd .grp summary i::before,.fd .grp summary i::after{content:"";position:absolute;left:0;top:50%;width:12px;height:1px;background:currentColor;transition:transform .4s}
+.fd .grp summary i::after{transform:rotate(90deg)}
+.fd .grp[open] summary i::after{transform:rotate(0)}
+.fd .opts{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 22px}
+.fd .opts label{position:relative}
+.fd .opts input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.fd .opts span{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:var(--radius-pill);border:1px solid var(--line-tag);font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;transition:background-color .3s,color .3s,border-color .3s,opacity .3s}
+.fd .opts span small{font-size:10px;color:var(--dim);letter-spacing:.04em}
+.fd .opts label:hover span{border-color:#fff}
+.fd .opts input:checked+span{background:var(--bg-inverse);color:var(--ink-inverse);border-color:var(--bg-inverse)}
+.fd .opts input:checked+span small{color:rgba(0,0,0,.5)}
+.fd .opts input:disabled+span{opacity:.3}
+.fd .opts input:focus-visible+span{outline:1px solid #fff;outline-offset:3px}
+.fd .opts .sw{width:12px;height:12px;border-radius:50%;border:1px solid var(--line-tag);flex:none}
+/* price range */
+.range{padding:4px 0 26px}
+.range .vals{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.range .vals label{flex:1;position:relative}
+.range .vals label b{position:absolute;left:0;top:0;font-size:10px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+.range .vals input{width:100%;height:48px;padding:16px 0 2px;background:transparent;border:0;border-bottom:1px solid var(--line-tag);color:var(--ink);font:300 16px var(--f);letter-spacing:.04em;font-variant-numeric:tabular-nums;outline:none}
+.range .vals input:focus{border-color:#fff}
+.range .vals span{color:var(--dim)}
+.slider{position:relative;height:24px}
+.slider .track{position:absolute;left:0;right:0;top:11px;height:2px;background:var(--line)}
+.slider .sel{position:absolute;top:11px;height:2px;background:var(--accent)}
+.slider input{position:absolute;inset:0;width:100%;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.slider input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:18px;height:18px;border-radius:50%;background:#fff;border:0;cursor:grab}
+.slider input::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border-radius:50%;background:#fff;border:0;cursor:grab}
+.slider input::-webkit-slider-runnable-track{background:none}
+.slider input:focus-visible::-webkit-slider-thumb{outline:1px solid #fff;outline-offset:3px}
+.fd .tg{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
+.fd .tg input{appearance:none;-webkit-appearance:none;width:40px;height:22px;border-radius:11px;border:1px solid var(--line-tag);position:relative;cursor:pointer;flex:none;margin:0;transition:background-color .3s,border-color .3s}
+.fd .tg input::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .3s}
+.fd .tg input:checked{background:var(--accent);border-color:var(--accent)}
+.fd .tg input:checked::after{transform:translateX(18px)}
+.fd .foot2{flex:none;display:grid;grid-template-columns:auto 1fr;gap:10px;padding:16px 28px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg-header)}
+.fd .foot2 .btn{min-width:0}
+
+/* paths — Конструктор / Bespoke */
+.paths{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line);background:var(--bg)}
+.path{display:flex;flex-direction:column;text-align:center}
+.path+.path{border-left:1px solid var(--line)}
+.path .scene{position:relative;display:grid;place-items:center;aspect-ratio:16/11.7;max-height:78svh;overflow:hidden;background:var(--bg-media);isolation:isolate}
+.path .scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04);transition:transform 1.6s cubic-bezier(.22,.61,.36,1)}
+.path .scene:hover img{transform:scale(1)}
+.path .veil{position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.18);transition:background-color .6s}
+.path .scene:hover .veil{background:rgba(0,0,0,.32)}
+.path .pcopy{padding:24px;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.path .pre{margin:0 0 18px;font-size:16px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.path .title{font-size:var(--fs-display-l);letter-spacing:.2em;margin:0 -.2em 22px 0;color:var(--ink)}
+.path .post{margin:0;font-size:17px;font-weight:400;letter-spacing:.3em;margin-right:-.3em;text-transform:uppercase;color:var(--ink)}
+.facts{margin:0;padding:clamp(40px,5vw,64px) clamp(24px,8vw,120px) 0;flex:1}
+.facts div{padding:26px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border-bottom:0}
+.facts dt{font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.facts dd{margin:0;font-size:clamp(18px,1.7vw,24px);letter-spacing:.04em;color:var(--ink)}
+.path .go{padding:24px 24px clamp(56px,6vw,96px)}
+.rise{opacity:0;transform:translateY(16px);transition:opacity .9s,transform .9s}
+.rise.in{opacity:1;transform:none}
+
+/* contact modal */
+dialog.cm{border:0;padding:0;margin:auto;width:min(560px,calc(100vw - 32px));max-height:calc(100svh - 32px);background:var(--bg-header);color:var(--ink);border:1px solid var(--line);overflow:auto}
+dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.cm .in{padding:48px clamp(24px,5vw,48px) 40px;text-align:center}
+.cm h2{font-size:var(--fs-display-m);letter-spacing:.2em;margin:0 -.2em 16px 0}
+.cm .x{position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center}
+.cm .x svg{width:18px;height:18px}
+.chan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:28px 0}
+.chan a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 4px 14px;border:1px solid var(--line);font-size:11px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;transition:border-color .3s,background-color .3s}
+.chan a:hover{border-color:#fff;background:rgba(255,255,255,.04)}
+.chan svg{width:22px;height:22px;color:var(--accent)}
+.cm form{display:grid;gap:12px;text-align:left}
+.cm .field{position:relative}
+.cm input{width:100%;height:52px;padding:18px 0 4px;background:transparent;border:0;border-bottom:1px solid var(--line-tag);color:var(--ink);font:300 16px var(--f);letter-spacing:.04em;outline:none;transition:border-color .3s}
+.cm input:focus{border-color:#fff}
+.cm label{position:absolute;left:0;top:16px;font-size:14px;color:var(--dim);pointer-events:none;transition:top .3s,font-size .3s,letter-spacing .3s}
+.cm input:focus+label,.cm input:not(:placeholder-shown)+label{top:0;font-size:10px;letter-spacing:.24em;text-transform:uppercase}
+.cm input[aria-invalid=true]{border-color:var(--err)}
+.cm .btn{margin-top:18px;width:100%}
+.cm .ok{display:none;padding:24px 0 8px}
+.cm.sent form{display:none}.cm.sent .ok{display:block}
+.cm .note{font-size:12px;color:var(--dim);margin:14px 0 0;text-align:center}
+.cm .lead2{font-size:14px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin:-4px 0 18px}
+
+/* footer */
+.foot{border-top:1px solid var(--line);padding:72px var(--pad) 40px;background:var(--bg-header)}
+.fgrid{display:grid;grid-template-columns:minmax(200px,auto) auto auto auto;justify-content:space-between;column-gap:clamp(32px,4vw,72px);row-gap:40px;max-width:1440px;margin:0 auto;align-items:start}
+.foot h4{margin:0 0 20px;font-size:12px;font-weight:600;line-height:1.35;letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
+.foot ul{list-style:none;margin:0;padding:0;columns:1}
+.foot li+li{margin-top:12px}
+.foot li a{display:inline-block;font-size:12px;line-height:1.35;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);transition:color .3s}
+.foot li a:hover{color:var(--ink)}
+.foot .ccols{display:flex;gap:clamp(28px,3vw,48px)}
+.foot .coll .ccols ul{columns:auto}
+.fstack{display:flex;flex-direction:column;gap:44px}
+.foot details summary{list-style:none;cursor:default}
+.foot details summary::-webkit-details-marker{display:none}
+.brand{display:flex;flex-direction:column;align-items:flex-start}
+.brand .bmain{display:flex;flex-direction:column;align-items:flex-start}
+.brand img{display:block;width:72px;margin:-8px 0 20px -9px}
+.brand .loc{display:inline-flex;align-items:center;gap:8px;margin:0 0 22px;padding:0;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);transition:color .3s}
+.brand .loc:hover{color:var(--ink)}
+.brand .loc svg{width:9px;height:9px;transition:transform .3s}
+.brand .loc:hover svg{transform:translateY(1px)}
+.brand .tel{font-size:20px;line-height:1.2;letter-spacing:.06em;color:var(--ink)}
+.brand .tel-n{margin:6px 0 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.brand dl{margin:24px 0 0;display:grid;gap:14px}
+.brand dl div{display:grid;gap:3px}
+.brand dt{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.brand dd{margin:0;font-size:14px;letter-spacing:.04em}
+.brand dd a{color:var(--soft);transition:color .3s}
+.brand dd a:hover{color:var(--ink)}
+.brand dd i{font-style:normal;color:var(--line-tag);margin:0 8px}
+@media(max-width:1360px){.foot .fgrid{grid-template-columns:repeat(3,auto)}.foot .brand{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;column-gap:clamp(40px,6vw,88px);row-gap:24px;padding-bottom:36px;border-bottom:1px solid var(--line)}.brand img{margin:-8px 0 0 -9px}.brand dl{margin:0;grid-auto-flow:column;column-gap:clamp(32px,4vw,56px)}}
+@media(max-width:1100px){.foot .fgrid{grid-template-columns:repeat(2,auto);justify-content:start;column-gap:clamp(48px,9vw,112px)}.fstack{display:contents}}
+@media(max-width:760px){.foot .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fstack{display:flex}.foot .brand{order:-2}.foot .coll{grid-column:1/-1;order:-1}.brand dl{grid-auto-flow:row}}
+@media(max-width:600px){.foot .fgrid{grid-template-columns:minmax(0,1fr)}.foot .brand{flex-direction:column;row-gap:0;border-bottom:0;padding-bottom:28px}.brand img{margin:-8px 0 20px -9px}.foot .coll{grid-column:auto;order:0}.fstack{display:contents}.foot .ccols{flex-direction:column;gap:10px}.foot li+li{margin-top:10px}}
+.copy{max-width:1440px;margin:56px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+
+@media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.brand{grid-column:1/-1}}
+@media(max-width:600px){
+ .fgrid{grid-template-columns:minmax(0,1fr);gap:0}
+ .foot details{border-bottom:1px solid var(--line)}
+ .foot details summary{cursor:pointer;padding:18px 0;display:flex;justify-content:space-between}
+ .foot details summary::after{content:"+";font-size:18px;line-height:1}
+ .foot details[open] summary::after{content:"−"}
+ .foot details h4{margin:0}
+ .foot details ul{padding-bottom:16px}
+}
+.foot li a{overflow-wrap:anywhere}
+@media(max-width:1280px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1180px){
+ .bar .in{flex-wrap:wrap;gap:10px}
+ .kinds{flex:1 1 100%;order:2}
+ .tools{flex:1 1 100%;justify-content:space-between}
+}
+@media(max-width:800px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
+ .paths{grid-template-columns:minmax(0,1fr)}.path+.path{border-left:0;border-top:1px solid var(--line)}.path .scene{aspect-ratio:4/3}
+ .chan{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .t-l{font-size:clamp(20px,6vw,26px);letter-spacing:.1em;margin-right:-.1em}
+ .cm h2{letter-spacing:.12em}
+ .btn{min-width:0;font-size:12px;letter-spacing:.1em;padding:0 16px}
+ .card{padding:18px 10px 18px}
+ .card .badge{top:10px;left:10px;font-size:8px;padding:0 6px;height:20px}
+ .card .cat{font-size:9px;letter-spacing:.14em;margin-top:12px}
+ .card h3{font-size:13px;letter-spacing:.1em}
+ .card .pr{font-size:13px;letter-spacing:.04em;margin-bottom:14px}
+ .card .pr.q{font-size:10px;letter-spacing:.14em}
+ .card .chip{min-height:34px;padding:0 12px;font-size:10px;letter-spacing:.12em}
+ .sort select{padding:0 34px 0 14px;font-size:11px;letter-spacing:.12em}
+ .sort svg{right:14px}
+ .chip{padding:0 14px;font-size:11px;letter-spacing:.14em}
+ .fd .body{padding:8px 20px 24px}.fd .top{padding-left:20px}.fd .foot2{padding-left:20px;padding-right:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.card{opacity:1;transform:none}}
+</style>
+<script src="assets/cta.js" defer></script>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+ <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mn"><i aria-hidden="true"></i><span id="mbtnT">Меню</span></button>
+ <a class="logo" href="index.html" aria-label="Caviar — на главную"><img src="assets/misc/logo.svg" alt="Caviar"></a>
+ <nav class="nav" id="nav" aria-label="Основное меню"></nav>
+ <div class="tools">
+  <button id="cur" aria-label="Валюта">РУБ</button>
+  <button class="cart" id="cartBtn" aria-label="Корзина"><svg viewBox="0 0 18 20" fill="none" stroke="currentColor"><path d="M2.5 6.5h13l-1 12.5h-11z"/><path d="M6 8V4.5a3 3 0 0 1 6 0V8"/></svg><b id="cartN" hidden>0</b></button>
+ </div>
+</header>
+<div class="mn" id="mn" aria-hidden="true">
+ <div class="veil" id="mnVeil"></div>
+ <div class="pane" role="dialog" aria-modal="true" aria-label="Меню">
+  <nav class="dial" id="dial" aria-label="Разделы Caviar"><span class="ring" id="ring"></span><span class="hint">Колесо мыши или ↑ ↓</span></nav>
+  <div class="sub-p" id="subP" aria-live="polite"></div>
+  <div class="pane-foot"><a href="tel:88003334834">8 800 333 48 34</a><a href="mailto:caviar@caviar-phones.ru">caviar@caviar-phones.ru</a><span>Россия · РУБ</span></div>
+ </div>
+</div>
+
+<main id="top">
+<section class="intro">
+ <ol class="crumbs" aria-label="Навигация"><li><a href="index.html">Главная</a></li><li><a href="https://caviar-phones.ru/catalog/">Каталог</a></li><li aria-current="page">Коллекция для мужчин</li></ol>
+ <span class="label">Коллекции</span>
+ <h1 class="t-l">Коллекция для мужчин</h1>
+ <p class="lead">Мужская коллекция Caviar - смартфоны и аксессуары, созданные для тех, кто ценит силу, стиль и статус. Брутальные материалы, узнаваемый дизайн и абсолютная эксклюзивность.</p>
+</section>
+
+<div class="bar" id="bar">
+ <div class="in">
+  <div class="kinds" id="kinds" role="group" aria-label="Тип"></div>
+  <div class="tools">
+   <label class="sort"><span class="sr" hidden>Сортировка</span><select id="sort" aria-label="Сортировка"><option value="pop">По популярности</option><option value="date">По дате</option><option value="asc">По возрастанию цены</option><option value="desc">По убыванию цены</option></select><svg viewBox="0 0 10 10" fill="none" stroke="currentColor"><path d="m1 3 4 4 4-4"/></svg></label>
+   <button class="chip fbtn" id="fOpen" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M1 4h14M4 8h8M6.5 12h3"/></svg>Фильтр<b id="fN"></b></button>
+  </div>
+ </div>
+</div>
+
+<div class="active" id="active" aria-label="Выбранные фильтры"></div>
+<p class="count" aria-live="polite">Найдено: <output id="cnt"></output></p>
+<div class="grid" id="grid"></div>
+<div class="loadmore" id="lm"><div class="prog"><i id="lmBar"></i></div><span id="lmTxt"></span><button class="btn ring" id="lmBtn">Показать ещё</button></div>
+
+<section class="paths" id="paths" aria-label="Не нашли подходящий дизайн?">
+ <div class="path">
+  <a class="scene" href="https://caviar-phones.ru/constructor/#caviar-constructor"><img src="assets/fenrir/path-constructor.webp" alt="Эмблема Porsche на корпусе из конструктора" loading="lazy"><div class="veil"></div><div class="pcopy"><p class="pre rise">Путь первый</p><h2 class="title rise">Конструктор</h2><p class="post rise">Соберите сами</p></div></a>
+  <dl class="facts"><div class="rise"><dt>Автор</dt><dd>Вы</dd></div><div class="rise"><dt>Из чего</dt><dd>Детали конструктора</dd></div><div class="rise"><dt>Экземпляр</dt><dd>Ваша комбинация</dd></div><div class="rise"><dt>Упаковка</dt><dd>Classic</dd></div><div class="rise"><dt>Начало</dt><dd>Сейчас, в конструкторе</dd></div></dl>
+  <div class="go"><a class="btn" href="https://caviar-phones.ru/catalog/custom-iphone/constructor/">Открыть конструктор</a></div>
+ </div>
+ <div class="path">
+  <a class="scene" href="https://caviar-phones.ru/constructor/#caviar-bespoke"><img src="assets/fenrir/path-bespoke.webp" alt="Дизайнер Caviar рисует эскиз корпуса от руки" loading="lazy"><div class="veil"></div><div class="pcopy"><p class="pre rise">Путь второй</p><h2 class="title rise">Bespoke</h2><p class="post rise">Создайте с дизайнером</p></div></a>
+  <dl class="facts"><div class="rise"><dt>Автор</dt><dd>Вы и дизайнер Caviar</dd></div><div class="rise"><dt>Из чего</dt><dd>Любые решения</dd></div><div class="rise"><dt>Экземпляр</dt><dd>Единственный в мире</dd></div><div class="rise"><dt>Упаковка</dt><dd>Supreme</dd></div><div class="rise"><dt>Начало</dt><dd>С разговора с менеджером</dd></div></dl>
+  <div class="go"><button class="btn ring" type="button" data-contact>Обсудить Bespoke</button></div>
+ </div>
+</section>
+</main>
+
+<footer class="foot">
+ <div class="fgrid" id="fgrid"></div>
+ <div class="copy"><span>Все права защищены. Caviar 2026</span><span>Россия · РУБ</span></div>
+</footer>
+
+<dialog class="fd" id="fd" aria-labelledby="fdT">
+ <div class="top"><h2 id="fdT">Фильтр</h2><button class="x" id="fdX" aria-label="Закрыть фильтр"><svg viewBox="0 0 20 20" stroke="currentColor"><path d="m3 3 14 14M17 3 3 17"/></svg></button></div>
+ <form class="body" id="fForm">
+  <details class="grp" open><summary>Цена, руб.<i aria-hidden="true"></i></summary>
+   <div class="range">
+    <div class="vals"><label><b>От</b><input id="pMin" inputmode="numeric" aria-label="Цена от"></label><span>—</span><label><b>До</b><input id="pMax" inputmode="numeric" aria-label="Цена до"></label></div>
+    <div class="slider"><div class="track"></div><div class="sel" id="pSel"></div><input type="range" id="rMin" aria-label="Цена от, ползунок"><input type="range" id="rMax" aria-label="Цена до, ползунок"></div>
+   </div>
+  </details>
+  <label class="tg">Показывать «цена по запросу»<input type="checkbox" id="onReq" checked></label>
+  <div id="groups"></div>
+ </form>
+ <div class="foot2"><button class="btn ring" id="fReset" type="button">Сбросить</button><button class="btn" id="fApply" type="button">Показать</button></div>
+</dialog>
+
+<dialog class="cm" id="cm" aria-labelledby="cmT">
+ <button class="x" id="cmX" aria-label="Закрыть"><svg viewBox="0 0 20 20" stroke="currentColor"><path d="m3 3 14 14M17 3 3 17"/></svg></button>
+ <div class="in">
+  <h2 id="cmT">Связаться с менеджером</h2>
+  <p class="lead2" id="cmModel" hidden></p>
+  <p>Выберите удобный способ связи, и менеджер Caviar поможет с консультацией, подбором модели и оформлением заказа.</p>
+  <div class="chan">
+   <a href="tel:+79101040490"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Звонок</a>
+   <a href="https://t.me/Caviar_Russia_officiall" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg>Telegram</a>
+   <a href="https://wa.me/79101040490" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8 18.7z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8a5 5 0 0 1-2.7-2.7l.8-1-1-2z"/></svg>WhatsApp</a>
+   <a href="https://max.ru/u/f9LHodD0cOKNTjR24U3SrBr77iq-IJ02acnq_0q9-OIiOWoy6e-uougUpjY" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="8.5"/><path d="M8 15V9l4 4 4-4v6"/></svg>Max</a>
+  </div>
+  <p style="font-size:14px">Оставьте свой номер телефона и специалист Caviar позвонит вам.</p>
+  <form id="cmForm" novalidate>
+   <div class="field"><input id="cmName" name="name" placeholder=" " autocomplete="name" required><label for="cmName">Имя</label></div>
+   <div class="field"><input id="cmPhone" name="phone" type="tel" placeholder=" " autocomplete="tel" inputmode="tel" required><label for="cmPhone">Телефон</label></div>
+   <button class="btn" type="submit">Получить консультацию</button>
+   <p class="note">Прототип: форма ничего не отправляет.</p>
+  </form>
+  <div class="ok"><span class="label" style="color:var(--accent)">Заявка принята</span><p>Спасибо! Мы обязательно свяжемся с Вами</p></div>
+ </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const U='https://caviar-phones.ru/';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tel=h=>/^(tel|mailto|https?):/.test(h)||/\.html/.test(h)?h:U+h;
+const MENU=[
+ ['Смартфоны','catalog/','Кастомные iPhone и Samsung: драгоценные металлы, кожа и ручная гравировка.',[['Кастом iPhone Duo','catalog-iphone-duo.html'],['Кастом iPhone 18 Pro/Pro Max','catalog.html'],['Кастом iPhone Air','catalog-iphone-air.html'],['Кастом Samsung','catalog-samsung.html'],['Кастом Huawei','catalog-huawei.html']]],
+ ['Конструктор','constructor.html','Соберите свой iPhone из готовых деталей — или создайте единственный экземпляр вместе с дизайнером.',[['Открыть конструктор','constructor.html'],['Bespoke с дизайнером','bespoke/']]],
+ ['Наличие','catalog-on-stock.html','Модели, готовые к отправке, — для подарка точно в срок.',[['Все модели в наличии','catalog-on-stock.html'],['В Новый год с Caviar','caviar_new_year/']]],
+ ['Коллекции','collections/','Истории, рассказанные металлом: от символов страны до автомобильных легенд.',[['Королевские цвета','collections/royal-colors/'],['Россия','collections/russia/'],['Caviar Auto','collections/auto/'],['Black Edition','collections/black-edition/promo/'],['Зодиак','collections/'],['Легенды','collections/']]],
+ ['Очки','rayban.html','Умные очки Ray-Ban Meta в исполнении Caviar.',[['Ray-Ban × Caviar','rayban.html'],['Одиссея','catalog/odyssey_id28893']]],
+ ['Аксессуары','catalog-cases.html','Кожа, металл и детали, которые завершают образ.',[['Кожаные аксессуары','catalog-leather.html'],['Чехлы для iPhone','catalog-cases.html'],['Корпуса Apple Watch','catalog-apple-watch.html'],['Часы','catalog-watches.html']]],
+ ['Бренд','about.html','15 лет Caviar: знаковые модели и люди, которые их создают.',[['15 лет Caviar','about.html'],['О компании','about.html'],['Новости','news.html'],['Caviar для бизнеса','b2b.html'],['Реставрация','restoration.html']]],
+ ['Галерея','gallery.html','Живые видео моделей и знаменитые владельцы бренда.',[['Галерея Caviar','gallery.html'],['Друзья Caviar','friends.html']]],
+ ['Контакты','contacts.html','Персональный менеджер поможет выбрать модель и рассчитает Bespoke.',[['8 800 333 48 34','tel:88003334834'],['+7 910 104 04 90','tel:+79101040490'],['caviar@caviar-phones.ru','mailto:caviar@caviar-phones.ru']]]];
+const NAV=[
+ ['Бренд','',[['О бренде',[['История','about.html'],['Друзья Caviar','friends.html'],['Контакты','contacts.html'],['Новости','news.html']]],['Сервис и услуги',[['Caviar для бизнеса','b2b.html'],['Моддинг на вашем смартфоне','info/modding/'],['Реставрация','restoration.html'],['Доставка и оплата','info/payment-shipping/']]]]],
+ ['Смартфоны','',[['Кастом iPhone',[['Кастом iPhone 18 Pro/Pro Max','catalog.html'],['Кастом iPhone Duo','catalog-iphone-duo.html'],['Кастом iPhone Air','catalog-iphone-air.html']]],['Кастом Samsung',[['Samsung Z Fold8 / Z Fold8 Ultra','catalog-samsung.html#k=1'],['Samsung Galaxy S26 Ultra','catalog-samsung.html#k=0']]],['Другие модели',[['Кастом Huawei','catalog-huawei.html']]],['Подбор',[['Для Него','catalog-for-him.html'],['Для Нее','catalog-for-her.html'],['Персональный дизайн','bespoke/']]]]],
+ ['Очки','rayban.html'],
+ ['Конструктор','constructor.html'],
+ ['Наличие','catalog-on-stock.html'],
+ ['Аксессуары','',[['Кейсы для iPhone',[['Чехлы для iPhone','catalog-cases.html'],['Все чехлы','catalog-cases.html']]],['Часы',[['Корпуса Apple Watch','catalog-apple-watch.html'],['Механические часы','catalog-watches.html']]],['Изделия из кожи',[['Бифолд','catalog-leather.html#k=1'],['Кардхолдер','catalog-leather.html#k=2'],['Портмоне из кожи крокодила','catalog-leather.html#k=0'],['Все изделия из кожи','catalog-leather.html']]],['Другое',[['Apple Airpods','catalog-airpods.html'],['Кроссовки','catalog-sneakers.html']]]]],
+ ['Коллекции','collections/',[['Классика Caviar',[['Королевские цвета','collections/royal-colors/'],['Black Edition','collections/black-edition/promo/'],['Генезис','collections/genesis/'],['Корона','collections/corona/']]],['Патриотизм',[['Россия','collections/russia/']]],['Технологии и инновации',[['Auto','collections/auto/'],['Флагман','collections/flagship/'],['Apple 50','collections/50-years-of-apple/'],['Легкость','collections/airline/']]],['Ювелирные и арт-дизайны',[['Сокровища Мира','collections/world-treasures/promo/'],['Легенды','collections/legends/cinema/'],['Horizon','collections/horizons/'],['Зодиак','collections/zodiac/promo/'],['Золотая коллекция','collections/gold-collection/'],['Тотем','collections/totem/']]],['Женские',[['Секрет любви','collections/secret-love/']]],['Инженерное искусство',[['Повелитель времени','collections/master-of-time/promo/'],['Инженерные усложнения','collections/grand-complications/']]],['Брутальность',[['Most Wanted','collections/most-wanted/promo/'],['Отчаянный','collections/desperado/']]]]],
+ ['Россия','collections/russia/'],
+ ['Галерея','gallery.html'],
+ ['Контакты','contacts.html']];
+const REGIONS=[['Россия',''],['Международный','https://caviar.global/'],['Великобритания','https://caviar-phone.co.uk/'],['Китай','https://caviar-cn.com/'],['Тайланд','https://caviar-thailand.com/'],['Багамы','https://caviar-phone.bs/']];
+const FOOT=[['Каталог',['Кастом iPhone Duo','Кастом iPhone 18 Pro/Pro Max','Кастом iPhone Air','Корпуса Apple Watch','Кастом Samsung','Кастом Huawei','Часы','Чехлы для iPhone','Чехлы AirPods Pro 2','Кроссовки'],'catalog/'],
+ ['Коллекции',['Apple 50','Флагман','Легенды','Повелитель времени','Most Wanted','Черная коллекция','Королевские цвета','Эмираты','Сокровища мира','Секрет любви','Россия','Отчаянный','Инженерные усложнения','Легкость','Превосходство','Корона','Год змеи','Зодиак','Золотая коллекция','Визионеры','Тотем'],'collections/'],
+ ['О нас',['О компании Caviar','Контакты','Друзья Caviar'],'info/'],
+ ['Сервис и услуги',['Caviar для бизнеса','Моддинг на вашем телефоне','Реставрация','Гарантия и оферта','Доставка и оплата'],'info/']];
+const LOC={'Кастом iPhone Duo':'catalog-iphone-duo.html','Кастом iPhone Air':'catalog-iphone-air.html','Корпуса Apple Watch':'catalog-apple-watch.html','Кастом Samsung':'catalog-samsung.html','Кастом Huawei':'catalog-huawei.html','Часы':'catalog-watches.html','Чехлы для iPhone':'catalog-cases.html','Чехлы AirPods Pro 2':'catalog-airpods.html','Кроссовки':'catalog-sneakers.html','Кастом iPhone 18 Pro/Pro Max':'catalog.html','О компании Caviar':'about.html','Контакты':'contacts.html','Друзья Caviar':'friends.html','Caviar для бизнеса':'b2b.html','Реставрация':'restoration.html'};
+
+/* ---------- header ---------- */
+const hdr=$('#hdr');
+const playV=v=>{if(!v)return;if(!v.src){v.src=v.dataset.src;v.addEventListener('playing',()=>v.classList.add('ready'),{once:true})}const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+
+/* ---------- menu dial ---------- */
+const mn=$('#mn'),mbtn=$('#mbtn'),dial=$('#dial'),ring=$('#ring'),subP=$('#subP');
+dial.insertAdjacentHTML('beforeend',MENU.map(([t,h],i)=>`<a href="${tel(h)}" data-i="${i}" draggable="false">${t}</a>`).join(''));
+const dItems=[...dial.querySelectorAll('a')];
+let act=0,lastFocus=null;
+function layout(){
+ const W=dial.clientWidth,H=dial.clientHeight;if(!W||!H)return;
+ const R=Math.max(H*.8,420),apex=Math.max(64,Math.min(W*.3,150)),cx=apex-R,cy=H/2,step=58/R;
+ dItems.forEach((a,i)=>{const d=i-act,ang=d*step,x=cx+R*Math.cos(ang)+18,y=cy+R*Math.sin(ang)-a.offsetHeight/2;
+  a.style.transform=`translate(${x}px,${y}px)`;a.style.opacity=Math.max(0,1-Math.abs(d)*.2);a.style.visibility=Math.abs(d)>5?'hidden':'visible';a.classList.toggle('on',d===0);d===0?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+ ring.style.transform=`translate(${apex-8}px,${cy-4.5}px)`}
+function renderSub(){const [t,h,txt,links]=MENU[act];
+ subP.classList.add('swap');clearTimeout(renderSub.t);
+ renderSub.t=setTimeout(()=>{subP.innerHTML=`<span class="label">${String(act+1).padStart(2,'0')} / ${String(MENU.length).padStart(2,'0')}</span><h3>${esc(t)}</h3><p>${esc(txt)}</p><ul>${links.map(([n,l])=>`<li><a href="${tel(l)}">${esc(n)}</a></li>`).join('')}</ul><a class="btn ring" href="${tel(h)}">Перейти в раздел</a>`;subP.classList.remove('swap')},reduce?0:220)}
+function setAct(i){i=Math.max(0,Math.min(MENU.length-1,i));if(i===act&&subP.innerHTML)return;act=i;layout();renderSub();if(dial.contains(document.activeElement)&&document.activeElement!==dItems[i])dItems[i].focus({preventScroll:true})}
+function setMenu(o){mn.classList.toggle('open',o);mn.setAttribute('aria-hidden',!o);mbtn.setAttribute('aria-expanded',o);$('#mbtnT').textContent=o?'Закрыть':'Меню';hdr.classList.toggle('menu-open',o);document.documentElement.style.overflow=o?'hidden':'';
+ if(o){lastFocus=document.activeElement;layout();if(!subP.innerHTML)renderSub();setTimeout(()=>dItems[act].focus({preventScroll:true}),reduce?0:400)}else if(lastFocus)lastFocus.focus({preventScroll:true})}
+mbtn.addEventListener('click',()=>setMenu(!mn.classList.contains('open')));
+$('#mnVeil').addEventListener('click',()=>setMenu(false));
+addEventListener('keydown',e=>{if(!mn.classList.contains('open'))return;
+ if(e.key==='Escape'){setMenu(false);return}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();setAct(act+(e.key==='ArrowDown'?1:-1));dItems[act].focus({preventScroll:true})}});
+dItems.forEach((a,i)=>{a.addEventListener('focus',()=>setAct(i));a.addEventListener('click',e=>{if(i!==act){e.preventDefault();setAct(i)}})});
+let wAcc=0,wT=0;
+dial.addEventListener('wheel',e=>{e.preventDefault();const now=performance.now();if(now-wT<380)return;wAcc+=e.deltaY;if(Math.abs(wAcc)>24){setAct(act+Math.sign(wAcc));wAcc=0;wT=now}},{passive:false});
+let py=null,pMoved=false;
+dial.addEventListener('pointerdown',e=>{py=e.clientY;pMoved=false});
+dial.addEventListener('dragstart',e=>e.preventDefault());
+dial.addEventListener('pointermove',e=>{if(py===null)return;const dy=e.clientY-py;if(Math.abs(dy)>44){setAct(act+(dy<0?1:-1));py=e.clientY;pMoved=true}});
+let py0=null;dial.addEventListener('pointerdown',e=>{py0=e.clientY},true);
+addEventListener('pointerup',e=>{if(py0!==null&&!pMoved){const dy=e.clientY-py0;if(Math.abs(dy)>30){setAct(act+(dy<0?1:-1)*Math.max(1,Math.round(Math.abs(dy)/90)));pMoved=true}}py=null;py0=null});
+dial.addEventListener('click',e=>{if(pMoved){e.preventDefault();pMoved=false}},true);
+new ResizeObserver(layout).observe(dial);
+
+/* ---------- desktop nav ---------- */
+const navEl=$('#nav'),here=location.pathname.split('/').pop()||'index.html';
+const MF=`<div class="mf"><div><a href="tel:88003334834">8 800 333 48 34</a><a href="tel:+79101040490">+7 910 104 04 90</a><a href="mailto:caviar@caviar-phones.ru">CAVIAR@CAVIAR-PHONES.RU</a></div><div><a href="https://max.ru/u/f9LHodD0cOKNTjR24U3SrBr77iq-IJ02acnq_0q9-OIiOWoy6e-uougUpjY" target="_blank" rel="noopener">Max</a><a href="https://t.me/Caviar_Russia_officiall" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/79101040490" target="_blank" rel="noopener">WhatsApp</a></div><div><label>Регион<select class="reg">${REGIONS.map(([n,u])=>`<option value="${u}">${n}</option>`).join('')}</select></label></div></div>`;
+navEl.innerHTML=NAV.map(([t,h,g],i)=>{const cur=h===here||(g&&g.some(([,l])=>l.some(([,u])=>u===here)));
+ return `<div${g?' class="has"':''}><a href="${h?tel(h):'#'}"${g?` aria-haspopup="true" aria-expanded="false" aria-controls="mg${i}"`:''}${cur?' aria-current="page"':''}>${t}</a>${g?`<div class="mega" id="mg${i}"><div class="cols">${g.map(([n,l])=>`<div><h4>${esc(n)}</h4><ul>${l.map(([a,u])=>`<li><a href="${tel(u)}"${u===here?' aria-current="page"':''}>${esc(a)}</a></li>`).join('')}</ul></div>`).join('')}</div>${MF}</div>`:''}</div>`}).join('');
+const navItems=[...navEl.querySelectorAll('.has')];let navT;
+function navOpen(it){clearTimeout(navT);navItems.forEach(x=>{const o=x===it;x.classList.toggle('open',o);x.firstElementChild.setAttribute('aria-expanded',o)});hdr.classList.toggle('nav-open',!!it)}
+navItems.forEach(it=>{const a=it.firstElementChild;
+ it.addEventListener('mouseenter',()=>{clearTimeout(navT);navT=setTimeout(()=>navOpen(it),navEl.querySelector('.open')?0:90)});
+ it.addEventListener('mouseleave',()=>{clearTimeout(navT);navT=setTimeout(()=>navOpen(null),160)});
+ it.addEventListener('focusin',()=>navOpen(it));
+ it.addEventListener('focusout',e=>{if(!it.contains(e.relatedTarget))navT=setTimeout(()=>{if(!navEl.contains(document.activeElement))navOpen(null)},10)});
+ a.addEventListener('click',e=>{if(a.getAttribute('href')==='#'){e.preventDefault();navOpen(it.classList.contains('open')?null:it)}})});
+navEl.addEventListener('change',e=>{if(e.target.classList.contains('reg')&&e.target.value)location.href=e.target.value});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&navEl.querySelector('.open')){const a=navEl.querySelector('.open>a');navOpen(null);a.focus()}});
+hdr.classList.add('solid');
+
+/* ---------- catalog data (caviar-phones.ru/collection-for-him/) ----------
+   ITEMS: [id, kind 0=кастом 1=лёгкий 2=конструктор, name, price (0 = по запросу), href, popularity rank, date rank, collections, sex, colors, materials] */
+const FILT={};
+const ITEMS=[["28975",2,"Carbon",789000,"/collection-for-him/carbon_id28975",0,1,[],[],[],[],"Кастом iPhone Duo"],["28933",0,"Versus",619000,"/collection-for-him/versus_id28933",1,4,[],[],[],[],"Кастом iPhone 18 Pro/Pro Max"],["28932",0,"Signature",624000,"/collection-for-him/signature_id28932",2,5,[],[],[],[],"Кастом iPhone 18 Pro/Pro Max"],["28946",4,"Power Line",599000,"/collection-for-him/power-line_id28946",3,2,[],[],[],[],"Кастом Samsung S26 Ultra"],["28945",4,"Identity",604000,"/collection-for-him/identity_id28945",4,3,[],[],[],[],"Кастом Samsung S26 Ultra"],["28924",0,"Titanium Grey",409000,"/collection-for-him/titanium-grey_id28924",5,8,[],[],[],[],"Легкий Кастом iPhone 18 Pro/Pro Max"],["28882",2,"Titanium",799000,"/collection-for-him/titanium_id28882",6,9,[],[],[],[],"Кастом iPhone Duo"],["28930",2,"Ultimate",839000,"/collection-for-him/ultimate_id28930",7,6,[],[],[],[],"Кастом iPhone Duo"],["28929",0,"Supersonic",634000,"/collection-for-him/supersonic_id28929",8,7,[],[],[],[],"Кастом iPhone 18 Pro/Pro Max"],["28545",1,"Спектр",69900,"/collection-for-him/spectrum_id28545",9,16,[],[],[],[],"Apple Watch 10/11"],["28543",1,"Лавина",69900,"/collection-for-him/avalanche_id28543",10,18,[],[],[],[],"Apple Watch 10/11"],["28706",0,"Крестный Отец",639000,"/collection-for-him/godfather_id28706",11,19,[],[],[],[],"Кастом iPhone 18 Pro/Pro Max"],["28294",1,"Драйвер",99900,"/collection-for-him/drive_id28294",12,22,[],[],[],[],"Apple Watch Ultra Case"],["28811",5,"Монохром",499000,"/collection-for-him/air-black_id28811",13,11,[],[],[],[],"Кастом iPhone Air"],["28544",1,"Суперновая",79900,"/collection-for-him/supernova_id28544",14,17,[],[],[],[],"Apple Watch 10/11"],["28406",1,"Лидер",99900,"/collection-for-him/advantage_id28406",15,21,[],[],[],[],"Apple Watch Ultra Case"],["28865",0,"Black Prince",609000,"/collection-for-him/black-prince_id28865",16,10,[],[],[],[],"Кастом iPhone 18 Pro/Pro Max"],["28808",5,"Ритм",449000,"/collection-for-him/air-titanium_id28808",17,12,[],[],[],[],"Кастом iPhone Air"],["28911",0,"Silver Black",579000,"/collection-for-him/silver-black_id28911",18,13,[],[],[],[],"Кастом iPhone 18 Pro/Pro Max"],["28647",0,"Капоне",634000,"/collection-for-him/capone_id28647",19,20,[],[],[],[],"Кастом iPhone 18 Pro/Pro Max"],["28577",3,"Россия",299000,"/collection-for-him/russia_id28577",20,15,[],[],[],[],"Часы с Турбийоном"],["28643",0,"Особо Опасен",729000,"/collection-for-him/notorious_id28643",21,23,[],[],[],[],"Кастом iPhone 18 Pro/Pro Max"],["27240",3,"Черно-Золотой Турбийон",289000,"/collection-for-him/black--gold-tourbillon_id27240",22,24,[],[],[],[],"Часы с Турбийоном"],["27204",3,"Московские Куранты",279000,"/collection-for-him/moscow-chimes-tourbillon_id27204",23,25,[],[],[],[],"Часы с Турбийоном"],["28657",0,"Русская Рулетка",879000,"/collection-for-him/russian-roulette_id28657",24,14,[],[],[],[],"Кастом iPhone 18 Pro/Pro Max"],["28987",0,"Volcano",699000,"/collection-for-him/volcano_id28987",25,0,[],[],[],[],"Кастом iPhone 18 Pro/Pro Max"]];
+const KINDS=[["all", "Все модели"], ["0", "iPhone 18 Pro"], ["1", "Apple Watch"], ["2", "iPhone Duo"], ["3", "Часы"], ["4", "Samsung"], ["5", "iPhone Air"]];
+const CATN=["iPhone 18 Pro", "Apple Watch", "iPhone Duo", "Часы", "Samsung", "iPhone Air"];const CONSTR=-1;
+const GROUPS=[];
+const SW={'4':'#111','5':'linear-gradient(135deg,#111 50%,#c9a45c 50%)','26':'linear-gradient(135deg,#111 50%,#9aa0a6 50%)','6':'#c9a45c','7':'#f2f2f2','8':'#9e1b1b','9':'#1f5f3a','10':'#1f3d7a','11':'#9aa0a6','42':'linear-gradient(135deg,#c9a45c 50%,#9aa0a6 50%)','12':'#5b2a6e','13':'#e3a2b6'};
+const NEW=new Set(ITEMS.filter(x=>x[6]<Math.min(12,Math.floor(ITEMS.length/4))).map(x=>x[0]));
+const PMAX=Math.ceil(Math.max(...ITEMS.map(x=>x[3]))/10000)*10000;
+const STEP=12,PAGE=24;
+const fmt=n=>n.toLocaleString('ru-RU').replace(/\s/g,' ');
+const link=x=>x[0]==='28838'?'product.html':U+x[4].replace(/^\//,'');
+
+/* state */
+const S={kind:'all',sort:'pop',min:0,max:PMAX,onReq:true,col:new Set(),sex:new Set(),color:new Set(),mat:new Set(),shown:PAGE};
+const draft=()=>({min:S.min,max:S.max,onReq:S.onReq,col:new Set(S.col),sex:new Set(S.sex),color:new Set(S.color),mat:new Set(S.mat)});
+let D=draft();
+
+const match=(x,st,skip)=>{
+ if(S.kind!=='all'&&String(x[1])!==S.kind)return false;
+ if(x[3]){if(x[3]<st.min||x[3]>st.max)return false}else if(!st.onReq)return false;
+ for(const [g,k] of [['col',7],['sex',8],['color',9],['mat',10]]){if(g===skip)continue;const s=st[g];if(s.size&&!x[k].some(v=>s.has(v)))return false}
+ return true};
+const sorters={pop:(a,b)=>a[5]-b[5],date:(a,b)=>a[6]-b[6],asc:(a,b)=>(a[3]||1e12)-(b[3]||1e12),desc:(a,b)=>b[3]-a[3]};
+
+/* kinds */
+const kinds=$('#kinds');
+const renderKinds=()=>{kinds.innerHTML=KINDS.map(([k,t])=>{const n=k==='all'?ITEMS.length:ITEMS.filter(x=>String(x[1])===k).length;return `<button class="chip" data-k="${k}" aria-pressed="${S.kind===k}">${t}<sup>${n}</sup></button>`}).join('')};
+kinds.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;S.kind=b.dataset.k;S.shown=PAGE;renderKinds();render(true)});
+
+/* sort */
+$('#sort').addEventListener('change',e=>{S.sort=e.target.value;S.shown=PAGE;render(true)});
+
+/* grid */
+const grid=$('#grid');
+const card=(x,i)=>{const nw=NEW.has(x[0]),lim=x[3]>=1e6;
+ const badge=x[1]===CONSTR?'<span class="badge">Конструктор</span>':nw?'<span class="badge gold">Новинка</span>':lim?'<span class="badge">Лимитированная</span>':'';
+ const pr=x[3]?`<div class="pr">${fmt(x[3])} руб.</div>`:`<div class="pr q">${x[1]===CONSTR?'Соберите в конструкторе':'Цена по запросу'}</div>`;
+ const cta=x[1]===CONSTR?`<a class="chip" href="${esc(link(x))}">Открыть конструктор</a>`:x[3]?`<a class="chip" href="${esc(link(x))}">Подробнее</a>`:`<button class="chip" type="button" data-ask="${esc(x[2])}">Узнать цену</button>`;
+ return `<article class="card" style="animation-delay:${(i%STEP)*.05}s">${badge}<a class="pic" href="${esc(link(x))}" aria-label="${esc((x[11]||CATN[x[1]])+' '+x[2])}"><img src="assets/catalog/${x[0]}.webp" alt="${esc((x[11]||CATN[x[1]])+' '+x[2])}" loading="lazy" width="640" height="720"></a><div class="cat">${(x[11]||CATN[x[1]])}</div><h3>${esc(x[2])}</h3>${pr}${cta}</article>`};
+let list=[];
+function render(reset){
+ list=ITEMS.filter(x=>match(x,S)).sort(sorters[S.sort]);
+ const from=reset?0:grid.querySelectorAll('.card').length,upto=Math.min(S.shown,list.length);
+ if(reset)grid.innerHTML='';
+ if(!list.length){grid.innerHTML=`<div class="empty"><h3>Ничего не найдено</h3><p>Под выбранные условия не подошла ни одна модель. Ослабьте фильтры — или соберите свою в конструкторе.</p><button class="btn ring" type="button" id="emptyReset">Сбросить фильтры</button></div>`;$('#emptyReset').addEventListener('click',resetAll)}
+ else grid.insertAdjacentHTML('beforeend',list.slice(from,upto).map((x,i)=>card(x,i)).join(''));
+ $('#cnt').textContent=list.length+' '+plural(list.length,['модель','модели','моделей']);
+ const lm=$('#lm');lm.hidden=!list.length;$('#lmBtn').hidden=upto>=list.length;
+ $('#lmTxt').textContent=`Показано ${upto} из ${list.length}`;$('#lmBar').style.width=(list.length?upto/list.length*100:0)+'%';
+ renderActive();
+ if(reset&&scrollY>bar.offsetTop+10)scrollTo({top:$('.intro').offsetHeight,behavior:reduce?'auto':'smooth'});
+}
+const plural=(n,f)=>f[(n%100>4&&n%100<20)?2:[2,0,1,1,1,2][Math.min(n%10,5)]];
+$('#lmBtn').addEventListener('click',()=>{S.shown+=PAGE;render(false)});
+grid.addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(b)openContact(b.dataset.ask)});
+const bar=$('#bar');
+
+/* active pills */
+const nameOf=(g,v)=>(FILT[g].find(o=>o[0]===v)||[])[1];
+function renderActive(){
+ const p=[];
+ if(S.min>0||S.max<PMAX)p.push(['price','',`${fmt(S.min)} — ${fmt(S.max)} руб.`]);
+ if(!S.onReq)p.push(['onReq','','Только с ценой']);
+ GROUPS.forEach(([g])=>S[g].forEach(v=>p.push([g,v,nameOf(g,v)])));
+ const n=p.length;const fb=$('#fOpen');fb.classList.toggle('has',n>0);$('#fN').textContent=n||'';
+ $('#active').innerHTML=n?p.map(([g,v,t])=>`<button class="pill" data-g="${g}" data-v="${v}" aria-label="Убрать фильтр: ${esc(t)}">${esc(t)}<svg viewBox="0 0 10 10" stroke="currentColor"><path d="m1 1 8 8M9 1 1 9"/></svg></button>`).join('')+'<button class="clear" id="clearAll">Сбросить всё</button>':'';
+}
+$('#active').addEventListener('click',e=>{if(e.target.closest('#clearAll'))return resetAll();const b=e.target.closest('.pill');if(!b)return;const g=b.dataset.g;
+ if(g==='price'){S.min=0;S.max=PMAX}else if(g==='onReq')S.onReq=true;else S[g].delete(b.dataset.v);S.shown=PAGE;render(true)});
+function resetAll(){Object.assign(S,{min:0,max:PMAX,onReq:true});GROUPS.forEach(([g])=>S[g].clear());S.shown=PAGE;render(true)}
+
+/* ---------- filter drawer ---------- */
+const fd=$('#fd'),pMin=$('#pMin'),pMax=$('#pMax'),rMin=$('#rMin'),rMax=$('#rMax');
+[rMin,rMax].forEach(r=>{r.min=0;r.max=PMAX;r.step=10000});
+const counts=()=>{const out={};GROUPS.forEach(([g,_],gi)=>{const k=7+gi;out[g]={};ITEMS.forEach(x=>{if(!match(x,D,g))return;x[k].forEach(v=>out[g][v]=(out[g][v]||0)+1)})});return out};
+function renderGroups(){
+ const c=counts();
+ $('#groups').innerHTML=GROUPS.map(([g,t])=>{const opts=(g==='col'?[...FILT[g]].sort((a,b)=>a[1].localeCompare(b[1],'ru')):FILT[g]).filter(([v])=>ITEMS.some(x=>x[7+GROUPS.findIndex(q=>q[0]===g)].includes(v)));const sel=D[g].size;
+  return `<details class="grp" ${sel||g==='col'?'open':''} data-g="${g}"><summary>${t}${sel?`<em>${sel}</em>`:''}<i aria-hidden="true"></i></summary><div class="opts">${opts.map(([v,n])=>{const k=c[g][v]||0;return `<label><input type="checkbox" name="${g}" value="${v}" ${D[g].has(v)?'checked':''} ${!k&&!D[g].has(v)?'disabled':''}><span>${g==='color'?`<i class="sw" style="background:${SW[v]}"></i>`:''}${esc(n)}<small>${k}</small></span></label>`}).join('')}</div></details>`}).join('');
+}
+function syncPrice(){pMin.value=fmt(D.min);pMax.value=fmt(D.max);rMin.value=D.min;rMax.value=D.max;$('#pSel').style.left=(D.min/PMAX*100)+'%';$('#pSel').style.width=((D.max-D.min)/PMAX*100)+'%'}
+function refreshDrawer(){const open=[...document.querySelectorAll('#groups details')].reduce((o,d)=>(o[d.dataset.g]=d.open,o),{});renderGroups();document.querySelectorAll('#groups details').forEach(d=>{if(d.dataset.g in open)d.open=open[d.dataset.g]});syncPrice();$('#onReq').checked=D.onReq;
+ const n=ITEMS.filter(x=>match(x,D)).length;$('#fApply').textContent=n?`Показать · ${n}`:'Нет моделей';$('#fApply').disabled=!n}
+$('#fOpen').addEventListener('click',()=>{D=draft();refreshDrawer();fd.showModal()});
+const closeFd=()=>fd.close();
+$('#fdX').addEventListener('click',closeFd);
+fd.addEventListener('click',e=>{if(e.target===fd)closeFd()});
+$('#groups').addEventListener('change',e=>{const i=e.target;if(i.type!=='checkbox')return;i.checked?D[i.name].add(i.value):D[i.name].delete(i.value);refreshDrawer()});
+$('#onReq').addEventListener('change',e=>{D.onReq=e.target.checked;refreshDrawer()});
+const clampP=()=>{D.min=Math.max(0,Math.min(D.min,PMAX));D.max=Math.max(D.min,Math.min(D.max,PMAX))};
+rMin.addEventListener('input',()=>{D.min=Math.min(+rMin.value,D.max);syncPrice()});
+rMax.addEventListener('input',()=>{D.max=Math.max(+rMax.value,D.min);syncPrice()});
+[rMin,rMax].forEach(r=>r.addEventListener('change',refreshDrawer));
+const num=v=>+String(v).replace(/\D/g,'')||0;
+pMin.addEventListener('change',()=>{D.min=num(pMin.value);clampP();refreshDrawer()});
+pMax.addEventListener('change',()=>{D.max=num(pMax.value)||PMAX;clampP();refreshDrawer()});
+[pMin,pMax].forEach(p=>p.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();p.dispatchEvent(new Event('change'))}}));
+$('#fReset').addEventListener('click',()=>{D={min:0,max:PMAX,onReq:true,col:new Set(),sex:new Set(),color:new Set(),mat:new Set()};refreshDrawer()});
+$('#fApply').addEventListener('click',()=>{Object.assign(S,D);S.shown=PAGE;closeFd();render(true)});
+
+/* ---------- catalog-specific UI ---------- */
+if(!KINDS.length)kinds.hidden=true;
+if(!ITEMS.some(x=>!x[3]))$('#onReq').closest('label').hidden=true;
+if(ITEMS.length<=8)$('#fOpen').hidden=true;
+{const m=location.hash.match(/k=(\d+)/);if(m&&KINDS.some(k=>k[0]===m[1]))S.kind=m[1]}
+/* ---------- contact modal / misc ---------- */
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2800)};
+$('#cartBtn').addEventListener('click',()=>toast('Корзина пуста'));
+const curs=['РУБ','USD','AED'];let ci=0;$('#cur').addEventListener('click',e=>{ci=(ci+1)%curs.length;e.currentTarget.textContent=curs[ci]});
+const cm=$('#cm');
+function openContact(model){const m=$('#cmModel');m.hidden=!model;m.textContent=model?'Узнать цену · '+model:'';cm.classList.remove('sent');cm.showModal()}
+document.querySelectorAll('[data-contact]').forEach(b=>b.addEventListener('click',()=>openContact('')));
+$('#cmX').addEventListener('click',()=>cm.close());
+cm.addEventListener('click',e=>{if(e.target===cm)cm.close()});
+$('#cmForm').addEventListener('submit',e=>{e.preventDefault();
+ const n=$('#cmName'),p=$('#cmPhone');const okN=n.value.trim().length>1,okP=p.value.replace(/\D/g,'').length>=10;
+ n.setAttribute('aria-invalid',!okN);p.setAttribute('aria-invalid',!okP);if(!okN)n.focus();else if(!okP)p.focus();
+ if(okN&&okP){cm.classList.add('sent');e.target.reset()}});
+
+/* paths reveal */
+const rises=[...document.querySelectorAll('.rise')];
+if(reduce||!('IntersectionObserver' in window))rises.forEach(e=>e.classList.add('in'));
+else{const rIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const sib=[...e.target.parentElement.children].indexOf(e.target);e.target.style.transitionDelay=(sib*.12)+'s';e.target.classList.add('in');rIO.unobserve(e.target)}}),{threshold:.2});rises.forEach(e=>rIO.observe(e))}
+
+renderKinds();render(true);
+
+const small=matchMedia('(max-width:600px)');
+const renderFoot=()=>{const li=l=>`<ul>${l.map(t=>`<li><a href="${LOC[t]||U+FOOT[1][2]}">${t}</a></li>`).join('')}</ul>`;
+ const det=([h,items,base],cls='',body)=>`<details class="${cls}" ${small.matches?'':'open'}><summary><h4>${h}</h4></summary>${body||`<ul>${items.map(t=>`<li><a href="${LOC[t]||U+base}">${t}</a></li>`).join('')}</ul>`}</details>`;
+ const C=FOOT[1][1],half=Math.ceil(C.length/2);
+ $('#fgrid').innerHTML=`<div class="brand"><img src="assets/misc/logo.svg" alt="Caviar"><div class="bmain"><button type="button" class="loc" data-loc>Россия · <span>РУБ</span><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" aria-hidden="true"><path d="m1 3 4 4 4-4"/></svg></button><a class="tel" href="tel:88003334834">8 800 333 48 34</a><p class="tel-n">Бесплатно по России</p></div><dl><div><dt>Телефон</dt><dd><a href="tel:+79101040490">+7 910 104 04 90</a></dd></div><div><dt>Почта</dt><dd><a href="mailto:caviar@caviar-phones.ru">caviar@caviar-phones.ru</a></dd></div><div><dt>Мессенджеры</dt><dd><a href="contacts.html">Telegram</a><i>·</i><a href="contacts.html">WhatsApp</a></dd></div></dl></div>`
+ +det(FOOT[0])+det(FOOT[1],'coll',`<div class="ccols">${li(C.slice(0,half))}${li(C.slice(half))}</div>`)+`<div class="fstack">${det(FOOT[2])}${det(FOOT[3])}</div>`;
+ const lb=$('#fgrid [data-loc]'),cu=document.getElementById('cur');if(lb){if(cu)lb.querySelector('span').textContent=cu.textContent;lb.addEventListener('click',()=>{if(cu){cu.click();lb.querySelector('span').textContent=cu.textContent}else location.href='contacts.html'})}};
+renderFoot();small.addEventListener('change',renderFoot);
+$('#fgrid').addEventListener('click',e=>{if(!small.matches&&e.target.closest('summary'))e.preventDefault()});
+}
+</script>
+</body>
+</html>
