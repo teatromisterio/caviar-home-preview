@@ -372,6 +372,33 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
  .fd .body{padding:8px 20px 24px}.fd .top{padding-left:20px}.fd .foot2{padding-left:20px;padding-right:20px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.card{opacity:1;transform:none}}
+/* filter bar: tabs in the header-nav manner, site background, no filled pills */
+.bar{background:rgba(17,20,27,.88);border-top:0;border-bottom:1px solid var(--line)}
+.bar .in{padding:0 var(--pad);gap:24px}
+.bar .kinds{gap:clamp(20px,2.6vw,40px);margin:0;padding:0;align-self:stretch}
+.bar .kinds .chip{position:relative;min-height:64px;padding:0;border:0;border-radius:0;background:none;color:var(--soft);font-size:12px;letter-spacing:.18em}
+.bar .kinds .chip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.bar .kinds .chip:hover{color:var(--ink)}
+.bar .kinds .chip[aria-pressed=true]{background:none;color:var(--ink)}
+.bar .kinds .chip[aria-pressed=true]::after{transform:none}
+.bar .kinds .chip sup{color:var(--dim)}
+.bar .kinds .chip[aria-pressed=true] sup{color:var(--accent)}
+.bar .tools{gap:0;align-self:stretch}
+.bar .tools>*+*{margin-left:24px;padding-left:24px;border-left:1px solid var(--line)}
+.bar .sort,.bar .fbtn{display:flex;align-items:center}
+.bar .sort select{min-height:64px;padding:0 24px 0 0;border:0;border-radius:0;color:var(--soft);font-size:12px;letter-spacing:.18em;transition:color .3s}
+.bar .sort svg{right:0}
+.bar .fbtn{min-height:64px;padding-right:0;border:0;border-radius:0;color:var(--soft)}
+.bar .fbtn:hover,.bar .sort select:hover,.bar .sort:focus-within select{color:var(--ink)}
+.bar .fbtn.has{color:var(--ink)}
+@media(max-width:1180px){
+ .bar .in{row-gap:0}
+ .bar .tools{justify-content:space-between}
+ .bar .kinds{border-top:1px solid var(--line);margin:0 calc(-1 * var(--pad));padding:0 var(--pad)}
+ .bar .kinds .chip{min-height:52px}
+ .bar .sort select,.bar .fbtn{min-height:52px}
+}
+@media(max-width:600px){.bar .kinds .chip,.bar .sort select{font-size:11px;letter-spacing:.14em}.bar .tools>*+*{margin-left:16px;padding-left:16px}}
 .film{max-width:1600px;margin:0 auto clamp(40px,5vw,72px);padding:0 var(--pad)}
 .film video,.film img{display:block;width:100%;aspect-ratio:16/9;max-height:78svh;object-fit:cover;background:#000}
 .film img{height:auto}.film img.wide{aspect-ratio:auto}
