@@ -568,15 +568,16 @@ function initStage(el){
 $$('.stage').forEach(initStage);
 
 /* [image id, date, title, slug, topic] — caviar-phones.ru/info/news/ */
-const N=[[801,'09.12.2026','Два самых дорогих Samsung Galaxy в мире показал бренд Caviar','caviar-unveils-the-worlds-two-most-expensive-samsung-galaxy-smartphones','m'],
+const N=[[804,'15.12.2026','Caviar представил белый и бежевый цвета iPhone 18 Pro/Max в коллекции Challenge','caviar-expands-the-iphone-18-pro-palette-with-white-beige-matte-black-and-khaki','m'],
+ [801,'09.12.2026','Два самых дорогих Samsung Galaxy в мире показал бренд Caviar','caviar-unveils-the-worlds-two-most-expensive-samsung-galaxy-smartphones','m'],
  [800,'02.12.2026','В декабре Caviar дарит покупателям смартфонов икру, фирменную ручку или сертификат','v-dekabre-caviar-darit-pokupatelyam-smartfonov-ikru-firmennuju-ruchku-ili-sertifikat','e'],
  [798,'26.11.2026','Caviar представил конструктор эксклюзивных iPhone с патриотическим дизайном','caviar-launches-free-3d-configurator-for-custom-iphone-18-holiday-gifts','m'],
  [797,'26.11.2026','Caviar Invites You to Create a One-of-a-Kind iPhone 18 Pro Max for Christmas and New Year','caviar-launches-free-3d-configurator-for-custom-iphone-18-pro-max-holiday-gifts','m'],
- [794,'18.11.2026','Caviar посвятил GTA VI коллекцию кастомных iPhone, Samsung и Ray-Ban','caviar-unveils-a-gta-vi-inspired-collection-of-custom-iphone-samsung-and-ray-ban','m'],
+ [794,'18.11.2026','Caviar посвятил GTA VI коллекцию кастомных iPhone, Samsung и Ray-Ban','caviar-unveils-a-gta-vi-inspired-collection-of-custom-iphone-samsung-and-ray-ban-designs','m'],
  [791,'10.11.2026','Caviar показал эксклюзивные iPhone Duo «Тёмная Вишня» и «Россия»','caviar-showcases-exclusive-iphone-duo-dark-cherry','m'],
  [789,'01.11.2026','Caviar создал конструктор для коллекции Зодиак на iPhone Duo','caviar-launches-zodiac-collection-for-iphone-duo-with-an-online-design-configurator','m'],
  [784,'20.10.2026','Caviar представляет World Treasures — четыре художественные традиции в золоте и платине','caviar-unveils-the-most-expensive-iphone-duo-models-in-gold-and-platinum','m'],
- [777,'05.10.2026','Caviar создал ударопрочный корпус для iPhone 18 Pro ко дню рождения Президента России','caviar-has-unveiled-custom-iphone-18-pro-and-samsung-models-to-mark-the-birthday-of-the-russian-president','m'],
+ [777,'05.10.2026','Caviar создал ударопрочный корпус для iPhone 18 Pro ко дню рождения Президента России','caviar-has-unveiled-custom-iphone-18-pro-and-samsung-models-to-mark-the-birthday-of-the-president-of-russia','m'],
  [772,'28.09.2026','Caviar представил коллекцию Black Edition с чёрным iPhone Duo без камер','caviar-introduces-black-edition-featuring-a-camera-free-iphone-duo-in-black-titanium','m'],
  [769,'14.09.2026','Caviar добавил второй цвет в каждый новый iPhone 18 Pro','caviar-added-a-second-color-to-every-new-iphone-18-pro','m'],
  [764,'10.09.2026','Apple представила iPhone 18 Pro и первый складной iPhone Duo','apple-unveils-iphone-18-pro-and-its-first-foldable-iphone-duo','i'],
@@ -586,7 +587,7 @@ const N=[[801,'09.12.2026','Два самых дорогих Samsung Galaxy в �
  [755,'06.08.2026','Caviar ведёт отработку дизайнов на точных макетах iPhone 18 Pro Max и iPhone Ultra','caviar-refines-designs-on-precise-iphone-18-pro-max-and-iphone-ultra-mockups','i']];
 const TOP=[['all','Все'],['m','Коллекции'],['e','Акции'],['i','Индустрия']],TN={m:'Коллекция',e:'Акция',i:'Индустрия'};
 const LOCAL={'caviar-showcases-exclusive-iphone-duo-dark-cherry':'news-dark-cherry.html'};
-const href=s=>LOCAL[s]||`${U}info/news/${s}/`;
+const href=s=>LOCAL[s]||`news-${N.find(n=>n[3]===s)[0]}.html`;
 const ARRW='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path d="M2 7h10M8 3l4 4-4 4"/></svg>';
 function render(t){const list=N.filter(n=>t==='all'||n[4]===t),[f,...rest]=list,L=$('#leadNews');
  L.href=href(f[3]);L.innerHTML=`<div class="im"><img src="assets/news/n${f[0]}.webp" alt=""></div><div class="tx"><div><time class="d">${f[1]}</time><span class="tag">${TN[f[4]]}</span></div><h2>${esc(f[2])}</h2><span class="more">Читать ${ARRW}</span></div>`;
