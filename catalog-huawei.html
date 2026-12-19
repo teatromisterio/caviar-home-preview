@@ -372,33 +372,34 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
  .fd .body{padding:8px 20px 24px}.fd .top{padding-left:20px}.fd .foot2{padding-left:20px;padding-right:20px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.card{opacity:1;transform:none}}
-/* filter bar: tabs in the header-nav manner, site background, no filled pills */
-.bar{background:rgba(17,20,27,.88);border-top:0;border-bottom:1px solid var(--line)}
-.bar .in{padding:0 var(--pad);gap:24px}
-.bar .kinds{gap:clamp(20px,2.6vw,40px);margin:0;padding:0;align-self:stretch}
-.bar .kinds .chip{position:relative;min-height:64px;padding:0;border:0;border-radius:0;background:none;color:var(--soft);font-size:12px;letter-spacing:.18em}
-.bar .kinds .chip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
-.bar .kinds .chip:hover{color:var(--ink)}
-.bar .kinds .chip[aria-pressed=true]{background:none;color:var(--ink)}
-.bar .kinds .chip[aria-pressed=true]::after{transform:none}
-.bar .kinds .chip sup{color:var(--dim)}
-.bar .kinds .chip[aria-pressed=true] sup{color:var(--accent)}
-.bar .tools{gap:0;align-self:stretch}
-.bar .tools>*+*{margin-left:24px;padding-left:24px;border-left:1px solid var(--line)}
-.bar .sort,.bar .fbtn{display:flex;align-items:center}
-.bar .sort select{min-height:64px;padding:0 24px 0 0;border:0;border-radius:0;color:var(--soft);font-size:12px;letter-spacing:.18em;transition:color .3s}
-.bar .sort svg{right:0}
-.bar .fbtn{min-height:64px;padding-right:0;border:0;border-radius:0;color:var(--soft)}
-.bar .fbtn:hover,.bar .sort select:hover,.bar .sort:focus-within select{color:var(--ink)}
-.bar .fbtn.has{color:var(--ink)}
+/* filter bar: nav-style tabs on the site background (own classes, no pill chips) */
+.bar{background:rgba(17,20,27,.9);border-top:0;border-bottom:1px solid var(--line)}
+.bar .in{padding:0 var(--pad);gap:32px;align-items:stretch}
+.bar .kinds{display:flex;gap:clamp(20px,2.6vw,40px);margin:0;padding:0;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.tab,.fbtn,.bar .sort select{font:inherit;font-size:12px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;color:var(--soft);background:none;border:0;border-radius:0;cursor:pointer;transition:color .3s}
+.tab{position:relative;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:64px;padding:0}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.tab sup{font-size:10px;letter-spacing:.06em;color:var(--dim);top:-.6em}
+.tab:hover,.tab[aria-pressed=true]{color:var(--ink)}
+.tab[aria-pressed=true]::after{transform:none}
+.tab[aria-pressed=true] sup{color:var(--accent)}
+.bar .tools{display:flex;align-items:stretch;gap:0;flex:none}
+.bar .sort{position:relative;display:flex;align-items:center;padding-right:28px;border-right:1px solid var(--line)}
+.bar .sort select{appearance:none;-webkit-appearance:none;min-height:64px;padding:0 24px 0 0}
+.bar .sort svg{right:28px}
+.fbtn{display:inline-flex;align-items:center;gap:10px;min-height:64px;padding:0 0 0 28px}
+.fbtn svg{width:16px;height:16px;flex:none}
+.fbtn:hover,.fbtn.has,.bar .sort select:hover,.bar .sort:focus-within select{color:var(--ink)}
+.tab:focus-visible,.fbtn:focus-visible{outline:none;color:var(--ink)}
+.tab:focus-visible::after{transform:none;background:var(--ink)}
 @media(max-width:1180px){
- .bar .in{row-gap:0}
- .bar .tools{justify-content:space-between}
- .bar .kinds{border-top:1px solid var(--line);margin:0 calc(-1 * var(--pad));padding:0 var(--pad)}
- .bar .kinds .chip{min-height:52px}
- .bar .sort select,.bar .fbtn{min-height:52px}
+ .bar .in{flex-wrap:wrap;gap:0}
+ .bar .tools{flex:1 1 100%;justify-content:space-between;order:1}
+ .bar .sort{border-right:0}
+ .bar .kinds{flex:1 1 100%;order:2;border-top:1px solid var(--line);margin:0 calc(-1 * var(--pad));padding:0 var(--pad)}
+ .tab,.fbtn,.bar .sort select{min-height:52px}
 }
-@media(max-width:600px){.bar .kinds .chip,.bar .sort select{font-size:11px;letter-spacing:.14em}.bar .tools>*+*{margin-left:16px;padding-left:16px}}
+@media(max-width:600px){.tab,.fbtn,.bar .sort select{font-size:11px;letter-spacing:.14em}.bar .sort{padding-right:0}.bar .sort svg{right:0}}
 .card .cat span{display:block}.card .cat .ck{color:var(--accent);margin-bottom:4px}
 .film{max-width:1600px;margin:0 auto clamp(40px,5vw,72px);padding:0 var(--pad)}
 .film video,.film img{display:block;width:100%;aspect-ratio:16/9;max-height:78svh;object-fit:cover;background:#000}
@@ -440,7 +441,7 @@ dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px)
   <div class="kinds" id="kinds" role="group" aria-label="Тип"></div>
   <div class="tools">
    <label class="sort"><span class="sr" hidden>Сортировка</span><select id="sort" aria-label="Сортировка"><option value="pop">По популярности</option><option value="date">По дате</option><option value="asc">По возрастанию цены</option><option value="desc">По убыванию цены</option></select><svg viewBox="0 0 10 10" fill="none" stroke="currentColor"><path d="m1 3 4 4 4-4"/></svg></label>
-   <button class="chip fbtn" id="fOpen" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M1 4h14M4 8h8M6.5 12h3"/></svg>Фильтр<b id="fN"></b></button>
+   <button class="fbtn" id="fOpen" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M1 4h14M4 8h8M6.5 12h3"/></svg>Фильтр<b id="fN"></b></button>
   </div>
  </div>
 </div>
@@ -614,7 +615,7 @@ const sorters={pop:(a,b)=>a[5]-b[5],date:(a,b)=>a[6]-b[6],asc:(a,b)=>(a[3]||1e12
 
 /* kinds */
 const kinds=$('#kinds');
-const renderKinds=()=>{kinds.innerHTML=KINDS.map(([k,t])=>{const n=k==='all'?ITEMS.length:ITEMS.filter(x=>String(x[1])===k).length;return `<button class="chip" data-k="${k}" aria-pressed="${S.kind===k}">${t}<sup>${n}</sup></button>`}).join('')};
+const renderKinds=()=>{kinds.innerHTML=KINDS.map(([k,t])=>{const n=k==='all'?ITEMS.length:ITEMS.filter(x=>String(x[1])===k).length;return `<button class="tab" data-k="${k}" aria-pressed="${S.kind===k}">${t}<sup>${n}</sup></button>`}).join('')};
 kinds.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;S.kind=b.dataset.k;S.shown=PAGE;renderKinds();render(true)});
 
 /* sort */
