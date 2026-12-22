@@ -325,6 +325,10 @@ dialog.yd::backdrop{background:transparent}
 .yd .ctl .bar{flex:1;max-width:240px;height:2px;background:var(--line);margin-right:auto}
 .yd .ctl .bar i{display:block;height:100%;background:var(--accent);transition:width .5s var(--ease)}
 .yd .gal.one .ctl{display:none}
+.yd .gal.cover img{object-fit:cover}
+.yd .gal.cover .cnt{margin-right:0}
+.yd .gal.cover .bar{max-width:120px}
+@media(max-width:760px){.yd .gal.cover .cnt{margin-right:auto}.yd .gal.cover .bar{display:none}}
 .yd .ar{width:48px;height:48px;border-radius:50%;border:1px solid var(--line-tag);display:grid;place-items:center;color:var(--ink);background:rgba(0,0,0,.25);cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
 .yd .ar:hover{background:var(--bg-inverse);color:var(--ink-inverse);border-color:var(--bg-inverse)}
 .yd .ar svg{width:14px;height:14px}
@@ -658,8 +662,8 @@ const YD={"01": {"sub": "Коллекция", "name": "Love Secret", "info": "О
 (()=>{const d=$('#yd'),G=$('#ydG'),M=window.matchMedia('(max-width:760px)');let cur=null,k=0,ims=[],t0=0;
 const show=i=>{k=(i+ims.length)%ims.length;ims.forEach((im,j)=>im.classList.toggle('on',j===k));$('#ydC').textContent=String(k+1).padStart(2,'0')+' / '+String(ims.length).padStart(2,'0');$('#ydB').style.width=((k+1)/ims.length*100)+'%'};
 const open=id=>{const x=YD[id];cur=id;G.querySelectorAll('img').forEach(i=>i.remove());
- ims=Array.from({length:x.n||5},(_,i)=>i+1).map(n=>{const im=new Image();im.src=`${x.dir||'assets/annual'}/pop/${id}_${n}.webp`;im.alt=`${x.name} — фото ${n}`;im.decoding='async';G.prepend(im);return im}).reverse();
- G.classList.toggle('one',ims.length<2);$('#ydS').textContent=x.sub;$('#ydH').textContent=x.name;$('#ydI').textContent=x.info;
+ ims=Array.from({length:x.n||5},(_,i)=>i+1).map(n=>{const im=new Image();im.src=`${x.dir||'assets/annual'}/pop/${id}_${n}.webp`;im.alt=`${x.name} — фото ${n}`;im.decoding='async';G.prepend(im);return im});
+ G.classList.toggle('one',ims.length<2);G.classList.toggle('cover',!!x.cover);$('#ydS').textContent=x.sub;$('#ydH').textContent=x.name;$('#ydI').textContent=x.info;
  $('#ydA').innerHTML=x.href?`<a class="btn" href="${x.href}"${/^https?:/.test(x.href)?' target="_blank" rel="noopener"':''}>Подробнее</a>`:x.ask?`<a class="btn" href="#" data-contact="${x.ask}">Узнать первым</a>`:'';
  show(0);d.showModal();document.documentElement.style.overflow='hidden'};
 d.addEventListener('close',()=>{document.documentElement.style.overflow='';const b=document.querySelector(`.tl[data-i="${cur}"]`);b&&b.focus({preventScroll:true})});
