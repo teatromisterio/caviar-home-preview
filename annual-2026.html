@@ -368,6 +368,42 @@ dialog.yd::backdrop{background:transparent}
 .yd .pl[hidden],.yd .pl .pp,.yd .pl.off .pa{display:none}
 .yd .pl.off .pp{display:block}
 @media(prefers-reduced-motion:reduce){.yd .gal video{transition:none}}
+/* poll */
+#vote .sec-h{max-width:1100px;margin-bottom:clamp(32px,3.6vw,52px)}
+@media(min-width:761px){#vote h2{font-size:clamp(26px,2.9vw,42px);letter-spacing:.16em;margin-right:-.16em;text-wrap:balance}}
+.vote{margin:0;padding:0;border:0;min-width:0}
+.vos{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+.vo{position:relative;display:flex;flex-direction:column;background:var(--bg-deep);border:1px solid var(--line);cursor:pointer;transition:border-color .3s,opacity .5s}
+.vo input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.vo picture{display:block;overflow:hidden;aspect-ratio:5/6;background:#000}
+.vo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.vo .vn{flex:1;padding:16px 14px 52px;font-size:13px;font-weight:400;line-height:1.45;letter-spacing:.1em;text-transform:uppercase}
+.vo .vm{position:absolute;left:14px;bottom:16px;width:20px;height:20px;border:1px solid var(--line-tag);border-radius:50%;transition:border-color .3s}
+.vo .vm::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--accent);transform:scale(0);transition:transform .3s var(--ease)}
+.vo:has(:checked){border-color:var(--accent)}
+.vo:has(:checked) .vm{border-color:var(--accent)}
+.vo:has(:checked) .vm::after{transform:none}
+.vo:has(:focus-visible){outline:1px solid #fff;outline-offset:3px}
+@media(hover:hover){.vote:not(:disabled) .vo:not(:has(:checked)):hover{border-color:var(--line-tag)}.vote:not(:disabled) .vo:hover img{transform:scale(1.05)}}
+.vote:disabled .vo,.vote:disabled .vo input{cursor:default}
+.vote:disabled .vo:not(:has(:checked)){opacity:.35}
+.vend{display:grid;justify-items:center;align-content:start;min-height:226px;padding-top:40px;text-align:center}
+.vend .btn:disabled{opacity:.4;pointer-events:none}
+.vend [hidden]{display:none}
+.vdone:focus{outline:none}
+.vdone .t{color:var(--ink);font-size:var(--fs-display-m);font-weight:300;letter-spacing:.12em;text-transform:uppercase;line-height:1.3;margin:0 0 14px}
+.vdone p:not(.t){margin:0 auto 28px;max-width:560px;line-height:1.7;color:var(--soft)}
+.vdone .btns{justify-content:center;margin:0}
+@media(max-width:1100px){.vos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){
+ .vos{grid-template-columns:1fr;gap:8px}
+ .vo{flex-direction:row;align-items:center}
+ .vo picture{flex:none;width:84px;aspect-ratio:1}
+ .vo .vn{padding:12px 56px 12px 18px}
+ .vo .vm{left:auto;right:18px;bottom:auto;top:50%;margin-top:-10px}
+ .vend{padding-top:28px}.vend .btn{width:100%}.vdone .btns{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.vo,.vo img,.vo .vm::after{transition:none}}
 
 /* footer */
 .foot{border-top:1px solid var(--line);padding:72px var(--pad) 40px;background:var(--bg-header)}
@@ -495,6 +531,19 @@ dialog.yd::backdrop{background:transparent}
  </div>
  <p class="mnote">Изображения раздела — художественные концепты. Сведения об iPhone 20 Pro, iPhone Air 2, очках Apple и Galaxy S27 Ultra основаны на публикациях СМИ по состоянию на декабрь 2026 года и не подтверждены производителями.</p>
  </div>
+</section>
+
+<section class="sec" id="vote" aria-labelledby="hvote">
+ <div class="sec-h"><span class="label gold rise">Опрос</span><h2 class="t-l rise" id="hvote">Какой продукт вы больше всего ждёте в 2027 году?</h2><p class="lead rise">Семь замыслов ателье, и один из них ближе вам, чем остальные. Выберите его.</p></div>
+ <form id="vF" data-url="">
+  <fieldset class="vote rise" id="vS" aria-labelledby="hvote"><div class="vos">
+   <label class="vo"><input type="radio" name="wait" value="11" data-name="iPhone 20 Pro" required><picture><source type="image/avif" srcset="assets/annual-2026/11.vote.avif"><img src="assets/annual-2026/11.vote.webp" alt="" width="480" height="576" loading="lazy" decoding="async"></picture><span class="vn">iPhone 20 Pro</span><i class="vm" aria-hidden="true"></i></label><label class="vo"><input type="radio" name="wait" value="12" data-name="Умные очки Apple" required><picture><source type="image/avif" srcset="assets/annual-2026/12.vote.avif"><img src="assets/annual-2026/12.vote.webp" alt="" width="480" height="576" loading="lazy" decoding="async"></picture><span class="vn">Умные очки Apple</span><i class="vm" aria-hidden="true"></i></label><label class="vo"><input type="radio" name="wait" value="13" data-name="Samsung Galaxy S27 Ultra" required><picture><source type="image/avif" srcset="assets/annual-2026/13.vote.avif"><img src="assets/annual-2026/13.vote.webp" alt="" width="480" height="576" loading="lazy" decoding="async"></picture><span class="vn">Samsung Galaxy S27 Ultra</span><i class="vm" aria-hidden="true"></i></label><label class="vo"><input type="radio" name="wait" value="14" data-name="iPhone Air 2" required><picture><source type="image/avif" srcset="assets/annual-2026/14.vote.avif"><img src="assets/annual-2026/14.vote.webp" alt="" width="480" height="576" loading="lazy" decoding="async"></picture><span class="vn">iPhone Air 2</span><i class="vm" aria-hidden="true"></i></label><label class="vo"><input type="radio" name="wait" value="15" data-name="AirPods Max 2" required><picture><source type="image/avif" srcset="assets/annual-2026/15.vote.avif"><img src="assets/annual-2026/15.vote.webp" alt="" width="480" height="576" loading="lazy" decoding="async"></picture><span class="vn">AirPods Max 2</span><i class="vm" aria-hidden="true"></i></label><label class="vo"><input type="radio" name="wait" value="16" data-name="Кольцо Oura" required><picture><source type="image/avif" srcset="assets/annual-2026/16.vote.avif"><img src="assets/annual-2026/16.vote.webp" alt="" width="480" height="576" loading="lazy" decoding="async"></picture><span class="vn">Кольцо Oura</span><i class="vm" aria-hidden="true"></i></label><label class="vo"><input type="radio" name="wait" value="17" data-name="Шахматы Caviar" required><picture><source type="image/avif" srcset="assets/annual-2026/17.vote.avif"><img src="assets/annual-2026/17.vote.webp" alt="" width="480" height="576" loading="lazy" decoding="async"></picture><span class="vn">Шахматы Caviar</span><i class="vm" aria-hidden="true"></i></label>
+  </div></fieldset>
+  <div class="vend">
+   <button class="btn" type="submit" id="vB" disabled>Проголосовать</button>
+   <div class="vdone" id="vD" tabindex="-1" hidden><p class="t">Ваш выбор — <span id="vN"></span></p><p>Спасибо за голос. Чтобы узнать о премьере одним из первых, оставьте контакты мастерам Caviar.</p><div class="btns"><a class="btn" href="#" id="vA" data-contact="">Узнать первым</a><button class="btn ring" type="button" id="vR">Изменить выбор</button></div></div>
+  </div>
+ </form>
 </section>
 
 <section class="closing">
@@ -697,6 +746,15 @@ document.querySelectorAll('.tl').forEach(b=>b.addEventListener('click',()=>open(
 $('#ydX').addEventListener('click',()=>d.close());$('#ydP').addEventListener('click',()=>show(k-1));$('#ydN').addEventListener('click',()=>show(k+1));
 d.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(k+1);else if(e.key==='ArrowLeft')show(k-1)});
 G.addEventListener('pointerdown',e=>{t0=e.clientX});G.addEventListener('pointerup',e=>{const dx=e.clientX-t0;if(Math.abs(dx)>40)show(k+(dx<0?1:-1))});
+})();
+(()=>{const f=$('#vF'),s=$('#vS'),b=$('#vB'),d=$('#vD'),K='caviar-wait-2027',pick=()=>f.querySelector('input:checked');
+const done=focus=>{const p=pick();s.disabled=true;b.hidden=true;d.hidden=false;$('#vN').textContent=p.dataset.name;$('#vA').dataset.contact=p.dataset.name+' — планы 2027';if(focus)d.focus({preventScroll:true})};
+f.addEventListener('change',()=>{b.disabled=!pick()});
+f.addEventListener('submit',e=>{e.preventDefault();const p=pick();if(!p)return;try{localStorage.setItem(K,p.value)}catch(_){}
+ if(f.dataset.url)fetch(f.dataset.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:p.value,name:p.dataset.name}),keepalive:true}).catch(()=>{});done(true)});
+$('#vR').addEventListener('click',()=>{s.disabled=false;d.hidden=true;b.hidden=false;b.disabled=false;pick().focus({preventScroll:true})});
+let v=null;try{v=localStorage.getItem(K)}catch(_){}
+const r=[...f.elements.wait].find(i=>i.value===v);if(r){r.checked=true;done()}else b.disabled=!pick();
 })();
 
 watchRise();
