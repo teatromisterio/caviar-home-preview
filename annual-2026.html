@@ -360,6 +360,35 @@ dialog.yd::backdrop{background:transparent}
 .ahead .pic::after{background:linear-gradient(180deg,rgba(0,0,0,.4) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 78%,#000 99%)}
 .ahead h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:760px){.ahead .pic{height:auto;aspect-ratio:1/1.1}}
+/* cover film: the still shows only if the film has not started within 2.5 s or motion is reduced */
+.ahead .pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.ahead .pic.on video{opacity:1}
+@media(prefers-reduced-motion:no-preference){.ahead .pic img{transform:none;animation:still .8s 2.5s both}.ahead .pic.on img{animation:none;opacity:0}}
+@keyframes still{from{opacity:0}}
+.ahead .hp{position:absolute;z-index:2;right:var(--pad);bottom:clamp(20px,3vw,44px);width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line-tag);border-radius:50%;background:var(--bg-glass);color:var(--ink);transition:border-color .3s}
+.ahead .hp:hover{border-color:var(--ink)}
+.ahead .hp svg{width:14px;height:14px}
+.ahead .hp[hidden],.ahead .hp .pp,.ahead .hp.off .pa{display:none}
+.ahead .hp.off .pp{display:block}
+/* full film */
+#film{padding-top:0;padding-bottom:clamp(48px,5vw,80px);background:#000;box-shadow:0 0 0 100vmax #000;clip-path:inset(0 -100vmax)}
+.fv{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.fv picture,.fv img,.fv video{display:block;width:100%;height:100%}
+.fv img{object-fit:cover;transition:transform 1.6s var(--ease)}
+.fv video{position:absolute;inset:0;background:#000}
+.fv video[hidden]{display:none}
+.fv .fp{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;border:0;background:none;color:#fff;cursor:pointer}
+.fv .fp[hidden]{display:none}
+.fv .fp i{display:grid;place-items:center;width:clamp(68px,7.4vw,104px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:var(--bg-glass);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .4s,background-color .4s}
+.fv .fp svg{width:26%;margin-left:6%}
+.fv .fp:focus-visible{outline:1px solid #fff;outline-offset:-6px}
+@media(hover:hover){.fv .fp:hover i{transform:scale(1.08);background:rgba(255,255,255,.18)}.fv:has(.fp:hover) img{transform:scale(1.03)}}
+#film figure{margin:0}
+#film figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px 40px;padding-top:24px}
+#film .ft{color:var(--ink);font-size:clamp(16px,1.5vw,21px);font-weight:300;letter-spacing:.12em;text-transform:uppercase;line-height:1.4}
+#film .fm{flex:none;font-size:13px;letter-spacing:.04em;color:var(--soft)}
+@media(max-width:760px){#film{padding-left:0;padding-right:0}#film figcaption{flex-direction:column;padding:18px var(--pad) 0}}
+@media(prefers-reduced-motion:reduce){.fv img,.fv .fp i{transition:none}}
 .mnote{margin:28px 0 0;max-width:820px;font-size:13px;line-height:1.7;color:var(--soft)}
 .yfacts b small{font-size:.5em;letter-spacing:.06em;margin-left:.25em}
 .closing .prev{display:inline-block;margin-top:34px;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--caption);border-bottom:1px solid var(--line-tag);padding-bottom:6px;transition:color .3s,border-color .3s}
@@ -499,14 +528,28 @@ dialog.yd::backdrop{background:transparent}
 
 <main id="top">
 <section class="ahead" aria-labelledby="h1">
- <picture class="pic"><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/head.mobi.avif 1200w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/head.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/head.s.avif 1520w, assets/annual-2026/head.avif 2880w" sizes="100vw"><img src="assets/annual-2026/head.webp" alt="Золотая надпись «Итоги 2026» на фоне звёздного неба" fetchpriority="high" decoding="async"></picture>
+ <div class="pic" id="hB">
+  <picture><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/head.mobi.avif 1200w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/head.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/head.s.avif 1520w, assets/annual-2026/head.avif 2880w" sizes="100vw"><img src="assets/annual-2026/head.webp" alt="Золотая надпись «Итоги 2026» на фоне звёздного неба" fetchpriority="high" decoding="async"></picture>
+  <video id="hV" muted loop playsinline preload="none" aria-hidden="true" data-b="assets/annual-2026/hero"></video>
+  <button class="hp" type="button" id="hP" aria-label="Остановить видео" hidden><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path class="pa" d="M3 2h3v10H3zM8 2h3v10H8z"/><path class="pp" d="M3.5 1.5 12 7l-8.5 5.5z"/></svg></button>
+ </div>
  <ol class="crumbs" aria-label="Навигация"><li><a href="index.html">Главная</a></li><li><a href="about.html">О нас</a></li><li aria-current="page">Итоги 2026</li></ol>
  <div class="hc">
   <span class="label rise">Шедевры, созданные Caviar</span>
   <h1 class="rise" id="h1">Итоги 2026</h1>
   <p class="lead rise">Есть годы, которые подтверждают мастерство. И есть годы, которые его расширяют. В 2026-м Caviar вышел за границы смартфона: золотые пальмы легли на умные очки, арабески ожили на корпусе робота, а металл стал бархатистым, как замша.</p>
-  <a class="cue" href="#y2026" aria-label="Листайте дальше"></a>
+  <a class="cue" href="#film" aria-label="Листайте дальше"></a>
  </div>
+</section>
+
+<section class="sec" id="film" aria-label="Фильм «Итоги 2026»">
+ <figure class="rise">
+  <div class="fv"><picture><source type="image/avif" srcset="assets/annual-2026/film.s.avif 960w, assets/annual-2026/film.avif 1920w" sizes="(min-width:1600px) 1440px, 100vw"><img src="assets/annual-2026/film.webp" alt="Робот «Аладдин» с золотыми накладками, кадр из фильма" loading="lazy" decoding="async"></picture>
+   <video id="fV" controls playsinline preload="none" data-b="assets/annual-2026/film" hidden></video>
+   <button class="fp" type="button" id="fP" aria-label="Смотреть фильм «Итоги 2026 и планы на 2027»"><i><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z"/></svg></i></button>
+  </div>
+  <figcaption><span class="ft">Фильм «Итоги&nbsp;2026 и&nbsp;планы на&nbsp;2027»</span><span class="fm">7 мин 36 с, со звуком</span></figcaption>
+ </figure>
 </section>
 
 <section class="sec" id="y2026" aria-labelledby="h2026">
@@ -759,6 +802,20 @@ f.addEventListener('submit',e=>{e.preventDefault();const p=pick();if(!p)return;t
 $('#vR').addEventListener('click',()=>{s.disabled=false;d.hidden=true;b.hidden=false;b.disabled=false;pick().focus({preventScroll:true})});
 let v=null;try{v=localStorage.getItem(K)}catch(_){}
 const r=[...f.elements.wait].find(i=>i.value===v);if(r){r.checked=true;done()}else b.disabled=!pick();
+})();
+(()=>{const b=$('#hB'),v=$('#hV'),p=$('#hP'),f=$('#fV'),g=$('#fP'),ph=window.matchMedia('(max-width:760px)'),src=x=>x.dataset.b+(ph.matches?'.m.mp4':'.mp4');
+let stop=false,seen=true;
+const go=()=>{if(!v.src)return;stop||!seen||!f.paused?v.pause():v.play().catch(()=>{})};
+const mark=()=>{p.classList.toggle('off',stop);p.setAttribute('aria-label',stop?'Включить видео':'Остановить видео')};
+if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+ v.addEventListener('playing',()=>{b.classList.add('on');p.hidden=false},{once:true});
+ v.src=src(v);go();
+ new IntersectionObserver(([x])=>{seen=x.isIntersecting;go()}).observe(b)}
+p.addEventListener('click',()=>{stop=!stop;mark();go()});
+g.addEventListener('click',()=>{if(!f.src)f.src=src(f);f.hidden=false;g.hidden=true;f.play().catch(()=>{});f.focus({preventScroll:true})});
+['play','pause'].forEach(n=>f.addEventListener(n,go));
+f.addEventListener('ended',()=>{if(document.fullscreenElement)document.exitFullscreen();f.currentTime=0;f.hidden=true;g.hidden=false});
+document.querySelectorAll('.tl').forEach(t=>t.addEventListener('click',()=>f.pause()));
 })();
 
 watchRise();
