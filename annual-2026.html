@@ -355,8 +355,11 @@ dialog.yd::backdrop{background:transparent}
 }
 @media(prefers-reduced-motion:reduce){.tl img,.yd .gal img,dialog.yd{transition:none}}
 
-.ahead .pic img{object-position:50% 0}
-@media(max-width:760px){.ahead .pic{aspect-ratio:1/1.2}.ahead .pic img{object-position:50% 15%}}
+.ahead .pic{height:min(56.25vw,86svh)}
+.ahead .pic img{object-position:50% 50%}
+.ahead .pic::after{background:linear-gradient(180deg,rgba(0,0,0,.4) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 78%,#000 99%)}
+.ahead h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px){.ahead .pic{height:auto;aspect-ratio:1/1.1}}
 .mnote{margin:28px 0 0;max-width:820px;font-size:13px;line-height:1.7;color:var(--soft)}
 .yfacts b small{font-size:.5em;letter-spacing:.06em;margin-left:.25em}
 .closing .prev{display:inline-block;margin-top:34px;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--caption);border-bottom:1px solid var(--line-tag);padding-bottom:6px;transition:color .3s,border-color .3s}
@@ -496,7 +499,7 @@ dialog.yd::backdrop{background:transparent}
 
 <main id="top">
 <section class="ahead" aria-labelledby="h1">
- <picture class="pic"><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/head.mobi.avif 1080w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/head.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/head.s.avif 1520w, assets/annual-2026/head.avif 2720w" sizes="100vw"><img src="assets/annual-2026/head.webp" alt="Золотые цифры 2026 в лавровом венке" fetchpriority="high" decoding="async"></picture>
+ <picture class="pic"><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/head.mobi.avif 1200w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/head.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/head.s.avif 1520w, assets/annual-2026/head.avif 2880w" sizes="100vw"><img src="assets/annual-2026/head.webp" alt="Золотая надпись «Итоги 2026» на фоне звёздного неба" fetchpriority="high" decoding="async"></picture>
  <ol class="crumbs" aria-label="Навигация"><li><a href="index.html">Главная</a></li><li><a href="about.html">О нас</a></li><li aria-current="page">Итоги 2026</li></ol>
  <div class="hc">
   <span class="label rise">Шедевры, созданные Caviar</span>
