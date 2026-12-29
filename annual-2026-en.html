@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 in Review — Caviar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+ /* brand primaries */
+ --c-gold:#a89874;--c-champagne:#beb397;--c-ink:#0e1118;--c-graphite:#393738;--c-paper:#f7f7f7;--c-white:#fff;
+ /* secondary: gold tonal scale, hue 42° */
+ --gold-50:#ebe9e3;--gold-100:#dfdad0;--gold-200:#ccc3af;--gold-300:#beb397;--gold-500:#a89874;--gold-600:#8e7f5d;--gold-700:#6e6349;--gold-800:#423c2e;--gold-900:#23211a;
+ /* secondary: ink (222°, complement of gold) blending into warm graphite */
+ --ink-950:#0a0c11;--ink-900:#0e1118;--ink-850:#11141b;--ink-800:#16181e;--ink-700:#1c1d22;--ink-600:#26262a;--ink-500:#393738;--ink-400:#727171;--ink-300:#989798;
+ /* functional, muted to sit with gold: jade 162° (triad), oxblood 4°, steel 214°, amber 36° (analogous) */
+ --ok:#6c9d8e;--err:#ae4e47;--info:#7a90ae;--warn:#c59a59;
+ /* roles */
+ --bg:var(--ink-850);--bg2:var(--ink-800);--bg-media:#000;--bg-deep:var(--ink-950);--bg-header:var(--ink-900);--bg-ph:var(--ink-700);--bg-card:var(--ink-800);--bg-hover:#1d1c1a;--bg-sel:var(--gold-900);--bg-glow:#2a2822;--bg-glass:rgba(0,0,0,.2);--bg-inverse:var(--c-white);--bg-paper:var(--c-paper);
+ --ink:var(--c-white);--soft:rgba(255,255,255,.72);--dim:rgba(255,255,255,.5);--caption:rgba(255,255,255,.85);--ink-inverse:var(--ink-900);--accent:var(--gold-500);--accent-soft:var(--gold-300);--accent-deep:var(--gold-700);
+ --line:rgba(247,247,247,.14);--line-tag:rgba(247,247,247,.4);--line-strong:var(--c-white);
+ --radius-pill:30px;--f:"Nunito Sans","Helvetica Neue",Arial,sans-serif;
+ --fs-display-xl:clamp(40px,7vw,96px);--fs-display-l:clamp(30px,4.2vw,56px);--fs-display-m:clamp(22px,2.4vw,32px);--fs-subtitle:clamp(14px,1.4vw,18px);--fs-hero:clamp(44px,8.4vw,128px);--fs-card:18px;--fs-mini:14px;
+ --hdr:64px;--pad:max(5vw,16px);--max:1440px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:calc(var(--hdr) + 24px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 var(--f);letter-spacing:.03em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+h1,h2,h3,h4{font-weight:300;text-transform:uppercase;margin:0;line-height:1.14;text-wrap:balance}
+p{margin:0 0 1em;color:var(--soft)}
+:focus-visible{outline:1px solid #fff;outline-offset:4px}
+.t-xl{font-size:var(--fs-display-xl);letter-spacing:.2em;margin-right:-.2em}
+.t-l{font-size:var(--fs-display-l);letter-spacing:.2em;margin-right:-.2em}
+.t-m{font-size:var(--fs-display-m);letter-spacing:.18em;margin-right:-.18em}
+.label{display:block;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);margin:0 0 18px}
+.label.gold{color:var(--accent)}
+.lead{max-width:760px;color:var(--soft);margin-inline:auto;font-size:var(--fs-subtitle);line-height:1.7}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:216px;min-height:48px;padding:0 28px;border-radius:var(--radius-pill);border:1px solid var(--line-strong);background:var(--bg-inverse);color:var(--ink-inverse);font-size:14px;font-weight:400;line-height:1;letter-spacing:.14em;text-transform:uppercase;transition:background-color .4s,color .4s;text-align:center}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.ring{background:transparent;color:var(--ink)}
+.btn.ring:hover{background:var(--bg-inverse);color:var(--ink-inverse)}
+.btn svg{width:16px;height:16px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 20px;border-radius:var(--radius-pill);border:1px solid var(--line-tag);font-size:12px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;transition:background-color .3s,color .3s,border-color .3s}
+.chip:hover{border-color:#fff}
+.chip[aria-pressed=true],.chip[aria-current=page],.chip[aria-selected=true]{background:var(--bg-inverse);color:var(--ink-inverse);border-color:var(--bg-inverse)}
+.chip sup{font-size:10px;letter-spacing:.06em;color:var(--dim);top:-.6em}
+.chip[aria-pressed=true] sup{color:rgba(0,0,0,.5)}
+.more{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid transparent;padding-bottom:4px;transition:border-color .3s}
+.more:hover{border-color:var(--accent)}
+.more svg{width:14px;height:14px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:80;transform:translate(-50%,20px);opacity:0;background:var(--bg-inverse);color:var(--ink-inverse);padding:14px 24px;border-radius:var(--radius-pill);font-size:12px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;transition:opacity .3s,transform .3s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+
+
+/* ---------- INFO PAGES: shared ---------- */
+.crumbs{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;font-size:11px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin:0 0 clamp(28px,4vw,48px);padding:0;list-style:none}
+.crumbs li+li::before{content:"/";margin-right:10px;color:var(--line-tag)}
+.crumbs a:hover{color:var(--ink)}
+.crumbs [aria-current]{color:var(--soft)}
+
+/* text-only page head */
+.intro{padding:calc(var(--hdr) + 28px) var(--pad) clamp(36px,4vw,56px);text-align:center;max-width:var(--max);margin:0 auto}
+.intro h1{margin-bottom:22px}
+.intro .lead{margin-bottom:0}
+
+/* full-bleed page hero */
+.phero{position:relative;min-height:min(92svh,980px);display:grid;place-items:end center;padding:calc(var(--hdr) + 24px) var(--pad) clamp(56px,9svh,110px);text-align:center;overflow:hidden;isolation:isolate;background:var(--bg-media)}
+.phero>img,.phero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.06);animation:zoom 2.4s var(--ease) forwards}
+@keyframes zoom{to{transform:none}}
+.phero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 45%,rgba(17,17,17,.75) 78%,var(--bg) 100%)}
+.phero .crumbs{position:absolute;top:calc(var(--hdr) + 20px);left:0;right:0;margin:0;padding:0 var(--pad)}
+.phero .crumbs,.phero .crumbs [aria-current]{color:var(--caption)}
+.phero .hc{max-width:920px;text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.phero h1{margin:0 0 22px}
+.phero .lead{color:var(--caption);margin-bottom:30px}
+.phero .cue{display:block;width:1px;height:48px;margin:6px auto 0;background:linear-gradient(var(--ink),transparent);animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%,100%{opacity:.25;transform:scaleY(.6);transform-origin:top}50%{opacity:1;transform:none}}
+
+/* section sub-navigation for the «Дом Caviar» pages */
+.subnav{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
+.subnav .in{max-width:var(--max);margin:0 auto;padding:12px var(--pad);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;justify-content:safe center}
+.subnav .in::-webkit-scrollbar{display:none}
+.subnav .chip{flex:none}
+
+/* section */
+.sec{padding:clamp(72px,9vw,140px) var(--pad);max-width:var(--max);margin:0 auto}
+.sec.tight{padding-top:clamp(40px,5vw,72px)}
+.sec.full{max-width:none}
+.sec-h{text-align:center;max-width:920px;margin:0 auto clamp(40px,5vw,72px)}
+.sec-h h2{margin-bottom:22px}
+.sec-h .lead{margin-bottom:0}
+.band{background:var(--bg2)}
+.band-deep{background:var(--bg-deep)}
+.rule{height:1px;background:var(--line);max-width:var(--max);margin:0 auto}
+
+/* media + copy split */
+.split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);align-items:center;max-width:var(--max);margin:0 auto;padding:clamp(64px,8vw,120px) var(--pad)}
+.split.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+.split.rev .media{order:2}
+.split .media{position:relative;overflow:hidden;background:var(--bg-ph)}
+.split .media img,.split .media video{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.split .media:hover img{transform:scale(1.03)}
+.split .txt h2{margin-bottom:26px}
+.split .txt p{max-width:560px}
+.split .txt .btns{justify-content:flex-start;margin-top:30px}
+
+/* rise-on-scroll */
+.rise{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rise.in{opacity:1;transform:none}
+
+/* tabbed stage slider (icons / masterpieces / complications) */
+.stage{max-width:var(--max);margin:0 auto}
+.stage .view{position:relative;aspect-ratio:1107/493;overflow:hidden;background:var(--bg-media)}
+.stage .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility 0s .9s}
+.stage .slide.on{opacity:1;visibility:visible;transition:opacity .9s var(--ease)}
+.stage .slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 6s linear}
+.stage .slide.on img{transform:none}
+.stage .cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:clamp(18px,3vw,36px);background:linear-gradient(0deg,rgba(0,0,0,.7),transparent)}
+.stage .cap h3{font-size:var(--fs-display-m);letter-spacing:.18em}
+.stage .cap .n{display:block;font-size:12px;font-weight:400;letter-spacing:.24em;color:var(--accent);margin-bottom:10px}
+.stage .ctrl{display:flex;align-items:center;gap:16px;margin-top:20px}
+.stage .tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;padding:4px;margin:-4px;scroll-behavior:smooth}
+.stage .tabs::-webkit-scrollbar{display:none}
+.stage .tabs .chip{flex:none}
+.arr{width:48px;height:48px;border-radius:50%;border:1px solid var(--line-tag);display:grid;place-items:center;flex:none;transition:border-color .3s,background-color .3s,color .3s}
+.arr:hover{border-color:#fff;background:var(--bg-inverse);color:var(--ink-inverse)}
+.arr svg{width:16px;height:16px}
+.stage .bar{height:2px;background:var(--line);margin-top:16px}
+.stage .bar i{display:block;height:100%;width:0;background:var(--accent)}
+.stage.run .bar i{animation:fill var(--dur,6s) linear forwards}
+@keyframes fill{to{width:100%}}
+
+/* card grid */
+.cards{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:2px}
+.tile{position:relative;display:flex;flex-direction:column;background:var(--bg2);overflow:hidden}
+.tile .im{position:relative;overflow:hidden;background:var(--bg-ph)}
+.tile .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.tile:hover .im img{transform:scale(1.05)}
+.tile .tx{padding:22px 24px 26px}
+.tile h3{font-size:16px;letter-spacing:.16em;margin-bottom:10px}
+.tile p{font-size:14px;margin:0}
+
+/* closing CTA band */
+.closing{position:relative;text-align:center;padding:clamp(96px,12vw,180px) var(--pad);overflow:hidden;isolation:isolate}
+.closing>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.55}
+.closing::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 50% 50%,rgba(17,17,17,.2),var(--bg) 100%)}
+.closing h2{margin-bottom:24px}
+.closing .lead{margin-bottom:36px}
+
+/* contact modal */
+dialog.cm{border:0;padding:0;margin:auto;width:min(560px,calc(100vw - 32px));max-height:calc(100svh - 32px);background:var(--bg-header);color:var(--ink);border:1px solid var(--line);overflow:auto}
+dialog.cm::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.cm .in{padding:48px clamp(24px,5vw,48px) 40px;text-align:center}
+.cm h2{font-size:var(--fs-display-m);letter-spacing:.18em;margin:0 -.18em 16px 0}
+.x{width:44px;height:44px;display:grid;place-items:center}
+.x svg{width:18px;height:18px}
+.cm .x{position:absolute;top:10px;right:10px}
+.chan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:28px 0}
+.chan a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 4px 14px;border:1px solid var(--line);font-size:11px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;transition:border-color .3s,background-color .3s}
+.chan a:hover{border-color:#fff;background:rgba(255,255,255,.04)}
+.chan svg{width:22px;height:22px;color:var(--accent)}
+.fx{display:grid;gap:12px;text-align:left}
+.field{position:relative}
+.field input,.field textarea,.field select{width:100%;min-height:52px;padding:18px 0 4px;background:transparent;border:0;border-bottom:1px solid var(--line-tag);border-radius:0;color:var(--ink);font:300 16px var(--f);letter-spacing:.04em;outline:none;transition:border-color .3s}
+.field textarea{resize:vertical;min-height:96px;padding-top:24px;line-height:1.5}
+.field select{appearance:none;-webkit-appearance:none;cursor:pointer}
+.field select option{background:var(--bg-header)}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#fff}
+.field label{position:absolute;left:0;top:16px;font-size:14px;color:var(--dim);pointer-events:none;transition:top .3s,font-size .3s,letter-spacing .3s}
+.field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label,.field select+label{top:0;font-size:10px;letter-spacing:.24em;text-transform:uppercase}
+.field .chev{position:absolute;right:4px;top:26px;width:10px;height:10px;pointer-events:none}
+[aria-invalid=true]{border-color:var(--err)!important}
+.fx .btn{margin-top:18px;width:100%}
+.ok{display:none;padding:24px 0 8px;text-align:center}
+.ok::before{content:"";display:block;width:44px;height:44px;margin:0 auto 18px;border-radius:50%;border:1px solid var(--ok);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8' fill='none' stroke='%236c9d8e' stroke-width='1.4'/%3E%3C/svg%3E") center/24px no-repeat}
+.sent .fx{display:none}.sent .ok{display:block}
+.note{font-size:12px;color:var(--dim);margin:14px 0 0;text-align:center}
+.cm .lead2{font-size:14px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin:-4px 0 18px}
+
+.closing>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.55}
+/* hero: emblem image at its own proportions, copy underneath */
+.ahead{position:relative;background:#000;text-align:center;padding:0 0 clamp(56px,7vw,100px);overflow:hidden}
+.ahead .pic{position:relative;display:block;width:100%;overflow:hidden;height:min(calc(100vw * 686 / 1440),78svh);min-height:420px}
+.ahead .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.06);transform-origin:50% 0;clip-path:inset(0 0 3px);animation:zoom 2.4s var(--ease) forwards}
+.ahead .pic::after{content:"";position:absolute;inset:0 0 -3px;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 60%,#000 95%)}
+.ahead .crumbs{position:absolute;top:calc(var(--hdr) + 20px);left:0;right:0;z-index:2;margin:0;padding:0 var(--pad)}
+.ahead .crumbs,.ahead .crumbs [aria-current]{color:var(--caption)}
+.ahead .hc{position:relative;z-index:1;max-width:1280px;margin:clamp(-48px,-3vw,-24px) auto 0;padding:0 var(--pad)}
+.ahead .label{color:var(--accent)}
+.ahead h1{font-size:var(--fs-hero);font-weight:200;letter-spacing:.16em;margin:0 -.16em 22px 0;line-height:1.05}
+.ahead .lead{color:var(--caption);margin:0 auto 30px;max-width:780px}
+.ahead .cue{display:block;width:1px;height:48px;margin:6px auto 0;background:linear-gradient(var(--ink),transparent);animation:cue 2.4s ease-in-out infinite}
+@media(max-width:760px){.ahead .pic{height:auto;aspect-ratio:563/857;min-height:0;max-height:80svh}}
+/* chapter heads */
+.chap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end;margin:0 0 clamp(36px,5vw,64px)}
+.chap .yr{font-size:clamp(96px,15vw,220px);font-weight:200;line-height:.8;letter-spacing:.02em;background:linear-gradient(180deg,#fff,rgba(255,255,255,.12));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chap .label{color:var(--accent)}
+.chap h2{margin:0 0 18px}
+.chap .lead{margin:0;max-width:640px}
+/* facts */
+.yfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 clamp(40px,5vw,72px)}
+.yfacts div{padding:clamp(28px,3.6vw,48px) 20px;text-align:center}
+.yfacts div+div{border-left:1px solid var(--line)}
+.yfacts b{display:block;font-size:clamp(30px,3.6vw,52px);font-weight:300;letter-spacing:.06em;line-height:1.05;margin-bottom:12px}
+.yfacts span{font-size:12px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+/* mosaic */
+.mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}
+.tl{position:relative;display:block;overflow:hidden;background:#000;text-align:left;cursor:pointer;height:clamp(380px,44vw,680px);padding:0;border:0;color:inherit;font:inherit}
+.tl.w8{grid-column:span 8}.tl.w4{grid-column:span 4}.tl.w12{grid-column:span 12;height:clamp(360px,38vw,620px)}
+.tl picture,.tl img{position:absolute;inset:0;width:100%;height:100%}
+.tl img{object-fit:cover;transition:transform 1.6s var(--ease),filter .8s}
+.tl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.88) 100%);transition:opacity .6s}
+.tl .tx{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(22px,2.6vw,40px)}
+.tl .no{font-size:12px;font-weight:400;letter-spacing:.24em;color:var(--caption);margin-bottom:auto;position:absolute;top:clamp(-340px,-30vw,-200px)}
+.tl .sub{font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.tl .nm{font-size:var(--fs-display-m);font-weight:300;letter-spacing:.18em;text-transform:uppercase;line-height:1.2;margin-bottom:18px}
+.tl.w4 .nm{font-size:clamp(17px,1.65vw,26px);letter-spacing:.12em}
+.tl .op{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--caption);transition:color .3s}
+.tl .op i{position:relative;width:28px;height:28px;border:1px solid var(--line-tag);border-radius:50%;transition:background-color .4s,border-color .4s}
+.tl .op i::before,.tl .op i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1px;background:currentColor;transform:translate(-50%,-50%)}
+.tl .op i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.tl:hover img,.tl:focus-visible img{transform:scale(1.05)}
+.tl:hover .op,.tl:focus-visible .op{color:var(--ink)}
+.tl:hover .op i,.tl:focus-visible .op i{background:var(--bg-inverse);border-color:var(--bg-inverse);color:var(--ink-inverse)}
+.tl:focus-visible{outline:1px solid #fff;outline-offset:-1px}
+.tl .no{display:none}
+/* story dialog */
+dialog.yd{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg-deep);color:var(--ink);opacity:0;transition:opacity .45s,overlay .45s allow-discrete,display .45s allow-discrete}
+dialog.yd[open]{opacity:1}
+@starting-style{dialog.yd[open]{opacity:0}}
+dialog.yd::backdrop{background:transparent}
+.yd .in{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);height:100%}
+.yd .gal{position:relative;overflow:hidden;background:#000}
+.yd .gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(1.03);transition:opacity .7s,transform 1.4s var(--ease)}
+.yd .gal img.on{opacity:1;transform:none}
+.yd .ctl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:16px;padding:24px clamp(20px,3vw,40px);background:linear-gradient(0deg,rgba(0,0,0,.6),transparent)}
+.yd .ctl .cnt{font-size:12px;font-weight:400;letter-spacing:.24em;color:var(--caption);font-variant-numeric:tabular-nums;margin-right:auto}
+.yd .ctl .bar{flex:1;max-width:240px;height:2px;background:var(--line);margin-right:auto}
+.yd .ctl .bar i{display:block;height:100%;background:var(--accent);transition:width .5s var(--ease)}
+.yd .gal.one .ctl{display:none}
+.yd .gal.cover img{object-fit:cover}
+.yd .in:has(.gal.cover){grid-template-columns:min(60.8vw,109svh) minmax(320px,1fr)}
+.yd .gal.cover .ctl{padding-top:72px;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.45) 45%,transparent)}
+.yd .gal.cover .cnt{margin-right:0;color:#fff}
+.yd .gal.cover .ar{border-color:rgba(255,255,255,.55)}
+.yd .gal.cover .bar{max-width:120px}
+@media(max-width:760px){.yd .gal.cover .cnt{margin-right:auto}.yd .gal.cover .bar{display:none}.yd .in:has(.gal.cover){grid-template-columns:1fr;grid-template-rows:min(56svh,94vw) minmax(0,1fr)}}
+.yd .ar{width:48px;height:48px;border-radius:50%;border:1px solid var(--line-tag);display:grid;place-items:center;color:var(--ink);background:rgba(0,0,0,.25);cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
+.yd .ar:hover{background:var(--bg-inverse);color:var(--ink-inverse);border-color:var(--bg-inverse)}
+.yd .ar svg{width:14px;height:14px}
+.yd .txt{display:flex;flex-direction:column;justify-content:center;padding:calc(var(--hdr) + 20px) clamp(28px,4vw,72px) 48px;overflow:auto}
+.yd .txt .label{color:var(--accent)}
+.yd .txt h3{font-size:var(--fs-display-l);font-weight:300;letter-spacing:.2em;text-transform:uppercase;line-height:1.15;margin:0 0 28px}
+.yd .txt p{font-size:17px;line-height:1.75;color:var(--soft);margin:0 0 36px;max-width:520px}
+.yd .txt .btns{justify-content:flex-start}
+.yd .ydx{position:absolute;top:18px;right:18px;z-index:2;display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 18px;border-radius:var(--radius-pill);border:1px solid var(--line-tag);background:rgba(10,12,17,.6);color:var(--ink);font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:border-color .3s}
+.yd .ydx:hover{border-color:#fff}
+.yd .ydx svg{width:12px;height:12px}
+@media(max-width:1100px){.tl.w8,.tl.w4{grid-column:span 6}.tl.w12{grid-column:span 12}}
+@media(max-width:760px){
+ .chap{grid-template-columns:1fr;gap:12px}
+ .yfacts{grid-template-columns:1fr}.yfacts div+div{border-left:0;border-top:1px solid var(--line)}
+ .mosaic{grid-template-columns:1fr}
+ .tl.w8,.tl.w4,.tl.w12{grid-column:auto;height:auto;aspect-ratio:526/720}
+ .yd .in{grid-template-columns:1fr;grid-template-rows:56svh minmax(0,1fr)}
+ .yd .txt{justify-content:flex-start;padding:28px var(--pad) 40px}
+ .yd .txt h3{font-size:24px;letter-spacing:.12em}
+}
+@media(prefers-reduced-motion:reduce){.tl img,.yd .gal img,dialog.yd{transition:none}}
+
+:root{--hdr:0px}
+.ahead .pic{height:min(56.25vw,86svh)}
+.ahead .pic img{object-position:50% 50%}
+.ahead .pic::after{background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 78%,#000 99%)}
+.ahead h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px){.ahead .pic{height:auto;aspect-ratio:1/1.1}}
+/* cover film: the still shows only if the film has not started within 2.5 s or motion is reduced */
+.ahead .pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.ahead .pic.on video{opacity:1}
+@media(prefers-reduced-motion:no-preference){.ahead .pic img{transform:none;animation:still .8s 2.5s both}.ahead .pic.on img{animation:none;opacity:0}}
+@keyframes still{from{opacity:0}}
+.ahead .hp{position:absolute;z-index:2;right:var(--pad);bottom:clamp(20px,3vw,44px);width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line-tag);border-radius:50%;background:var(--bg-glass);color:var(--ink);transition:border-color .3s}
+.ahead .hp:hover{border-color:var(--ink)}
+.ahead .hp svg{width:14px;height:14px}
+.ahead .hp[hidden],.ahead .hp .pp,.ahead .hp.off .pa{display:none}
+.ahead .hp.off .pp{display:block}
+/* full film */
+#film{padding-top:0;padding-bottom:clamp(48px,5vw,80px);background:#000;box-shadow:0 0 0 100vmax #000;clip-path:inset(0 -100vmax)}
+.fv{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.fv picture,.fv img,.fv video{display:block;width:100%;height:100%}
+.fv img{object-fit:cover;transition:transform 1.6s var(--ease)}
+.fv video{position:absolute;inset:0;background:#000}
+.fv video[hidden]{display:none}
+.fv .fp{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;border:0;background:none;color:#fff;cursor:pointer}
+.fv .fp[hidden]{display:none}
+.fv .fp i{display:grid;place-items:center;width:clamp(68px,7.4vw,104px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:var(--bg-glass);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .4s,background-color .4s}
+.fv .fp svg{width:26%;margin-left:6%}
+.fv .fp:focus-visible{outline:1px solid #fff;outline-offset:-6px}
+@media(hover:hover){.fv .fp:hover i{transform:scale(1.08);background:rgba(255,255,255,.18)}.fv:has(.fp:hover) img{transform:scale(1.03)}}
+#film figure{margin:0}
+#film figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px 40px;padding-top:24px}
+#film .ft{color:var(--ink);font-size:clamp(16px,1.5vw,21px);font-weight:300;letter-spacing:.12em;text-transform:uppercase;line-height:1.4}
+#film .fm{flex:none;font-size:13px;letter-spacing:.04em;color:var(--soft)}
+@media(max-width:760px){#film{padding-left:0;padding-right:0}#film figcaption{flex-direction:column;padding:18px var(--pad) 0}}
+@media(prefers-reduced-motion:reduce){.fv img,.fv .fp i{transition:none}}
+.mnote{margin:28px 0 0;max-width:820px;font-size:13px;line-height:1.7;color:var(--soft)}
+.yfacts b small{font-size:.5em;letter-spacing:.06em;margin-left:.25em}
+.yd .gal video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.yd .gal video.on{opacity:1}
+.yd .gal.one .ctl{display:flex}.yd .gal.one .pl{margin-left:auto}
+.yd .gal.one .cnt,.yd .gal.one .bar,.yd .gal.one #ydP,.yd .gal.one #ydN{display:none}
+@media(min-width:761px){.yd .in:has(.gal.cover){grid-template-columns:round(down,min(60.8vw,109svh),1px) minmax(320px,1fr)}}
+.yd .pl[hidden],.yd .pl .pp,.yd .pl.off .pa{display:none}
+.yd .pl.off .pp{display:block}
+@media(prefers-reduced-motion:reduce){.yd .gal video{transition:none}}
+/* poll */
+#vote .sec-h{max-width:1100px;margin-bottom:clamp(32px,3.6vw,52px)}
+@media(min-width:761px){#vote h2{font-size:clamp(26px,2.9vw,42px);letter-spacing:.16em;margin-right:-.16em;text-wrap:balance}}
+.vote{margin:0;padding:0;border:0;min-width:0}
+.vos{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+.vo{position:relative;display:flex;flex-direction:column;background:var(--bg-deep);border:1px solid var(--line);cursor:pointer;transition:border-color .3s,opacity .5s}
+.vo input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.vo picture{display:block;overflow:hidden;aspect-ratio:5/6;background:#000}
+.vo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.vo .vn{flex:1;padding:16px 14px 52px;font-size:13px;font-weight:400;line-height:1.45;letter-spacing:.1em;text-transform:uppercase}
+.vo .vm{position:absolute;left:14px;bottom:16px;width:20px;height:20px;border:1px solid var(--line-tag);border-radius:50%;transition:border-color .3s}
+.vo .vm::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--accent);transform:scale(0);transition:transform .3s var(--ease)}
+.vo:has(:checked){border-color:var(--accent)}
+.vo:has(:checked) .vm{border-color:var(--accent)}
+.vo:has(:checked) .vm::after{transform:none}
+.vo:has(:focus-visible){outline:1px solid #fff;outline-offset:3px}
+@media(hover:hover){.vote:not(:disabled) .vo:not(:has(:checked)):hover{border-color:var(--line-tag)}.vote:not(:disabled) .vo:hover img{transform:scale(1.05)}}
+.vote:disabled .vo,.vote:disabled .vo input{cursor:default}
+.vote:disabled .vo:not(:has(:checked)){opacity:.35}
+.vend{display:grid;justify-items:center;align-content:start;min-height:226px;padding-top:40px;text-align:center}
+.vend .btn:disabled{opacity:.4;pointer-events:none}
+.vend [hidden]{display:none}
+.vdone:focus{outline:none}
+.vdone .t{color:var(--ink);font-size:var(--fs-display-m);font-weight:300;letter-spacing:.12em;text-transform:uppercase;line-height:1.3;margin:0 0 14px}
+.vdone p:not(.t){margin:0 auto 28px;max-width:560px;line-height:1.7;color:var(--soft)}
+.vdone .btns{justify-content:center;margin:0}
+@media(max-width:1100px){.vos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){
+ .vos{grid-template-columns:1fr;gap:8px}
+ .vo{flex-direction:row;align-items:center}
+ .vo picture{flex:none;width:84px;aspect-ratio:1}
+ .vo .vn{padding:12px 56px 12px 18px}
+ .vo .vm{left:auto;right:18px;bottom:auto;top:50%;margin-top:-10px}
+ .vend{padding-top:28px}.vend .btn{width:100%}.vdone .btns{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.vo,.vo img,.vo .vm::after{transition:none}}
+
+
+
+@media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.brand{grid-column:1/-1}}
+@media(max-width:600px){
+ .fgrid{grid-template-columns:minmax(0,1fr);gap:0}
+ .foot details{border-bottom:1px solid var(--line)}
+ .foot details summary{cursor:pointer;padding:18px 0;display:flex;justify-content:space-between}
+ .foot details summary::after{content:"+";font-size:18px;line-height:1}
+ .foot details[open] summary::after{content:"−"}
+ .foot details h4{margin:0}
+ .foot details ul{padding-bottom:16px}
+}
+.foot li a{overflow-wrap:anywhere}
+@media(max-width:900px){
+ .split,.split.rev{grid-template-columns:minmax(0,1fr);gap:32px}
+ .split.rev .media{order:0}
+ .split .txt{text-align:center}.split .txt p{margin-inline:auto}.split .txt .btns{justify-content:center}
+ .cards{--cols:2!important}
+ .stage .view{aspect-ratio:4/3}
+ .chan{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .t-xl{font-size:clamp(30px,9vw,40px);letter-spacing:.12em;margin-right:-.12em}
+ .t-l{font-size:clamp(22px,6.4vw,28px);letter-spacing:.12em;margin-right:-.12em}
+ .cm h2{letter-spacing:.12em}
+ .btn{min-width:0;font-size:12px;letter-spacing:.1em;padding:0 18px}
+ .chip{padding:0 14px;font-size:11px;letter-spacing:.14em}
+ .stage .ctrl .arr{display:none}
+ .stage .cap h3{font-size:16px}
+ .subnav .in{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.rise{opacity:1;transform:none}}
+</style>
+<script src="assets/cta.js" defer></script>
+</head>
+<body>
+
+
+
+<main id="top">
+<section class="ahead" aria-labelledby="h1">
+ <div class="pic" id="hB">
+  <picture><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/head-en.mobi.avif 1200w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/head-en.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/head-en.s.avif 1520w, assets/annual-2026/head-en.avif 2880w" sizes="100vw"><img src="assets/annual-2026/head-en.webp" alt="The words “2026 in Review” in gold against a starry sky" fetchpriority="high" decoding="async"></picture>
+  <video id="hV" muted loop playsinline preload="none" aria-hidden="true" data-b="assets/annual-2026/hero-en"></video>
+  <button class="hp" type="button" id="hP" aria-label="Pause video" hidden><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path class="pa" d="M3 2h3v10H3zM8 2h3v10H8z"/><path class="pp" d="M3.5 1.5 12 7l-8.5 5.5z"/></svg></button>
+ </div>
+ <div class="hc">
+  <span class="label rise">Masterpieces by Caviar</span>
+  <h1 class="rise" id="h1">2026 in Review</h1>
+  <p class="lead rise">Some years confirm our craft. Others take it further. In 2026, Caviar went beyond the smartphone: golden palm trees graced smart glasses, arabesques came to life on a robot, and metal became as velvety as suede.</p>
+  <a class="cue" href="#film" aria-label="Scroll down"></a>
+ </div>
+</section>
+
+<section class="sec" id="film" aria-label="The film “2026 in Review”">
+ <figure class="rise">
+  <div class="fv"><picture><source type="image/avif" srcset="assets/annual-2026/film.s.avif 960w, assets/annual-2026/film.avif 1920w" sizes="(min-width:1600px) 1440px, 100vw"><img src="assets/annual-2026/film.webp" alt="Aladdin the robot with gilded plates, a frame from the film" loading="lazy" decoding="async"></picture>
+   <video id="fV" controls playsinline preload="none" data-b="assets/annual-2026/film" hidden><track kind="subtitles" srclang="en" label="English" src="assets/annual-2026/film-en.vtt" default></video>
+   <button class="fp" type="button" id="fP" aria-label="Watch the film “2026 in Review and Plans for 2027”"><i><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z"/></svg></i></button>
+  </div>
+  <figcaption><span class="ft">2026 in&nbsp;Review and Plans for&nbsp;2027</span><span class="fm">7 min 36 s, in Russian with English subtitles</span></figcaption>
+ </figure>
+</section>
+
+<section class="sec" id="y2026" aria-labelledby="h2026">
+ <div class="chap">
+  <span class="yr rise" aria-hidden="true">2026</span>
+  <div><span class="label rise">Chapter one · the year gone by</span><h2 class="t-l rise" id="h2026">A Year of New Forms</h2><p class="lead rise">A foldable iPhone with an enamel lotus, four metal colors of our own, a robot, a watch set into a phone. Ten milestones that gave the word “custom” a wider meaning.</p></div>
+ </div>
+ <div class="yfacts">
+  <div class="rise"><b>9</b><span>stages of handwork behind our living metal</span></div>
+  <div class="rise"><b>19</b><span>pairs of Gold Rush glasses in the edition</span></div>
+  <div class="rise"><b>4.5<small>billion years</small></b><span>the age of the meteorite in Celestial</span></div>
+ </div>
+ <div class="mosaic">
+  <button class="tl w8 rise" type="button" data-i="01" aria-haspopup="dialog"><picture><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/01.mobi.avif 1014w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/01.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/01.s.avif 960w, assets/annual-2026/01.avif 1720w" sizes="(max-width:1100px) 50vw, (min-width:1900px) 960px, 60vw"><img src="assets/annual-2026/01.webp" alt="" loading="lazy" decoding="async"></picture><span class="tx"><span class="sub">A new form factor</span><span class="nm">iPhone Duo</span><span class="op">Discover<i aria-hidden="true"></i></span></span></button><button class="tl w4 rise" type="button" data-i="02" aria-haspopup="dialog"><picture><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/02.mobi.avif 1014w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/02.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/02.s.avif 480w, assets/annual-2026/02.avif 860w" sizes="(max-width:1100px) 50vw, (min-width:1900px) 480px, 31vw"><img src="assets/annual-2026/02.webp" alt="" loading="lazy" decoding="async"></picture><span class="tx"><span class="sub">Living metal</span><span class="nm">Your Palette iPhone 18 Pro</span><span class="op">Discover<i aria-hidden="true"></i></span></span></button><button class="tl w4 rise" type="button" data-i="03" aria-haspopup="dialog"><picture><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/03.mobi.avif 1014w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/03.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/03.s.avif 480w, assets/annual-2026/03.avif 860w" sizes="(max-width:1100px) 50vw, (min-width:1900px) 480px, 31vw"><img src="assets/annual-2026/03.webp" alt="" loading="lazy" decoding="async"></picture><span class="tx"><span class="sub">Jeweled frames</span><span class="nm">Ray-Ban Smart Glasses</span><span class="op">Discover<i aria-hidden="true"></i></span></span></button><button class="tl w8 rise" type="button" data-i="04" aria-haspopup="dialog"><picture><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/04.mobi.avif 1014w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/04.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/04.s.avif 960w, assets/annual-2026/04.avif 1720w" sizes="(max-width:1100px) 50vw, (min-width:1900px) 960px, 60vw"><img src="assets/annual-2026/04.webp" alt="" loading="lazy" decoding="async"></picture><span class="tx"><span class="sub">Design with us</span><span class="nm">iPhone 18 Pro Configurator</span><span class="op">Discover<i aria-hidden="true"></i></span></span></button><button class="tl w8 rise" type="button" data-i="05" aria-haspopup="dialog"><picture><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/05.mobi.avif 804w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/05.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/05.s.avif 960w, assets/annual-2026/05.avif 1672w" sizes="(max-width:1100px) 50vw, (min-width:1900px) 960px, 60vw"><img src="assets/annual-2026/05.webp" alt="" loading="lazy" decoding="async"></picture><span class="tx"><span class="sub">The art of bespoke</span><span class="nm">727 Bespoke Pieces</span><span class="op">Discover<i aria-hidden="true"></i></span></span></button><button class="tl w4 rise" type="button" data-i="06" aria-haspopup="dialog"><picture><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/06.mobi.avif 1014w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/06.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/06.s.avif 480w, assets/annual-2026/06.avif 860w" sizes="(max-width:1100px) 50vw, (min-width:1900px) 480px, 31vw"><img src="assets/annual-2026/06.webp" alt="" loading="lazy" decoding="async"></picture><span class="tx"><span class="sub">A new collection</span><span class="nm">Leather Goods</span><span class="op">Discover<i aria-hidden="true"></i></span></span></button><button class="tl w4 rise" type="button" data-i="07" aria-haspopup="dialog"><picture><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/07.mobi.avif 1014w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/07.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/07.s.avif 480w, assets/annual-2026/07.avif 860w" sizes="(max-width:1100px) 50vw, (min-width:1900px) 480px, 31vw"><img src="assets/annual-2026/07.webp" alt="" loading="lazy" decoding="async"></picture><span class="tx"><span class="sub">Craft and technology</span><span class="nm">Samsung Galaxy</span><span class="op">Discover<i aria-hidden="true"></i></span></span></button><button class="tl w8 rise" type="button" data-i="08" aria-haspopup="dialog"><picture><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/08.mobi.avif 1014w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/08.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/08.s.avif 960w, assets/annual-2026/08.avif 1720w" sizes="(max-width:1100px) 50vw, (min-width:1900px) 960px, 60vw"><img src="assets/annual-2026/08.webp" alt="" loading="lazy" decoding="async"></picture><span class="tx"><span class="sub">A legend comes to life</span><span class="nm">Aladdin the Robot</span><span class="op">Discover<i aria-hidden="true"></i></span></span></button><button class="tl w8 rise" type="button" data-i="09" aria-haspopup="dialog"><picture><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/09.mobi.avif 1014w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/09.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/09.s.avif 960w, assets/annual-2026/09.avif 1720w" sizes="(max-width:1100px) 50vw, (min-width:1900px) 960px, 60vw"><img src="assets/annual-2026/09.webp" alt="" loading="lazy" decoding="async"></picture><span class="tx"><span class="sub">Watch Vault</span><span class="nm">Master of Time</span><span class="op">Discover<i aria-hidden="true"></i></span></span></button><button class="tl w4 rise" type="button" data-i="10" aria-haspopup="dialog"><picture><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/10.mobi.avif 1014w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/10.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/10.s.avif 480w, assets/annual-2026/10.avif 860w" sizes="(max-width:1100px) 50vw, (min-width:1900px) 480px, 31vw"><img src="assets/annual-2026/10.webp" alt="" loading="lazy" decoding="async"></picture><span class="tx"><span class="sub">The Genesis collection</span><span class="nm">Magnetic Cases</span><span class="op">Discover<i aria-hidden="true"></i></span></span></button>
+ </div>
+</section>
+
+<section class="sec band-deep full" id="y2027" aria-labelledby="h2027">
+ <div style="max-width:var(--max);margin:0 auto">
+ <div class="chap">
+  <span class="yr rise" aria-hidden="true">2027</span>
+  <div><span class="label rise">Chapter two · a preview</span><h2 class="t-l rise" id="h2027">The Atelier’s Plans</h2><p class="lead rise">A look ahead to 2027 and the seven projects Caviar is working on. We are presenting their concepts and first sketches for the first time.</p></div>
+ </div>
+ <div class="mosaic">
+  <button class="tl w8 rise" type="button" data-i="11" aria-haspopup="dialog"><picture><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/11.mobi.avif 1014w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/11.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/11.s.avif 960w, assets/annual-2026/11.avif 1720w" sizes="(max-width:1100px) 50vw, (min-width:1900px) 960px, 60vw"><img src="assets/annual-2026/11.webp" alt="" loading="lazy" decoding="async"></picture><span class="tx"><span class="sub">20 years of iPhone</span><span class="nm">iPhone 20 Pro</span><span class="op">Discover<i aria-hidden="true"></i></span></span></button><button class="tl w4 rise" type="button" data-i="12" aria-haspopup="dialog"><picture><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/12.mobi.avif 1014w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/12.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/12.s.avif 480w, assets/annual-2026/12.avif 860w" sizes="(max-width:1100px) 50vw, (min-width:1900px) 480px, 31vw"><img src="assets/annual-2026/12.webp" alt="" loading="lazy" decoding="async"></picture><span class="tx"><span class="sub">A first for Apple</span><span class="nm">Apple Smart Glasses</span><span class="op">Discover<i aria-hidden="true"></i></span></span></button><button class="tl w4 rise" type="button" data-i="13" aria-haspopup="dialog"><picture><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/13.mobi.avif 1014w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/13.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/13.s.avif 480w, assets/annual-2026/13.avif 860w" sizes="(max-width:1100px) 50vw, (min-width:1900px) 480px, 31vw"><img src="assets/annual-2026/13.webp" alt="" loading="lazy" decoding="async"></picture><span class="tx"><span class="sub">A new silhouette</span><span class="nm">Samsung Galaxy S27 Ultra</span><span class="op">Discover<i aria-hidden="true"></i></span></span></button><button class="tl w8 rise" type="button" data-i="14" aria-haspopup="dialog"><picture><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/14.mobi.avif 1014w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/14.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/14.s.avif 960w, assets/annual-2026/14.avif 1720w" sizes="(max-width:1100px) 50vw, (min-width:1900px) 960px, 60vw"><img src="assets/annual-2026/14.webp" alt="" loading="lazy" decoding="async"></picture><span class="tx"><span class="sub">The art of slim design</span><span class="nm">iPhone Air 2</span><span class="op">Discover<i aria-hidden="true"></i></span></span></button><button class="tl w8 rise" type="button" data-i="15" aria-haspopup="dialog"><picture><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/15.mobi.avif 1014w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/15.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/15.s.avif 960w, assets/annual-2026/15.avif 1720w" sizes="(max-width:1100px) 50vw, (min-width:1900px) 960px, 60vw"><img src="assets/annual-2026/15.webp" alt="" loading="lazy" decoding="async"></picture><span class="tx"><span class="sub">Sound in gold</span><span class="nm">AirPods Max 2</span><span class="op">Discover<i aria-hidden="true"></i></span></span></button><button class="tl w4 rise" type="button" data-i="16" aria-haspopup="dialog"><picture><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/16.mobi.avif 1014w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/16.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/16.s.avif 480w, assets/annual-2026/16.avif 860w" sizes="(max-width:1100px) 50vw, (min-width:1900px) 480px, 31vw"><img src="assets/annual-2026/16.webp" alt="" loading="lazy" decoding="async"></picture><span class="tx"><span class="sub">Technology as jewelry</span><span class="nm">Oura Ring</span><span class="op">Discover<i aria-hidden="true"></i></span></span></button><button class="tl w12 rise" type="button" data-i="17" aria-haspopup="dialog"><picture><source media="(max-width:760px)" type="image/avif" srcset="assets/annual-2026/17.mobi.avif 1014w" sizes="100vw"><source media="(max-width:760px)" srcset="assets/annual-2026/17.mobi.webp"><source type="image/avif" srcset="assets/annual-2026/17.s.avif 1440w, assets/annual-2026/17.avif 2560w" sizes="90vw"><img src="assets/annual-2026/17.webp" alt="" loading="lazy" decoding="async"></picture><span class="tx"><span class="sub">The game of the century</span><span class="nm">Caviar Chess</span><span class="op">Discover<i aria-hidden="true"></i></span></span></button>
+ </div>
+ <p class="mnote">The images in this section are artistic concepts. Information about the iPhone 20 Pro, iPhone Air 2, Apple glasses, and Galaxy S27 Ultra is based on media reports as of December 2026 and has not been confirmed by the manufacturers.</p>
+ </div>
+</section>
+
+<section class="sec" id="vote" aria-labelledby="hvote">
+ <div class="sec-h"><span class="label gold rise">Poll</span><h2 class="t-l rise" id="hvote">Which product are you looking forward to most in 2027?</h2><p class="lead rise">Seven ideas by Caviar. Choose the one closest to you.</p></div>
+ <form id="vF" data-url="">
+  <fieldset class="vote rise" id="vS" aria-labelledby="hvote"><div class="vos">
+   <label class="vo"><input type="radio" name="wait" value="11" data-name="iPhone 20 Pro" required><picture><source type="image/avif" srcset="assets/annual-2026/11.vote.avif"><img src="assets/annual-2026/11.vote.webp" alt="" width="480" height="576" loading="lazy" decoding="async"></picture><span class="vn">iPhone 20 Pro</span><i class="vm" aria-hidden="true"></i></label><label class="vo"><input type="radio" name="wait" value="12" data-name="Apple Smart Glasses" required><picture><source type="image/avif" srcset="assets/annual-2026/12.vote.avif"><img src="assets/annual-2026/12.vote.webp" alt="" width="480" height="576" loading="lazy" decoding="async"></picture><span class="vn">Apple Smart Glasses</span><i class="vm" aria-hidden="true"></i></label><label class="vo"><input type="radio" name="wait" value="13" data-name="Samsung Galaxy S27 Ultra" required><picture><source type="image/avif" srcset="assets/annual-2026/13.vote.avif"><img src="assets/annual-2026/13.vote.webp" alt="" width="480" height="576" loading="lazy" decoding="async"></picture><span class="vn">Samsung Galaxy S27 Ultra</span><i class="vm" aria-hidden="true"></i></label><label class="vo"><input type="radio" name="wait" value="14" data-name="iPhone Air 2" required><picture><source type="image/avif" srcset="assets/annual-2026/14.vote.avif"><img src="assets/annual-2026/14.vote.webp" alt="" width="480" height="576" loading="lazy" decoding="async"></picture><span class="vn">iPhone Air 2</span><i class="vm" aria-hidden="true"></i></label><label class="vo"><input type="radio" name="wait" value="15" data-name="AirPods Max 2" required><picture><source type="image/avif" srcset="assets/annual-2026/15.vote.avif"><img src="assets/annual-2026/15.vote.webp" alt="" width="480" height="576" loading="lazy" decoding="async"></picture><span class="vn">AirPods Max 2</span><i class="vm" aria-hidden="true"></i></label><label class="vo"><input type="radio" name="wait" value="16" data-name="Oura Ring" required><picture><source type="image/avif" srcset="assets/annual-2026/16.vote.avif"><img src="assets/annual-2026/16.vote.webp" alt="" width="480" height="576" loading="lazy" decoding="async"></picture><span class="vn">Oura Ring</span><i class="vm" aria-hidden="true"></i></label><label class="vo"><input type="radio" name="wait" value="17" data-name="Caviar Chess" required><picture><source type="image/avif" srcset="assets/annual-2026/17.vote.avif"><img src="assets/annual-2026/17.vote.webp" alt="" width="480" height="576" loading="lazy" decoding="async"></picture><span class="vn">Caviar Chess</span><i class="vm" aria-hidden="true"></i></label>
+  </div></fieldset>
+  <div class="vend">
+   <button class="btn" type="submit" id="vB" disabled>Vote</button>
+   <div class="vdone" id="vD" tabindex="-1" hidden><p class="t">Your choice: <span id="vN"></span></p><p>Thank you for your vote. To be among the first to hear about the release, leave your contact details with Caviar.</p><div class="btns"><a class="btn" href="#" id="vA" data-contact="">Be the first to know</a><button class="btn ring" type="button" id="vR">Change my choice</button></div></div>
+  </div>
+ </form>
+</section>
+
+<section class="closing">
+ <picture><source type="image/avif" srcset="assets/annual-2026/pop/05_1.avif 988w" sizes="100vw"><img src="assets/annual-2026/pop/05_1.webp" alt="" loading="lazy" decoding="async"></picture>
+ <span class="label gold rise">2027 begins</span>
+ <h2 class="t-l rise">The Next Chapter Is Yours</h2>
+ <p class="lead rise">Design your iPhone in the configurator, or tell Caviar’s artisans about your idea. It will become something no one else has.</p>
+ <div class="btns rise"><a class="btn" href="constructor.html">Open the configurator</a><a class="btn ring" href="#" data-contact="2026 in Review">Contact us</a></div>
+</section>
+
+<dialog class="yd" id="yd" aria-labelledby="ydH">
+ <button class="ydx" type="button" id="ydX">Close <svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M1 1l10 10M11 1 1 11"/></svg></button>
+ <div class="in">
+  <div class="gal" id="ydG" aria-roledescription="gallery">
+   <div class="ctl"><span class="cnt" id="ydC">01 / 05</span><span class="bar"><i id="ydB"></i></span><button class="ar pl" type="button" id="ydV" aria-label="Pause video" hidden><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path class="pa" d="M3 2h3v10H3zM8 2h3v10H8z"/><path class="pp" d="M3.5 1.5 12 7l-8.5 5.5z"/></svg></button><button class="ar" type="button" id="ydP" aria-label="Previous photo"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path d="M9 2 4 7l5 5"/></svg></button><button class="ar" type="button" id="ydN" aria-label="Next photo"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path d="m5 2 5 5-5 5"/></svg></button></div>
+  </div>
+  <div class="txt"><span class="label" id="ydS"></span><h3 id="ydH"></h3><p id="ydI"></p><div class="btns" id="ydA"></div></div>
+ </div>
+</dialog>
+</main>
+
+<dialog class="cm" id="cm" aria-labelledby="cmT">
+ <button class="x" id="cmX" aria-label="Close"><svg viewBox="0 0 20 20" stroke="currentColor"><path d="m3 3 14 14M17 3 3 17"/></svg></button>
+ <div class="in">
+  <h2 id="cmT">Talk to a manager</h2>
+  <p class="lead2" id="cmTopic" hidden></p>
+  <p>Choose how you would like to get in touch. A Caviar manager will advise you, help you choose a model, and arrange your order.</p>
+  <div class="chan">
+   <a href="tel:+79101040490"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Call</a>
+   <a href="https://t.me/Caviar_Russia_officiall" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg>Telegram</a>
+   <a href="https://wa.me/79101040490" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8 18.7z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8a5 5 0 0 1-2.7-2.7l.8-1-1-2z"/></svg>WhatsApp</a>
+   <a href="https://max.ru/u/f9LHodD0cOKNTjR24U3SrBr77iq-IJ02acnq_0q9-OIiOWoy6e-uougUpjY" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="8.5"/><path d="M8 15V9l4 4 4-4v6"/></svg>Max</a>
+  </div>
+  <p style="font-size:14px">Leave your phone number and a Caviar specialist will call you.</p>
+  <form class="fx" id="cmForm" novalidate>
+   <div class="field"><input id="cmName" name="name" placeholder=" " autocomplete="name" required><label for="cmName">Name</label></div>
+   <div class="field"><input id="cmPhone" name="phone" type="tel" placeholder=" " autocomplete="tel" inputmode="tel" required><label for="cmPhone">Phone</label></div>
+   <button class="btn" type="submit">Request a consultation</button>
+   <p class="note">Prototype: this form does not send anything.</p>
+  </form>
+  <div class="ok"><span class="label gold">Request received</span><p>Thank you. We will be in touch with you.</p></div>
+ </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const U='https://caviar-phones.ru/';
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ARR_L='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M10 3 5 8l5 5"/></svg>',ARR_R='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="m6 3 5 5-5 5"/></svg>';
+/* toast, cart, currency */
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2800)};
+/* contact modal */
+const cm=$('#cm');
+function openContact(topic){const m=$('#cmTopic');m.hidden=!topic;m.textContent=topic||'';cm.classList.remove('sent');cm.showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-contact]');if(b){e.preventDefault();openContact(b.dataset.contact)}});
+$('#cmX').addEventListener('click',()=>cm.close());
+cm.addEventListener('click',e=>{if(e.target===cm)cm.close()});
+const validate=(form,fields)=>{let first=null;fields.forEach(([el,ok])=>{el.setAttribute('aria-invalid',!ok);if(!ok&&!first)first=el});if(first)first.focus();return !first};
+const okName=el=>el.value.trim().length>1,okPhone=el=>el.value.replace(/\D/g,'').length>=10;
+$('#cmForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#cmName'),p=$('#cmPhone');
+ if(validate(e.target,[[n,okName(n)],[p,okPhone(p)]])){cm.classList.add('sent');e.target.reset()}});
+
+/* rise on scroll — siblings stagger */
+const rIO=('IntersectionObserver' in window)&&!reduce?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const sib=[...e.target.parentElement.children].filter(c=>c.classList.contains('rise')).indexOf(e.target);e.target.style.transitionDelay=Math.min(sib,8)*.08+'s';e.target.classList.add('in');rIO.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
+const watchRise=root=>(root||document).querySelectorAll('.rise:not(.in)').forEach(el=>rIO?rIO.observe(el):el.classList.add('in'));
+
+/* tabbed stage slider */
+function initStage(el){
+ const slides=[...el.querySelectorAll('.slide')],tabs=el.querySelector('.tabs'),dur=+el.dataset.dur||6000;let i=0,t;
+ tabs.innerHTML=slides.map((s,k)=>`<button class="chip" role="tab" aria-selected="${k===0}" aria-controls="${s.id}">${esc(s.dataset.name)}</button>`).join('');
+ const tb=[...tabs.children];el.style.setProperty('--dur',dur+'ms');
+ const go=k=>{i=(k+slides.length)%slides.length;slides.forEach((s,j)=>{s.classList.toggle('on',j===i);s.setAttribute('aria-hidden',j!==i)});tb.forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  const b=tb[i];tabs.scrollTo({left:b.offsetLeft-tabs.clientWidth/2+b.offsetWidth/2,behavior:reduce?'auto':'smooth'});
+  el.classList.remove('run');void el.offsetWidth;if(vis&&!reduce){el.classList.add('run');clearTimeout(t);t=setTimeout(()=>go(i+1),dur)}};
+ let vis=false;
+ tb.forEach((b,k)=>b.addEventListener('click',()=>go(k)));
+ el.querySelector('.prev').addEventListener('click',()=>go(i-1));el.querySelector('.next').addEventListener('click',()=>go(i+1));
+ el.addEventListener('pointerenter',()=>{clearTimeout(t);el.classList.remove('run')});el.addEventListener('pointerleave',()=>{if(vis)go(i)});
+ new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis)go(i);else{clearTimeout(t);el.classList.remove('run')}},{threshold:.4}).observe(el);
+ go(0)}
+$$('.stage').forEach(initStage);
+
+const YD={"01": {"sub": "A new form factor", "name": "iPhone Duo", "info": "A foldable body gave our jewelers a new surface to work with, and Caviar’s designers took two paths at once. The first is classic: black crocodile leather, titanium, carbon fiber, fine engraving around the cameras. The second is high jewelry: enamel in many colors, 18-karat gold, platinum, and diamonds. That is how World Treasures came to be, a collection that brings four cultures to life on the iPhone Duo, with Jingtai Blue and its enamel lotus, released in an edition of eight. Restraint or opulence: the owner decides.", "href": "collection-world-treasures.html", "n": 9, "w": [2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000], "dir": "assets/annual-2026", "cover": true, "ask": "", "films": [{"at": 2, "src": "assets/annual-2026/video_01"}]}, "02": {"sub": "Living metal", "name": "Your Palette iPhone 18 Pro", "info": "The Challenge collection began with a question: why should Apple alone choose the color of an iPhone? Our artisans developed a finish of their own: nine stages of handwork, up to three weeks for each body. The metal became as velvety as suede and, by our artisans’ own assessment, a step harder than the factory finish on the Mohs scale. Each of the four colors tells a story of a challenge overcome: white Everest, the summit; black Volcano, the lava; beige Dune, the desert; khaki Expedition, the road into the unknown.", "href": "collection-royal-colors.html", "n": 8, "w": [2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000], "dir": "assets/annual-2026", "cover": true, "ask": "", "films": [{"at": 2, "src": "assets/annual-2026/video_02"}]}, "03": {"sub": "Jeweled frames", "name": "Ray-Ban Smart Glasses", "info": "A phone stays in your pocket. Glasses are seen by everyone. Caviar turned smart Ray-Bans into a piece of jewelry and left the technology untouched: the camera, speakers, and voice assistant work just as before. Here gold does not cover the camera, it frames it. The micro-relief on the temples is cut into the metal and shimmers with every movement; the enamel is applied by hand, layer upon layer. Every pair is numbered, and no edition is repeated. They speak for their owner before a word is said.", "href": "rayban.html", "n": 6, "w": [2000, 2000, 2000, 2000, 2000, 2000], "dir": "assets/annual-2026", "cover": true, "ask": "", "films": [{"at": 2, "src": "assets/annual-2026/video_03"}]}, "04": {"sub": "Design with us", "name": "iPhone 18 Pro Configurator", "info": "For years, the path to a Caviar of your own began with a conversation at the atelier. The configurator opened that door in the browser: now the idea belongs to the owner, and our artisans bring it to life. Caviar designs are the starting point. The rest is yours to decide: metal, leather, textures, and a symbol that means something to you alone, whether a zodiac sign, a totem animal, or the emblem of a car. The 3D model changes before your eyes, and the finished design is ready to share.", "href": "constructor.html", "n": 10, "w": [2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000], "dir": "assets/annual-2026", "cover": true, "ask": ""}, "05": {"sub": "The art of bespoke", "name": "727 Bespoke Pieces", "info": "That is how many individual commissions Caviar’s artisans completed in 2026. Each began with a conversation about what the client had in mind. Our designers drew sketches, selected materials, and agreed on every detail with the future owner. This year we created phones with family crests, commemorative inscriptions, portraits of favorite characters, and many other themes. Each of these designs was made only once.", "href": "https://caviar-phones.ru/bespoke/about/", "n": 0, "w": [], "dir": "assets/annual-2026", "cover": true, "ask": "", "films": [{"at": 1, "src": "assets/annual-2026/video_05"}]}, "06": {"sub": "A new collection", "name": "Leather Goods", "info": "Caviar has worked with crocodile leather on its phones for many years. In 2026, the brand went further and introduced a collection of leather accessories: the roomy Grand zip wallet, the classic Nero bifold, and the compact Vulcano cardholder. The natural pattern of crocodile leather gives every piece a texture of its own.", "href": "catalog-leather.html", "n": 9, "w": [2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000], "dir": "assets/annual-2026", "cover": true, "ask": "", "films": [{"at": 2, "src": "assets/annual-2026/video_06"}]}, "07": {"sub": "Craft and technology", "name": "Samsung Galaxy", "info": "Caviar has been customizing Samsung phones for more than ten years. In 2026, the atelier presented new designs for the Galaxy S26 Ultra, Z Fold8, and Z Fold8 Ultra. Our artisans used bas-relief to sculpt a falcon, a lion, a wolf, and a fiery horse. The portraits of the Godfather and the Joker are made in kiln-fired cloisonné enamel. Several models pair gold with forged carbon, a material used in supercars. A place of its own belongs to an exclusive phone with a panel cast in 18-karat gold.", "href": "catalog-samsung.html", "n": 7, "w": [2000, 2000, 2000, 2000, 2000, 2000, 2000], "dir": "assets/annual-2026", "cover": true, "ask": ""}, "08": {"sub": "A legend comes to life", "name": "Aladdin the Robot", "info": "In 2026, Caviar presented Aladdin, a humanoid robot whose design draws on the tales of the East. It is built on the Unitree G1 platform. Standing 130 centimeters tall, the robot has 23 degrees of freedom, which give its movements a natural flow. Gilded arabesques in the tradition of Eastern decorative art adorn its black body. A thin line of light across the dark visor completes the futuristic look. Aladdin is made to individual order only.", "href": "https://caviar-phones.ru/info/news/humanoid-robot-aladdin-unitree-g1-from-caviar/", "n": 5, "w": [2000, 2000, 2000, 2000, 2000], "dir": "assets/annual-2026", "cover": true, "ask": "", "films": [{"at": 2, "src": "assets/annual-2026/video_08b"}]}, "09": {"sub": "Watch Vault", "name": "Master of Time", "info": "A collector’s watch spends most of its life in a safe. Master of Time gives it another home: Watch Vault technology turns an iPhone into a personal vault, from which the watch comes free in one movement and returns to the wrist. Every case is drawn around a particular watch. Celestial, with meteorite and white gold, is made for the Patek Philippe Ref. 6102P; gold and emerald green for the Rolex Sky-Dweller; orange magma for Ulysse Nardin. The next one could be made for yours.", "href": "collection-master-of-time.html", "n": 7, "w": [2000, 2000, 2000, 2000, 2000, 2000, 2000], "dir": "assets/annual-2026", "cover": true, "ask": "", "films": [{"at": 2, "src": "assets/annual-2026/video_09"}]}, "10": {"sub": "The Genesis collection", "name": "Magnetic Cases", "info": "A custom phone has always been a decision for years. Genesis offers another idea: a look you can change in a second. The magnetic panel snaps onto the iPhone and comes off just as easily, and the phone itself stays untouched. It is still made by the rules of Caviar: titanium with a vertical relief meets genuine crocodile leather in a sharp wedge. The panels come in black, light blue, burgundy, and white, so the phone can be matched to what you wear.", "href": "catalog-cases.html", "n": 8, "w": [2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000], "dir": "assets/annual-2026", "cover": true, "ask": "", "films": [{"at": 2, "src": "assets/annual-2026/video_10"}]}, "11": {"sub": "20 years of iPhone", "name": "iPhone 20 Pro", "info": "In 2027, the iPhone turns twenty, and for years Caviar has been turning it into a jewel. For the anniversary, Apple is expected to present its boldest body yet: glass curved on all four sides, almost invisible bezels and, according to rumors, the return of titanium. We are preparing a special chapter for the date. For now, the images show a black silhouette without a single ornament, the blank page on which each of our stories begins.", "href": "", "n": 6, "w": [2000, 2000, 2000, 2000, 2000, 2000], "dir": "assets/annual-2026", "cover": true, "ask": "iPhone 20 Pro — 2027 plans"}, "12": {"sub": "A first for Apple", "name": "Apple Smart Glasses", "info": "Glasses are becoming the new smartphone, and Caviar intends to be there from day one. According to Bloomberg, Apple will present its model at the end of 2027: cameras, speakers, and a voice assistant, with no display in the lenses. Ray-Ban taught us the main thing: an ornament on the face should speak more softly than one on a phone. Hence our concept: a black frame, a single line of finely engraved gold above the lenses, and gold temple tips.", "href": "", "n": 9, "w": [2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000], "dir": "assets/annual-2026", "cover": true, "ask": "Apple Smart Glasses — 2027 plans"}, "13": {"sub": "A new silhouette", "name": "Samsung Galaxy S27 Ultra", "info": "What if you looked at a phone through the eyes of a watchmaker? That thought began our concept for Samsung’s flagship, expected in the first months of 2027. A gold plate crowns the back with a guilloché pattern, the fine engraving found on the dials of precious watches. Below it lies black leather with a bold relief, like a watch strap, set in a gold frame secured with screws. Fine watchmaking on the body of a phone.", "href": "", "n": 7, "w": [2000, 2000, 2000, 2000, 2000, 2000, 2000], "dir": "assets/annual-2026", "cover": true, "ask": "Samsung Galaxy S27 Ultra — 2027 plans"}, "14": {"sub": "The art of slim design", "name": "iPhone Air 2", "info": "The second generation of the iPhone Air is expected in spring 2027, with an additional camera and a larger battery. Caviar is developing a collection for its release. The first sketches show finishes in black and gold-toned metal, genuine crocodile leather, and carbon fiber. For one of the models, our designers chose carbon with veins of gold.", "href": "", "n": 10, "w": [2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000], "dir": "assets/annual-2026", "cover": true, "ask": "iPhone Air 2 — 2027 plans"}, "15": {"sub": "Sound in gold", "name": "AirPods Max 2", "info": "Headphones have long been part of a personal style, and Caviar offers its own view of their design. The second version of Apple’s over-ear AirPods arrived in spring 2026: the H2 chip, noise cancellation up to one and a half times more effective, live translation, and the same appearance as before. Apple has perfected the sound and left the look to us. In Caviar’s concept, fluted gold frames the ear cups, and black crocodile leather covers their outer side and the headband.", "href": "", "n": 7, "w": [2000, 2000, 2000, 2000, 2000, 2000, 2000], "dir": "assets/annual-2026", "cover": true, "ask": "AirPods Max 2 — 2027 plans"}, "16": {"sub": "Technology as jewelry", "name": "Oura Ring", "info": "The ring is the most ancient of ornaments, and now it can listen to the body. Oura tracks sleep, heart rate, temperature, and activity, and runs for about a week on a charge, with no screen and no notifications. The technology is hidden inside, which leaves the outer side free for the jeweler. The first sketch is a gold band with a geometric relief between two black edges.", "href": "", "n": 5, "w": [2000, 2000, 2000, 2000, 2000], "dir": "assets/annual-2026", "cover": true, "ask": "Oura Ring — 2027 plans"}, "17": {"sub": "The game of the century", "name": "Caviar Chess", "info": "An object with neither a screen nor a battery. Chess is fifteen hundred years old and will not become outdated when a new model comes out, which is exactly why we chose it. The idea: thirty-two faceted pieces like small monuments, a gold army against a black one. A gold line cuts through every black piece from top to bottom, a reminder that a single move decides the game. Handmade by jewelers, and meant to be handed down.", "href": "", "n": 6, "w": [2000, 2000, 2000, 2000, 2000, 2000], "dir": "assets/annual-2026", "cover": true, "ask": "Caviar Chess — 2027 plans"}};
+(()=>{const d=$('#yd'),G=$('#ydG'),M=window.matchMedia('(max-width:760px)');let cur=null,k=0,ims=[],t0=0;
+const load=j=>{const im=ims[(j+ims.length)%ims.length],s=im&&im.dataset;if(!s||im.src)return;if(im.tagName==='VIDEO'){im.poster=s.b+(/\.avif$/.test($('#hB img').currentSrc)?'.avif':'.webp');return}const w=+s.w;if(w){im.onerror=()=>{im.onerror=null;im.removeAttribute('srcset');im.src=s.b+'.webp'};im.sizes='(max-width:760px) 80vw, max(61vw,600px)';im.srcset=(w>1350?`${s.b}.s.avif 1080w, `:'')+`${s.b}.avif ${w}w`;im.src=s.b+'.avif'}else im.src=s.b+'.webp'};
+const V=$('#ydV'),RM=window.matchMedia('(prefers-reduced-motion:reduce)');
+const mark=v=>{V.classList.toggle('off',v.paused);V.setAttribute('aria-label',v.paused?'Play video':'Pause video')};
+const film=()=>{const c=ims[k],on=c.tagName==='VIDEO';V.hidden=!on;ims.forEach(v=>{if(v.tagName==='VIDEO'&&v!==c)v.pause()});if(!on)return;if(!c.src)c.src=c.dataset.b+(M.matches?'.m.mp4':'.mp4');c.currentTime=0;if(!RM.matches)c.play().catch(()=>{});mark(c)};
+V.addEventListener('click',()=>{const c=ims[k];c.paused?c.play().catch(()=>{}):c.pause()});
+const show=i=>{if(ims.length<2&&ims[0].classList.contains('on'))return;k=(i+ims.length)%ims.length;load(k);load(k+1);load(k-1);ims.forEach((im,j)=>im.classList.toggle('on',j===k));film();$('#ydC').textContent=String(k+1).padStart(2,'0')+' / '+String(ims.length).padStart(2,'0');$('#ydB').style.width=((k+1)/ims.length*100)+'%'};
+const fit=()=>{const h=$('#ydH');h.style.fontSize='';let s=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth&&s>16)h.style.fontSize=(s-=1)+'px'};addEventListener('resize',()=>d.open&&fit());
+const open=id=>{const x=YD[id];cur=id;G.querySelectorAll('img,video').forEach(i=>i.remove());
+ ims=Array.from({length:x.n},(_,i)=>i+1).map(n=>{const im=new Image();im.dataset.b=`${x.dir||'assets/annual'}/pop/${id}_${n}`;im.dataset.w=x.w?x.w[n-1]:'';im.alt=`${x.name}, photo ${n}`;im.decoding='async';G.prepend(im);return im});
+ (x.films||[]).forEach(o=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='none';v.dataset.b=o.src;v.setAttribute('aria-label',`${x.name}, video`);['play','pause'].forEach(n=>v.addEventListener(n,()=>v.classList.contains('on')&&mark(v)));G.prepend(v);ims.splice(o.at-1,0,v)})
+ G.classList.toggle('one',ims.length<2);G.classList.toggle('cover',!!x.cover);$('#ydS').textContent=x.sub;$('#ydH').textContent=x.name;$('#ydI').textContent=x.info;
+ $('#ydA').innerHTML=x.href?`<a class="btn" href="${x.href}"${/^https?:/.test(x.href)?' target="_blank" rel="noopener"':''}>Learn more</a>`:x.ask?`<a class="btn" href="#" data-contact="${x.ask}">Be the first to know</a>`:'';
+ show(0);d.showModal();[d,...d.querySelectorAll('.in,.txt')].forEach(n=>{n.scrollTop=0});fit();document.documentElement.style.overflow='hidden'};
+d.addEventListener('close',()=>{G.querySelectorAll('video').forEach(v=>v.pause());document.documentElement.style.overflow='';const b=document.querySelector(`.tl[data-i="${cur}"]`);b&&b.focus({preventScroll:true})});
+document.querySelectorAll('.tl').forEach(b=>b.addEventListener('click',()=>open(b.dataset.i)));
+$('#ydX').addEventListener('click',()=>d.close());$('#ydP').addEventListener('click',()=>show(k-1));$('#ydN').addEventListener('click',()=>show(k+1));
+d.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(k+1);else if(e.key==='ArrowLeft')show(k-1)});
+G.addEventListener('pointerdown',e=>{t0=e.clientX});G.addEventListener('pointerup',e=>{const dx=e.clientX-t0;if(Math.abs(dx)>40)show(k+(dx<0?1:-1))});
+})();
+(()=>{const f=$('#vF'),s=$('#vS'),b=$('#vB'),d=$('#vD'),K='caviar-wait-2027',pick=()=>f.querySelector('input:checked');
+const done=focus=>{const p=pick();s.disabled=true;b.hidden=true;d.hidden=false;$('#vN').textContent=p.dataset.name;$('#vA').dataset.contact=p.dataset.name+' — 2027 plans';if(focus)d.focus({preventScroll:true})};
+f.addEventListener('change',()=>{b.disabled=!pick()});
+f.addEventListener('submit',e=>{e.preventDefault();const p=pick();if(!p)return;try{localStorage.setItem(K,p.value)}catch(_){}
+ if(f.dataset.url)fetch(f.dataset.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:p.value,name:p.dataset.name}),keepalive:true}).catch(()=>{});done(true)});
+$('#vR').addEventListener('click',()=>{s.disabled=false;d.hidden=true;b.hidden=false;b.disabled=false;pick().focus({preventScroll:true})});
+let v=null;try{v=localStorage.getItem(K)}catch(_){}
+const r=[...f.elements.wait].find(i=>i.value===v);if(r){r.checked=true;done()}else b.disabled=!pick();
+})();
+(()=>{const b=$('#hB'),v=$('#hV'),p=$('#hP'),f=$('#fV'),g=$('#fP'),ph=window.matchMedia('(max-width:760px)'),src=x=>x.dataset.b+(ph.matches?'.m.mp4':'.mp4');
+let stop=false,seen=true;
+const go=()=>{if(!v.src)return;stop||!seen||!f.paused?v.pause():v.play().catch(()=>{})};
+const mark=()=>{p.classList.toggle('off',stop);p.setAttribute('aria-label',stop?'Play video':'Pause video')};
+if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+ v.addEventListener('playing',()=>{b.classList.add('on');p.hidden=false},{once:true});
+ v.src=src(v);go();
+ new IntersectionObserver(([x])=>{seen=x.isIntersecting;go()}).observe(b)}
+p.addEventListener('click',()=>{stop=!stop;mark();go()});
+g.addEventListener('click',()=>{if(!f.src)f.src=src(f);f.hidden=false;g.hidden=true;f.play().catch(()=>{});f.focus({preventScroll:true})});
+['play','pause'].forEach(n=>f.addEventListener(n,go));
+f.addEventListener('ended',()=>{if(document.fullscreenElement)document.exitFullscreen();f.currentTime=0;f.hidden=true;g.hidden=false});
+document.querySelectorAll('.tl').forEach(t=>t.addEventListener('click',()=>f.pause()));
+})();
+
+watchRise();
+
+
+}
+</script>
+<script src="assets/ui/dropdown.js" defer></script>
+</body>
+</html>
